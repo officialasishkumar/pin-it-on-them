@@ -37,11 +37,17 @@ export function readText(name: string, raw: string, kind?: SourceFile["kind"], b
   let who: string | undefined;
   let date: string | undefined;
   const lines: Line[] = [];
+  const mail = !chat && (kind ? kind === "mail" : /\.eml$/i.test(name) || /^(from|subject|date):\s/im.test(text.slice(0, 600)));
   text.split(/\r?\n/).forEach((line, index) => {
     if (!line.trim()) return;
     if (!chat) {
       date = dateIn(line) ?? date;
-      lines.push({ n: index + 1, text: line.trim(), ...(date ? { date } : {}) });
+      const sender = mail ? /^from:\s*"?([^"<]{2,60})/i.exec(line.trim()) : null;
+      if (sender) {
+        who = sender[1].trim();
+        people.set(who, (people.get(who) ?? 0) + 1);
+      }
+      lines.push({ n: index + 1, text: line.trim(), ...(who ? { who } : {}), ...(date ? { date } : {}) });
       return;
     }
     const stamp = STAMP.exec(line);
@@ -57,7 +63,7 @@ export function readText(name: string, raw: string, kind?: SourceFile["kind"], b
   });
   return {
     name,
-    kind: kind ?? (chat ? "chat" : /\.eml$/i.test(name) || /^(from|subject|date):\s/im.test(text.slice(0, 600)) ? "mail" : "paper"),
+    kind: kind ?? (chat ? "chat" : mail ? "mail" : "paper"),
     text,
     lines,
     sha256: sha256Hex(bytes ?? raw),

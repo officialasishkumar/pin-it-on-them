@@ -20,7 +20,7 @@ export const READING: Reading = {
     { file: 1, line: 6, quote: "80000 received", say: "THEM says it came", point: "gave", side: "for", amount: 80000, role: "paid" },
     { file: 2, line: 6, quote: "shall refund the deposit within 15 days", say: "Clause 3", point: "agreed", side: "for", amount: null, role: "none" },
     { file: 1, line: 3, quote: "Deposit fully refundable when you vacate", say: "Promise", point: "agreed", side: "for", amount: null, role: "none" },
-    { file: 1, line: 12, quote: "Ok keys mil gayi", say: "Keys received", point: "kept", side: "for", amount: null, role: "none" },
+    { file: 1, line: 11, quote: "Keys given to watchman Raju", say: "Keys given", point: "kept", side: "for", amount: null, role: "none" },
     { file: 1, line: 18, quote: "Deposit adjust ho gaya", say: "Refused", point: "broke", side: "for", amount: null, role: "none" },
     { file: 1, line: 16, quote: "Next week pakka", say: "Put off", point: "broke", side: "for", amount: null, role: "none" },
     { file: 1, line: 14, quote: "1200 kaat lijiye uske liye", say: "ME broke the tap", point: "kept", side: "against", amount: 1200, role: "deduct" },

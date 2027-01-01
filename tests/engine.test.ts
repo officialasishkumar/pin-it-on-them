@@ -4,6 +4,7 @@ import { readText } from "../src/engine/files.ts";
 import { amountsIn } from "../src/engine/money.ts";
 import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
 import { buildCase, stand, total } from "../src/engine/case.ts";
+import { attackCase, weakSpots } from "../src/engine/ask.ts";
 import { Board } from "../src/engine/board.ts";
 import { POINTS } from "../src/engine/types.ts";
 import { depositCase, load, READING } from "./help.ts";
@@ -12,7 +13,7 @@ test("reads Android and iPhone chats, keeps line numbers and speakers", () => {
   const [chat] = load("deposit");
   expect(chat.kind).toBe("chat");
   expect(chat.people).toEqual(["Riya Nair", "Mahesh Shetty"]);
-  expect(chat.lines.find(line => line.n === 12)).toEqual({ n: 12, text: "Ok keys mil gayi", who: "Mahesh Shetty", date: "2026-08-14" });
+  expect(chat.lines.find(line => line.n === 12)).toEqual({ n: 12, text: "Ok", who: "Mahesh Shetty", date: "2026-08-14" });
   const iphone = load("class")[2];
   expect(iphone.lines[1]).toMatchObject({ n: 2, who: "Pooja Zenith", date: "2026-11-06" });
   expect(load("class")[0].kind).toBe("mail");
@@ -83,9 +84,9 @@ test("a quote that is not in the files is thrown away", () => {
 test("a wrong line number is corrected and a made-up sum is dropped", () => {
   const { files, masked } = depositCase();
   const made = buildCase({ proofs: [
-    { file: 2, line: 99, quote: "Ok keys mil gayi", point: "kept", side: "for", amount: 99999, role: "paid" },
+    { file: 2, line: 99, quote: "Keys given to watchman Raju", point: "kept", side: "for", amount: 99999, role: "paid" },
   ] }, masked, "Riya Nair", "Mahesh Shetty");
-  expect(made.proofs[0]).toMatchObject({ source: files[0].name, line: 12, amount: null, role: "none" });
+  expect(made.proofs[0]).toMatchObject({ source: files[0].name, line: 11, amount: null, role: "none" });
 });
 
 test("a refusal helps, and only your own words take money off", () => {
@@ -109,7 +110,7 @@ test("the deposit case stands, on one thread", () => {
 
 test("pull the only proof of the keys and the demand falls", () => {
   const { files, made } = depositCase();
-  const now = stand(made, files, { pulled: new Set([byQuote(made, "keys mil gayi")]) });
+  const now = stand(made, files, { pulled: new Set([byQuote(made, "Keys given")]) });
   expect(now.verdict).toBe("falls");
   expect(now.board.state.records.filter(record => record.type === "decision").at(-1)!.status).toBe("reopened");
 });
@@ -170,4 +171,32 @@ test("an empty or broken reading gives an empty case, not a crash", () => {
     expect(stand(made, files).verdict).toBe("falls");
   }
   expect(READING.proofs).toHaveLength(9);
+});
+
+test("only your own word is a thread, and their reply makes it firm", () => {
+  const { files, made } = depositCase();
+  expect(stand(made, files).points[2].state).toBe("thread");
+  const reply = { ...made.proofs[0], id: "p99", point: "kept" as const, source: files[0].name, line: 6, quote: "80000 received", own: false, amount: null, role: "none" as const };
+  expect(stand({ ...made, proofs: [...made.proofs, reply] }, files).points[2].state).toBe("file");
+});
+
+test("a quote with words skipped keeps its longest real piece", () => {
+  const { masked } = depositCase();
+  const made = buildCase({ proofs: [{ file: 2, line: 6, quote: "Owner shall refund ... within 15 days of the Tenant vacating", point: "agreed" }] }, masked, "Riya Nair", "Mahesh Shetty");
+  expect(made.proofs[0].quote).toBe("within 15 days of the Tenant vacating");
+});
+
+test("the weak spots come from the board, with or without a model", async () => {
+  const { files, made } = depositCase();
+  const spots = weakSpots(made, files);
+  expect(spots.map(spot => [spot.point, spot.deduct])).toEqual([["kept", 1200], ["kept", null], ["broke", null]]);
+  const attacks = await attackCase(made, files, async () => { throw new Error("offline"); });
+  expect(attacks.map(attack => attack.say)).toEqual(["You said this yourself.", "Only you say this.", "It is all in one file."]);
+});
+
+test("an extra attack needs a real line", async () => {
+  const { files, made } = depositCase();
+  const argue = (quote: string) => attackCase(made, files, async () => ({ attacks: [{ spot: 1, say: "You broke the tap." }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }));
+  expect((await argue("Painting ka kharcha bahut aaya hai")).at(-1)).toMatchObject({ say: "Mahesh Shetty paid for painting.", line: 18 });
+  expect(await argue("He has all the bills")).toHaveLength(3);
 });

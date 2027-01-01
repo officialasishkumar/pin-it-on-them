@@ -34,6 +34,8 @@ export interface Proof {
   quote: string;
   /** What it shows, in plain English. */
   say: string;
+  /** Written by the person themselves, so it is their word and not an admission. */
+  own: boolean;
   who?: string;
   date?: string;
   amount: number | null;

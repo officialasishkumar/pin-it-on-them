@@ -1,6 +1,9 @@
 export interface Env { AI: { run(model: string, input: unknown): Promise<any> } }
 
-export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+/** Reads files and pictures: long input, quick, cheap. */
+export const READER = "@cf/google/gemma-4-26b-a4b-it";
+/** Argues: a stronger model, on a short question. */
+export const LAWYER = "@cf/openai/gpt-oss-120b";
 const MAX_BODY = 90_000;
 const PER_MINUTE = 12;
 const seen = new Map<string, number[]>();
@@ -58,14 +61,14 @@ export function parseObject(text: string): any {
   return null;
 }
 
-export async function askForJson(env: Env, system: string, content: unknown, maxTokens: number): Promise<any> {
+export async function askForJson(env: Env, model: string, system: string, content: unknown, maxTokens: number): Promise<any> {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const answer = await env.AI.run(MODEL, {
+    const answer = await env.AI.run(model, {
       messages: [{ role: "system", content: system }, { role: "user", content }],
       max_completion_tokens: maxTokens,
       temperature: attempt ? 0.4 : 0.1,
       response_format: { type: "json_object" },
-      chat_template_kwargs: { enable_thinking: false },
+      ...(model === LAWYER ? { reasoning_effort: "low" } : { chat_template_kwargs: { enable_thinking: false } }),
     });
     const found = parseObject(textOf(answer));
     if (found) return found;

@@ -3,7 +3,7 @@
     "amount": 80000,
     "gave": ["chat with Shetty.txt:6", "rent agreement.txt:5", "bank sms.txt:2"],
     "agreed": ["chat with Shetty.txt:3", "chat with Shetty.txt:10", "rent agreement.txt:6"],
-    "kept": ["chat with Shetty.txt:9", "chat with Shetty.txt:10", "chat with Shetty.txt:11", "chat with Shetty.txt:12"],
+    "kept": ["chat with Shetty.txt:9", "chat with Shetty.txt:10", "chat with Shetty.txt:11"],
     "broke": ["chat with Shetty.txt:16", "chat with Shetty.txt:18", "chat with Shetty.txt:20"],
     "against": ["chat with Shetty.txt:13", "chat with Shetty.txt:14"]},
   "class": {"me": "Arjun Verma", "them": "Zenith Classes", "files": ["mails with Zenith Classes.txt", "fee receipt.txt", "chat with Zenith counsellor.txt"],

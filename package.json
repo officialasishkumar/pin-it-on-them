@@ -24,6 +24,7 @@
     "@fontsource/hind": "^6.0.0",
     "@fontsource/kalam": "^6.0.0",
     "@fontsource/special-elite": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
     "fflate": "^0.8.4",
     "js-sha256": "^1.1.0",
     "pdfjs-dist": "^6.5.438",

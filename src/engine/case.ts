@@ -1,5 +1,5 @@
 import { Board } from "./board.ts";
-import { amountsIn } from "./money.ts";
+import { amountsIn, rupees } from "./money.ts";
 import { MaskedLine } from "./mask.ts";
 import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type Role, type SourceFile } from "./types.ts";
 
@@ -11,6 +11,9 @@ export interface Reading {
   proofs?: { file?: number; line?: number; quote?: string; say?: string; point?: string; side?: string; amount?: number | null; role?: string }[];
 }
 
+/** Proofs shown for a point. More than this adds words, not strength. */
+export const MOST = 3;
+
 const ROLES: Role[] = ["paid", "refunded", "deduct", "none"];
 const isPoint = (value: unknown): value is PointKey => POINTS.includes(value as PointKey);
 const tidy = (value: unknown, max: number): string => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -21,10 +24,18 @@ export class Masked {
     this.lines = files.map(file => new Map(file.lines.map(line => [line.n, new MaskedLine(line.text, names)])));
   }
   unmask(text: string, me: string, them: string): string {
-    return text.replace(/\bTHEM\b|^Them\b(?= [a-z])/g, them).replace(/\bME\b/g, me);
+    return text.replace(/\b(?:THEM|Them)\b/g, them).replace(/\bME\b/g, me);
   }
   /** Finds a quote where the model said it was, then anywhere in that file, then in the others. */
   locate(file: number, line: number, quote: string): { file: number; line: number; quote: string } | null {
+    // A model sometimes skips words with "...". The longest piece that is really there is kept, never the joined text.
+    if (/\.{3}|…/.test(quote)) {
+      const pieces = quote.split(/\s*(?:\.{3}|…)\s*/).filter(Boolean).sort((a, b) => b.length - a.length);
+      for (const piece of pieces) {
+        const found = piece.split(/\s+/).length > 1 ? this.locate(file, line, piece) : null;
+        if (found) return found;
+      }
+    }
     const here = this.lines[file]?.get(line)?.find(quote);
     if (here) return { file, line, quote: here };
     const order = [file, ...this.files.map((_, index) => index).filter(index => index !== file)];
@@ -54,7 +65,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
     }
     const source = masked.files[at.file];
     const line = source.lines.find(entry => entry.n === at.line)!;
-    if (proofs.some(other => other.source === source.name && other.line === at.line && other.point === item.point)) continue;
+    if (proofs.some(other => other.source === source.name && other.line === at.line)) continue;
     const sums = amountsIn(at.quote);
     const claimed = Number(item.amount);
     const amount = sums.includes(claimed) ? claimed : sums.length === 1 ? sums[0] : null;
@@ -63,6 +74,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
     if (role === "deduct" && line.who !== me) role = "none";
     // A refusal, a delay or silence is what "they broke it" means, so such a line can only help.
     const side = item.side === "against" && (item.point !== "broke" || role === "refunded" || role === "deduct") ? "against" : "for";
+    if (side === "for" && proofs.filter(other => other.side === "for" && other.point === item.point).length >= MOST) continue;
     proofs.push({
       id: `p${proofs.length + 1}`,
       point: item.point,
@@ -71,6 +83,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
       line: at.line,
       quote: at.quote,
       say: say(item.say, 140) || at.quote,
+      own: line.who === me,
       ...(line.who ? { who: line.who } : {}),
       ...(line.date ? { date: line.date } : {}),
       amount,
@@ -84,9 +97,17 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
     title: say(reading.title, 60) || "My case",
     me, them,
     kind: reading.kind === "company" ? "company" : "person",
-    points: Object.fromEntries(POINTS.map(key => [key, say(reading.points?.[key], 90) || defaults[key]])) as Record<PointKey, string>,
+    points: Object.fromEntries(POINTS.map(key => [key, pointText(say(reading.points?.[key], 90)) || defaults[key]])) as Record<PointKey, string>,
     proofs, rejected,
   };
+}
+
+/** "You paid 80000." becomes "You paid ₹80,000". */
+function pointText(text: string): string {
+  return text.replace(/\.$/, "").replace(/(?:₹|\b(?:rs\.?|inr)\s*)?\b\d[\d,]{3,}\b(?![-/])/gi, match => {
+    const [sum] = amountsIn(match);
+    return sum ? rupees(sum) : match;
+  });
 }
 
 /** One total from many mentions: the same sum seen twice counts once, and parts that add up to a total are that total. */
@@ -96,6 +117,7 @@ export function total(amounts: number[]): number {
   return sums.length > 2 && sums[0] === rest ? sums[0] : sums[0] === undefined ? 0 : sums[0] + rest;
 }
 
+/** firm: two files or more. file: all from one file. thread: one proof, or only the person's own word. gone: none. */
 export type PointState = "firm" | "file" | "thread" | "gone";
 export type Verdict = "holds" | "thread" | "falls";
 
@@ -213,11 +235,16 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
   const points = POINTS.map((key): PointView => {
     const up = ranked(key).filter(isUp);
     const from = board.sourcesFor(key, groundings);
-    const state: PointState = !up.length ? "gone" : up.length === 1 ? "thread" : from.length === 1 ? "file" : "firm";
+    // What the other side wrote, or a bank or bill shows, counts in full. What the person wrote counts for half.
+    const weight = up.reduce((sum, proof) => sum + (proof.own ? 0.5 : 1), 0);
+    const state: PointState = !up.length ? "gone" : weight <= 1 ? "thread" : from.length === 1 ? "file" : "firm";
     return { key, state, up: up.map(proof => proof.id), files: from, disputed: disputed.get(key) ?? [] };
   });
   const money = (role: Role) => caseFile.proofs.filter(proof => proof.role === role && proof.amount && isUp(proof)).map(proof => proof.amount!);
-  const amount = Math.max(0, total(money("paid")) - total(money("refunded")) - conceded);
+  // With nothing marked as paid (work done on credit, say), the price they agreed is the sum.
+  const agreed = caseFile.proofs.filter(proof => proof.side === "for" && (proof.point === "agreed" || proof.point === "gave") && proof.amount && isUp(proof));
+  const owed = total(money("paid")) || Math.max(0, ...agreed.map(proof => proof.amount!));
+  const amount = Math.max(0, owed - total(money("refunded")) - conceded);
   const fell = points.some(point => point.state === "gone");
   return {
     board,
