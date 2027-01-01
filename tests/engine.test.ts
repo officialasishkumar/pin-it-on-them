@@ -1,0 +1,162 @@
+import { expect, test } from "vitest";
+import * as fc from "fast-check";
+import { readText } from "../src/engine/files.ts";
+import { amountsIn } from "../src/engine/money.ts";
+import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
+import { buildCase, stand, total } from "../src/engine/case.ts";
+import { Board } from "../src/engine/board.ts";
+import { POINTS } from "../src/engine/types.ts";
+import { depositCase, load, READING } from "./help.ts";
+
+test("reads Android and iPhone chats, keeps line numbers and speakers", () => {
+  const [chat] = load("deposit");
+  expect(chat.kind).toBe("chat");
+  expect(chat.people).toEqual(["Riya Nair", "Mahesh Shetty"]);
+  expect(chat.lines.find(line => line.n === 12)).toEqual({ n: 12, text: "Ok keys mil gayi", who: "Mahesh Shetty", date: "2026-08-14" });
+  const iphone = load("class")[2];
+  expect(iphone.lines[1]).toMatchObject({ n: 2, who: "Pooja Zenith", date: "2026-11-06" });
+  expect(load("class")[0].kind).toBe("mail");
+});
+
+test("a message over several lines keeps its speaker", () => {
+  const file = readText("a.txt", "01/02/26, 10:00 - Asha: one\ntwo\n01/02/26, 10:01 - Ravi: three\n");
+  expect(file.lines.map(line => [line.n, line.who, line.text])).toEqual([[1, "Asha", "one"], [2, "Asha", "two"], [3, "Ravi", "three"]]);
+});
+
+test.each([
+  ["Rs.80,000.00 debited from A/c XX4471 on 28-09-25", [80000]],
+  ["35k done, deliver by 25th Oct", [35000]],
+  ["₹1.5 lakh advance", [150000]],
+  ["1200 kaat lijiye", [1200]],
+  ["Ticket at 10:32 on 14/08/26", []],
+  ["10k se zyada nahi dunga", [10000]],
+  ["within 7 days", []],
+])("reads the money in %s", (text, sums) => expect(amountsIn(text)).toEqual(sums));
+
+test("a total is not counted twice", () => {
+  expect(total([80000, 80000])).toBe(80000);
+  expect(total([80000, 10000, 70000])).toBe(80000);
+  expect(total([5000, 3000])).toBe(8000);
+  expect(total([])).toBe(0);
+});
+
+test("names and numbers are hidden, and a quote comes back in its own words", () => {
+  const line = new MaskedLine("Riya paid Mahesh Shetty from 9876543210 to ok@upi today", [["Mahesh Shetty", "THEM"], ["Riya", "ME"]]);
+  expect(line.text).toBe("ME paid THEM from [phone] to [id] today");
+  expect(line.find("ME paid THEM")).toBe("Riya paid Mahesh Shetty");
+  expect(line.find("from [phone] to")).toBe("from 9876543210 to");
+  expect(line.find("to [id] today")).toBe("to ok@upi today");
+  expect(line.find("paid nobody")).toBeNull();
+});
+
+test("whatever is hidden, a quote always maps to words of the original line", () => {
+  const word = fc.constantFrom("Riya", "Shetty", "9876543210", "paid", "₹500", "a@b.in", "को", "keys", "!");
+  fc.assert(fc.property(fc.array(word, { minLength: 1, maxLength: 12 }), fc.nat(), fc.nat(), (words, a, b) => {
+    const original = words.join(" ");
+    const line = new MaskedLine(original, [["Shetty", "THEM"], ["Riya", "ME"]]);
+    const shown = line.text.split(" ");
+    const from = a % shown.length;
+    const quote = shown.slice(from, from + 1 + b % (shown.length - from)).join(" ");
+    const back = line.find(quote);
+    expect(back).not.toBeNull();
+    expect(original).toContain(back!);
+    expect(new MaskedLine(back!, [["Shetty", "THEM"], ["Riya", "ME"]]).text).toBe(quote);
+  }));
+});
+
+test("no name, phone or ID leaves the device in the samples", () => {
+  const files = load("deposit");
+  const names = namesToHide(files, "Riya Nair");
+  const sent = files.flatMap((file: any) => file.lines.map((line: any) => new MaskedLine(line.text, names).text)).join("\n");
+  expect(sent).not.toMatch(/riya|nair|mahesh|shetty|527111849203|XX4471/i);
+});
+
+test("a quote that is not in the files is thrown away", () => {
+  const { made } = depositCase();
+  expect(made.rejected).toEqual([{ quote: "He promised double the deposit", why: "not in your files" }]);
+  expect(made.proofs).toHaveLength(8);
+  expect(made.proofs.every(proof => proof.quote.length > 0)).toBe(true);
+});
+
+test("a wrong line number is corrected and a made-up sum is dropped", () => {
+  const { files, masked } = depositCase();
+  const made = buildCase({ proofs: [
+    { file: 2, line: 99, quote: "Ok keys mil gayi", point: "kept", side: "for", amount: 99999, role: "paid" },
+  ] }, masked, "Riya Nair", "Mahesh Shetty");
+  expect(made.proofs[0]).toMatchObject({ source: files[0].name, line: 12, amount: null, role: "none" });
+});
+
+const byQuote = (made: ReturnType<typeof depositCase>["made"], text: string) => made.proofs.find(proof => proof.quote.includes(text))!.id;
+
+test("the deposit case stands, on one thread", () => {
+  const { files, made } = depositCase();
+  const now = stand(made, files);
+  expect(now.amount).toBe(80000);
+  expect(now.points.map(point => point.state)).toEqual(["firm", "firm", "thread", "file"]);
+  expect(now.verdict).toBe("thread");
+});
+
+test("pull the only proof of the keys and the demand falls", () => {
+  const { files, made } = depositCase();
+  const now = stand(made, files, { pulled: new Set([byQuote(made, "keys mil gayi")]) });
+  expect(now.verdict).toBe("falls");
+  expect(now.board.state.records.filter(record => record.type === "decision").at(-1)!.status).toBe("reopened");
+});
+
+test("pull a proof that has a second and the string moves to it", () => {
+  const { files, made } = depositCase();
+  const now = stand(made, files, { pulled: new Set([byQuote(made, "debited")]) });
+  expect(now.points[0]).toMatchObject({ state: "thread", up: [byQuote(made, "80000 received")] });
+  expect(now.verdict).toBe("thread");
+  expect(now.amount).toBe(80000);
+  const decisions = now.board.state.records.filter(record => record.type === "decision");
+  expect(decisions.map(record => record.status)).toEqual(["withdrawn", "active"]);
+});
+
+test("throw out the chat and what rests only on it falls", () => {
+  const { files, made } = depositCase();
+  const now = stand(made, files, { thrown: new Set([files[0].name]) });
+  expect(now.points.map(point => point.state)).toEqual(["thread", "thread", "gone", "gone"]);
+  expect(now.verdict).toBe("falls");
+});
+
+test("an attack disputes a point until it is answered, and giving way takes money off", () => {
+  const { files, made } = depositCase();
+  const attacks = [{ id: "a1", point: "kept" as const, say: "She broke the tap", proof: null, deduct: 1200, need: "", ask: "" }];
+  const open = stand(made, files, { attacks });
+  expect(open.points[2].disputed).toEqual(["a1"]);
+  expect(open.board.state.records.filter(record => record.type === "decision").at(-1)!.status).toBe("reopened");
+  const settled = stand(made, files, { attacks, answers: new Map([["a1", { kind: "concede" as const }]]) });
+  expect(settled.points[2].disputed).toEqual([]);
+  expect(settled.amount).toBe(78800);
+});
+
+test("taking proof away never makes a case stronger", () => {
+  const { files, made } = depositCase();
+  const rank = { falls: 0, thread: 1, holds: 2 };
+  const ids = made.proofs.filter(proof => proof.side === "for").map(proof => proof.id);
+  fc.assert(fc.property(fc.subarray(ids), fc.constantFrom(...ids), (some, extra) => {
+    const less = stand(made, files, { pulled: new Set([...some, extra]) });
+    const more = stand(made, files, { pulled: new Set(some) });
+    expect(rank[less.verdict]).toBeLessThanOrEqual(rank[more.verdict]);
+    for (const key of POINTS) {
+      const count = (view: typeof less) => view.points.find(point => point.key === key)!.up.length;
+      expect(count(less)).toBeLessThanOrEqual(count(more));
+    }
+  }), { numRuns: 60 });
+});
+
+test("the event list replays to the same board", () => {
+  const { files, made } = depositCase();
+  const { board } = stand(made, files, { pulled: new Set(["p1", "p5"]) });
+  expect(Board.replay(board.events).state).toEqual(board.state);
+});
+
+test("an empty or broken reading gives an empty case, not a crash", () => {
+  const { files, masked } = depositCase();
+  for (const reading of [{}, { proofs: null }, { proofs: [null, 3, { quote: "x" }] }, { points: "no" }] as any[]) {
+    const made = buildCase(reading, masked, "Riya Nair", "Mahesh Shetty");
+    expect(stand(made, files).verdict).toBe("falls");
+  }
+  expect(READING.proofs).toHaveLength(9);
+});

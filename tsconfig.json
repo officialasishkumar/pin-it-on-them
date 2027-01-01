@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node", "vite/client", "@cloudflare/workers-types"],
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "verbatimModuleSyntax": false,
+    "paths": { "crypto": ["./src/engine/crypto.ts"] }
+  },
+  "include": ["src", "functions", "tests", "vendor", "vite.config.ts"]
+}

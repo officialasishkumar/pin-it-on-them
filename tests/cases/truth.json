@@ -1,0 +1,23 @@
+{
+  "deposit": {"me": "Riya Nair", "them": "Mahesh Shetty", "files": ["chat with Shetty.txt", "rent agreement.txt", "bank sms.txt"],
+    "amount": 80000,
+    "gave": ["chat with Shetty.txt:6", "rent agreement.txt:5", "bank sms.txt:2"],
+    "agreed": ["chat with Shetty.txt:3", "chat with Shetty.txt:10", "rent agreement.txt:6"],
+    "kept": ["chat with Shetty.txt:9", "chat with Shetty.txt:10", "chat with Shetty.txt:11", "chat with Shetty.txt:12"],
+    "broke": ["chat with Shetty.txt:16", "chat with Shetty.txt:18", "chat with Shetty.txt:20"],
+    "against": ["chat with Shetty.txt:13", "chat with Shetty.txt:14"]},
+  "class": {"me": "Arjun Verma", "them": "Zenith Classes", "files": ["mails with Zenith Classes.txt", "fee receipt.txt", "chat with Zenith counsellor.txt"],
+    "amount": 64000,
+    "gave": ["mails with Zenith Classes.txt:7", "fee receipt.txt:5"],
+    "agreed": ["mails with Zenith Classes.txt:8", "chat with Zenith counsellor.txt:2"],
+    "kept": ["mails with Zenith Classes.txt:17", "mails with Zenith Classes.txt:26", "chat with Zenith counsellor.txt:1"],
+    "broke": ["mails with Zenith Classes.txt:33", "chat with Zenith counsellor.txt:3", "chat with Zenith counsellor.txt:6"],
+    "against": []},
+  "logo": {"me": "Meher Gill", "them": "Kabir Sethi", "files": ["chat with Kabir.txt", "invoice.txt"],
+    "amount": 35000,
+    "gave": ["chat with Kabir.txt:7", "chat with Kabir.txt:8", "chat with Kabir.txt:5"],
+    "agreed": ["chat with Kabir.txt:3", "chat with Kabir.txt:10"],
+    "kept": ["chat with Kabir.txt:7", "chat with Kabir.txt:8", "chat with Kabir.txt:6", "chat with Kabir.txt:5"],
+    "broke": ["chat with Kabir.txt:10", "chat with Kabir.txt:12"],
+    "against": ["chat with Kabir.txt:7", "chat with Kabir.txt:12"]}
+}

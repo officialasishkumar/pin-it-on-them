@@ -1,0 +1,7 @@
+# Cloudflare Pages. Try it here with: npx wrangler pages dev
+name = "pin-it-on-them"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[ai]
+binding = "AI"

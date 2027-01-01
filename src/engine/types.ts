@@ -1,0 +1,64 @@
+/** The four things any "you owe me" has to show. They never change, so the board is learnt once. */
+export const POINTS = ["gave", "agreed", "kept", "broke"] as const;
+export type PointKey = typeof POINTS[number];
+
+export interface Line {
+  /** 1-based line in the file. */
+  n: number;
+  text: string;
+  who?: string;
+  /** ISO date, when the line carries one. */
+  date?: string;
+}
+
+export interface SourceFile {
+  name: string;
+  kind: "chat" | "paper" | "mail" | "picture" | "note";
+  /** The text that quotes are checked against. */
+  text: string;
+  lines: Line[];
+  /** SHA-256 of the original bytes. */
+  sha256: string;
+  people: string[];
+}
+
+export type Role = "paid" | "refunded" | "deduct" | "none";
+
+export interface Proof {
+  id: string;
+  point: PointKey;
+  side: "for" | "against";
+  source: string;
+  line: number;
+  /** Word for word from the file. */
+  quote: string;
+  /** What it shows, in plain English. */
+  say: string;
+  who?: string;
+  date?: string;
+  amount: number | null;
+  role: Role;
+}
+
+export interface CaseFile {
+  title: string;
+  me: string;
+  them: string;
+  kind: "person" | "company";
+  points: Record<PointKey, string>;
+  proofs: Proof[];
+  /** Quotes the reader offered that are not in the files, and so were thrown away. */
+  rejected: { quote: string; why: string }[];
+}
+
+export interface Attack {
+  id: string;
+  point: PointKey;
+  say: string;
+  proof: string | null;
+  deduct: number | null;
+  /** What would answer it. */
+  need: string;
+  /** A message that could get it. */
+  ask: string;
+}

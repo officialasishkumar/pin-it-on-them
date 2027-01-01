@@ -1,0 +1,224 @@
+import { Board } from "./board.ts";
+import { amountsIn } from "./money.ts";
+import { MaskedLine } from "./mask.ts";
+import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type Role, type SourceFile } from "./types.ts";
+
+/** What the model hands back. Nothing in it is trusted until `buildCase` has found it in the files. */
+export interface Reading {
+  title?: string;
+  kind?: string;
+  points?: Partial<Record<PointKey, string>>;
+  proofs?: { file?: number; line?: number; quote?: string; say?: string; point?: string; side?: string; amount?: number | null; role?: string }[];
+}
+
+const ROLES: Role[] = ["paid", "refunded", "deduct", "none"];
+const isPoint = (value: unknown): value is PointKey => POINTS.includes(value as PointKey);
+const tidy = (value: unknown, max: number): string => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+
+export class Masked {
+  readonly lines: Map<number, MaskedLine>[];
+  constructor(readonly files: SourceFile[], readonly names: [string, string][]) {
+    this.lines = files.map(file => new Map(file.lines.map(line => [line.n, new MaskedLine(line.text, names)])));
+  }
+  unmask(text: string, me: string, them: string): string {
+    return text.replace(/\bTHEM\b/g, them).replace(/\bME\b/g, me);
+  }
+  /** Finds a quote where the model said it was, then anywhere in that file, then in the others. */
+  locate(file: number, line: number, quote: string): { file: number; line: number; quote: string } | null {
+    const here = this.lines[file]?.get(line)?.find(quote);
+    if (here) return { file, line, quote: here };
+    const order = [file, ...this.files.map((_, index) => index).filter(index => index !== file)];
+    for (const index of order) {
+      for (const [n, masked] of this.lines[index] ?? []) {
+        const found = masked.find(quote);
+        if (found) return { file: index, line: n, quote: found };
+      }
+    }
+    return null;
+  }
+}
+
+/** Keeps only what is really in the files: each quote is found word for word, each sum is read from its own quote. */
+export function buildCase(reading: Reading, masked: Masked, me: string, them: string): CaseFile {
+  const proofs: Proof[] = [];
+  const rejected: CaseFile["rejected"] = [];
+  const say = (text: unknown, max: number) => masked.unmask(tidy(text, max), me, them);
+  for (const item of Array.isArray(reading.proofs) ? reading.proofs : []) {
+    const quote = tidy(item?.quote, 400);
+    if (!quote || !isPoint(item.point)) continue;
+    const at = quote.replace(/[^\p{L}\p{N}]/gu, "").length < 2 ? null
+      : masked.locate(Number(item.file ?? 1) - 1, Number(item.line ?? 0), quote);
+    if (!at) {
+      rejected.push({ quote, why: "not in your files" });
+      continue;
+    }
+    const source = masked.files[at.file];
+    const line = source.lines.find(entry => entry.n === at.line)!;
+    if (proofs.some(other => other.source === source.name && other.line === at.line && other.point === item.point)) continue;
+    const sums = amountsIn(at.quote);
+    const claimed = Number(item.amount);
+    const amount = sums.includes(claimed) ? claimed : sums.length === 1 ? sums[0] : null;
+    const role = ROLES.includes(item.role as Role) ? item.role as Role : "none";
+    proofs.push({
+      id: `p${proofs.length + 1}`,
+      point: item.point,
+      side: item.side === "against" ? "against" : "for",
+      source: source.name,
+      line: at.line,
+      quote: at.quote,
+      say: say(item.say, 140) || at.quote,
+      ...(line.who ? { who: line.who } : {}),
+      ...(line.date ? { date: line.date } : {}),
+      amount,
+      role: amount === null ? "none" : role,
+    });
+  }
+  const defaults: Record<PointKey, string> = {
+    gave: "You paid", agreed: "They agreed", kept: "You kept your side", broke: "They did not keep theirs",
+  };
+  return {
+    title: say(reading.title, 60) || "My case",
+    me, them,
+    kind: reading.kind === "company" ? "company" : "person",
+    points: Object.fromEntries(POINTS.map(key => [key, say(reading.points?.[key], 90) || defaults[key]])) as Record<PointKey, string>,
+    proofs, rejected,
+  };
+}
+
+/** One total from many mentions: the same sum seen twice counts once, and parts that add up to a total are that total. */
+export function total(amounts: number[]): number {
+  const sums = [...new Set(amounts)].sort((a, b) => b - a);
+  const rest = sums.slice(1).reduce((a, b) => a + b, 0);
+  return sums.length > 2 && sums[0] === rest ? sums[0] : sums[0] === undefined ? 0 : sums[0] + rest;
+}
+
+export type PointState = "firm" | "file" | "thread" | "gone";
+export type Verdict = "holds" | "thread" | "falls";
+
+export interface PointView {
+  key: PointKey;
+  state: PointState;
+  /** Proofs still up, strongest first. The first is the one the point rests on. */
+  up: string[];
+  files: string[];
+  disputed: string[];
+}
+
+export interface Standing {
+  board: Board;
+  verdict: Verdict;
+  amount: number;
+  points: PointView[];
+}
+
+export interface Pressure {
+  pulled?: ReadonlySet<string>;
+  thrown?: ReadonlySet<string>;
+  /** Attacks made by the other side and not answered yet. */
+  attacks?: Attack[];
+  /** What was done about each answered attack. */
+  answers?: ReadonlyMap<string, { kind: "proof"; proof: string } | { kind: "concede" }>;
+}
+
+const WEIGHT: Record<SourceFile["kind"], number> = { paper: 4, mail: 3, picture: 2, chat: 1, note: 0 };
+
+/**
+ * Puts the case on an Irys board, then takes away what `pressure` takes away. Irys decides what falls: withdrawing a
+ * record reopens every decision that rests on it, and quotes are checked against the files by its own rules.
+ */
+export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressure = {}): Standing {
+  const { pulled = new Set(), thrown = new Set(), attacks = [], answers = new Map() } = pressure;
+  const corpus = new Map(files.map(file => [file.name, file.text]));
+  const byName = new Map(files.map(file => [file.name, file]));
+  const board = Board.open("case", `${caseFile.title}: does it hold?`);
+  const ids = new Map<string, string>();
+  for (const proof of caseFile.proofs) {
+    ids.set(proof.id, board.append("record", {
+      type: "observation",
+      standing: "established",
+      content: proof.say,
+      target_ids: [proof.side === "for" ? proof.point : `against-${proof.point}`],
+      anchors: proof.amount ? [String(proof.amount)] : [],
+      provenance: {
+        source_id: proof.source, quote: proof.quote, verification_status: "verified", locator: `line ${proof.line}`,
+      },
+    }));
+  }
+  const first = board.check(corpus).groundings;
+  const good = new Set([...first].filter(([, result]) => result.grounding === "verified").map(([record]) => record.id));
+  const ranked = (key: PointKey) => caseFile.proofs
+    .filter(proof => proof.side === "for" && proof.point === key && good.has(ids.get(proof.id)!))
+    .sort((a, b) => (WEIGHT[byName.get(b.source)?.kind ?? "note"] - WEIGHT[byName.get(a.source)?.kind ?? "note"]));
+  const isUp = (proof: Proof) => !pulled.has(proof.id) && !thrown.has(proof.source);
+
+  const claims = new Map<PointKey, string>();
+  const claim = (key: PointKey, basis: Proof, old?: string) => claims.set(key, board.append("record", {
+    type: "claim", standing: "derived", content: caseFile.points[key],
+    closure_basis: [ids.get(basis.id)!], evidence_refs: ranked(key).map(proof => ids.get(proof.id)!),
+    links: old ? [{ target_id: old, kind: "supersedes" }] : [],
+  }));
+  for (const key of POINTS) {
+    const basis = ranked(key)[0];
+    if (basis) claim(key, basis);
+  }
+  const decide = (old?: string) => claims.size < POINTS.length ? undefined : board.append("record", {
+    type: "decision", content: `${caseFile.them} owes ${caseFile.me}`,
+    closure_basis: POINTS.map(key => claims.get(key)!),
+    links: old ? [{ target_id: old, kind: "supersedes" }] : [],
+  });
+  let demand = decide();
+
+  for (const proof of caseFile.proofs) {
+    if (!isUp(proof)) board.append("withdraw", { record_id: ids.get(proof.id)! });
+  }
+  // Where a point has another proof, it is tied to that one; the demand is then made again on the new ties.
+  for (const key of POINTS) {
+    const old = claims.get(key);
+    if (!old || board.record(board.record(old)!.closure_basis[0])!.status !== "withdrawn") continue;
+    const next = ranked(key).find(isUp);
+    board.append("withdraw", { record_id: old });
+    if (next) claim(key, next, old);
+    else claims.delete(key);
+  }
+  if (demand && board.record(demand)!.status === "reopened" && claims.size === POINTS.length) {
+    const old = demand;
+    board.append("withdraw", { record_id: old });
+    demand = decide(old);
+  }
+
+  const disputed = new Map<PointKey, string[]>();
+  let conceded = 0;
+  for (const attack of attacks) {
+    const target = claims.get(attack.point);
+    const answer = answers.get(attack.id);
+    if (answer?.kind === "concede") conceded += attack.deduct ?? 0;
+    if (!target) continue;
+    const challenge = board.append("challenge", { record_id: target, content: attack.say });
+    if (answer) {
+      board.append("resolve", {
+        record_id: challenge,
+        content: answer.kind === "concede" ? "Accepted and taken off the sum" : "Answered with proof",
+        closure_basis: answer.kind === "proof" && ids.has(answer.proof) ? [ids.get(answer.proof)!] : [],
+      });
+    } else {
+      disputed.set(attack.point, [...disputed.get(attack.point) ?? [], attack.id]);
+    }
+  }
+
+  const { groundings } = board.check(corpus);
+  const points = POINTS.map((key): PointView => {
+    const up = ranked(key).filter(isUp);
+    const from = board.sourcesFor(key, groundings);
+    const state: PointState = !up.length ? "gone" : up.length === 1 ? "thread" : from.length === 1 ? "file" : "firm";
+    return { key, state, up: up.map(proof => proof.id), files: from, disputed: disputed.get(key) ?? [] };
+  });
+  const money = (role: Role) => caseFile.proofs.filter(proof => proof.role === role && proof.amount && isUp(proof)).map(proof => proof.amount!);
+  const amount = Math.max(0, total(money("paid")) - total(money("refunded")) - conceded);
+  const fell = points.some(point => point.state === "gone");
+  return {
+    board,
+    verdict: fell ? "falls" : points.some(point => point.state === "thread" || point.disputed.length) ? "thread" : "holds",
+    amount,
+    points,
+  };
+}
