@@ -42,10 +42,17 @@
     "own": false
    },
    {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Shetty.txt:10",
+    "quote": "Will return deposit same week after you leave",
+    "own": false
+   },
+   {
     "point": "kept",
     "side": "for",
     "at": "chat with Shetty.txt:11",
-    "quote": "flat is empty and cleaned. Keys given",
+    "quote": "flat is empty and cleaned. Keys given to watchman",
     "own": true
    },
    {
@@ -70,15 +77,10 @@
     "own": true
    }
   ],
-  "right": 7,
-  "pinned": 7,
+  "right": 8,
+  "pinned": 8,
   "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "class",
@@ -90,22 +92,22 @@
   "points": {
    "gave": "firm",
    "agreed": "firm",
-   "kept": "firm",
+   "kept": "file",
    "broke": "firm"
   },
   "pins": [
    {
     "point": "gave",
     "side": "for",
-    "at": "fee receipt.txt:5",
-    "quote": "Amount received: Rs. 64,000",
+    "at": "mails with Zenith Classes.txt:7",
+    "quote": "We have received your fee of Rs. 64,000",
     "own": false
    },
    {
     "point": "gave",
     "side": "for",
-    "at": "mails with Zenith Classes.txt:7",
-    "quote": "received your fee of Rs. 64,000",
+    "at": "fee receipt.txt:5",
+    "quote": "Amount received: Rs. 64,000",
     "own": false
    },
    {
@@ -132,8 +134,8 @@
    {
     "point": "kept",
     "side": "for",
-    "at": "chat with Zenith counsellor.txt:1",
-    "quote": "it is only 4 days since payment",
+    "at": "mails with Zenith Classes.txt:18",
+    "quote": "Please refund Rs. 64,000",
     "own": true
    },
    {
@@ -142,6 +144,13 @@
     "at": "mails with Zenith Classes.txt:33",
     "quote": "fees once paid are not refundable",
     "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:5",
+    "quote": "Ma'am they are saying no refund",
+    "own": true
    },
    {
     "point": "broke",
@@ -158,28 +167,26 @@
     "own": false
    }
   ],
-  "right": 9,
-  "pinned": 9,
-  "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "right": 8,
+  "pinned": 10,
+  "wrong": [
+   "kept mails with Zenith Classes.txt:18 Please refund Rs. 64,000",
+   "broke chat with Zenith counsellor.txt:5 Ma'am they are saying no refund"
+  ],
+  "missed": []
  },
  {
   "id": "logo",
   "by": "model",
   "amount": 35000,
   "wanted": 35000,
-  "verdict": "thread",
+  "verdict": "falls",
   "invented": [],
   "points": {
-   "gave": "firm",
-   "agreed": "file",
-   "kept": "thread",
-   "broke": "thread"
+   "gave": "file",
+   "agreed": "firm",
+   "kept": "gone",
+   "broke": "file"
   },
   "pins": [
    {
@@ -192,8 +199,8 @@
    {
     "point": "gave",
     "side": "for",
-    "at": "invoice.txt:4",
-    "quote": "Logo, menu and signboard design          Rs. 35,000",
+    "at": "chat with Kabir.txt:8",
+    "quote": "Got the files, board is going to print today",
     "own": false
    },
    {
@@ -206,19 +213,12 @@
    {
     "point": "agreed",
     "side": "for",
-    "at": "chat with Kabir.txt:2",
-    "quote": "Logo, menu and signboard together 35,000.",
-    "own": true
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Kabir.txt:8",
-    "quote": "Got the files, board is going to print today",
+    "at": "invoice.txt:4",
+    "quote": "Logo, menu and signboard design          Rs. 35,000",
     "own": false
    },
    {
-    "point": "agreed",
+    "point": "broke",
     "side": "for",
     "at": "chat with Kabir.txt:10",
     "quote": "Bhai abhi cash tight hai, next month kar dunga pakka",
@@ -228,21 +228,17 @@
     "point": "broke",
     "side": "for",
     "at": "chat with Kabir.txt:12",
-    "quote": "10k se zyada nahi dunga",
+    "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua. 10k se zyada nahi dunga",
     "own": false
    }
   ],
   "right": 5,
-  "pinned": 7,
+  "pinned": 6,
   "wrong": [
-   "gave invoice.txt:4 Logo, menu and signboard design          Rs. 35,000",
-   "agreed chat with Kabir.txt:2 Logo, menu and signboard together 35,000."
+   "agreed invoice.txt:4 Logo, menu and signboard design          Rs. 35,000"
   ],
   "missed": [
-   null,
-   null,
-   null,
-   null
+   "kept"
   ]
  },
  {
@@ -255,15 +251,15 @@
   "points": {
    "gave": "firm",
    "agreed": "thread",
-   "kept": "thread",
+   "kept": "file",
    "broke": "file"
   },
   "pins": [
    {
     "point": "gave",
     "side": "for",
-    "at": "chat with Nikhil.txt:1",
-    "quote": "25000 ki zarurat hai. Mummy ka operation hai",
+    "at": "chat with Nikhil.txt:5",
+    "quote": "Mil gaya bhai, 25000",
     "own": false
    },
    {
@@ -283,8 +279,8 @@
    {
     "point": "kept",
     "side": "for",
-    "at": "chat with Nikhil.txt:5",
-    "quote": "Mil gaya bhai, 25000",
+    "at": "upi receipt.txt:4",
+    "quote": "10 May 2026",
     "own": false
    },
    {
@@ -300,19 +296,22 @@
     "at": "chat with Nikhil.txt:9",
     "quote": "Woh toh tune gift bola tha na?",
     "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "upi receipt.txt:1",
+    "quote": "UPI PAYMENT SUCCESSFUL",
+    "own": false
    }
   ],
   "right": 5,
-  "pinned": 6,
+  "pinned": 7,
   "wrong": [
-   "gave chat with Nikhil.txt:1 25000 ki zarurat hai. Mummy ka operation hai"
+   "kept upi receipt.txt:4 10 May 2026",
+   "kept upi receipt.txt:1 UPI PAYMENT SUCCESSFUL"
   ],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "lens",
@@ -322,7 +321,7 @@
   "verdict": "thread",
   "invented": [],
   "points": {
-   "gave": "file",
+   "gave": "thread",
    "agreed": "thread",
    "kept": "firm",
    "broke": "thread"
@@ -334,13 +333,6 @@
     "at": "chat with Farhan.txt:5",
     "quote": "Paid 18500 by UPI",
     "own": true
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Farhan.txt:2",
-    "quote": "18500 final",
-    "own": false
    },
    {
     "point": "agreed",
@@ -369,26 +361,12 @@
     "at": "chat with Farhan.txt:11",
     "quote": "The lens I got back has a scratch. Not my problem now",
     "own": false
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Farhan.txt:6",
-    "quote": "Received. Will courier today",
-    "own": false
    }
   ],
-  "right": 6,
-  "pinned": 7,
-  "wrong": [
-   "gave chat with Farhan.txt:2 18500 final"
-  ],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "right": 5,
+  "pinned": 5,
+  "wrong": [],
+  "missed": []
  },
  {
   "id": "salary",
@@ -400,10 +378,17 @@
   "points": {
    "gave": "thread",
    "agreed": "thread",
-   "kept": "file",
+   "kept": "thread",
    "broke": "thread"
   },
   "pins": [
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "mails with Brightline.txt:20",
+    "quote": "all your October projects, the laptop and the ID card were received today",
+    "own": false
+   },
    {
     "point": "agreed",
     "side": "for",
@@ -412,24 +397,10 @@
     "own": false
    },
    {
-    "point": "kept",
-    "side": "for",
-    "at": "mails with Brightline.txt:6",
-    "quote": "My last working day will be 31 October 2026.",
-    "own": true
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "mails with Brightline.txt:20",
-    "quote": "all your October projects, the laptop and the ID card were received today.",
-    "own": false
-   },
-   {
     "point": "gave",
     "side": "for",
     "at": "mails with Brightline.txt:27",
-    "quote": "My October salary of Rs. 42,000 has not come.",
+    "quote": "My October salary of Rs. 42,000 has not come",
     "own": true
    },
    {
@@ -440,27 +411,22 @@
     "own": false
    }
   ],
-  "right": 5,
-  "pinned": 5,
+  "right": 4,
+  "pinned": 4,
   "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "gym",
   "by": "model",
   "amount": 12000,
   "wanted": 10000,
-  "verdict": "falls",
+  "verdict": "thread",
   "invented": [],
   "points": {
-   "gave": "firm",
-   "agreed": "firm",
-   "kept": "gone",
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "file",
    "broke": "file"
   },
   "pins": [
@@ -472,13 +438,6 @@
     "own": false
    },
    {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Iron Barn.txt:4",
-    "quote": "I paid for 12 months and used only 2",
-    "own": true
-   },
-   {
     "point": "agreed",
     "side": "for",
     "at": "membership form.txt:4",
@@ -486,11 +445,18 @@
     "own": false
    },
    {
-    "point": "agreed",
+    "point": "kept",
     "side": "for",
     "at": "chat with Iron Barn.txt:3",
     "quote": "It will not open again, we are shutting down",
     "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Iron Barn.txt:4",
+    "quote": "I paid for 12 months and used only 2.",
+    "own": true
    },
    {
     "point": "broke",
@@ -507,19 +473,13 @@
     "own": true
    }
   ],
-  "right": 3,
+  "right": 4,
   "pinned": 6,
   "wrong": [
-   "gave chat with Iron Barn.txt:4 I paid for 12 months and used only 2",
-   "agreed chat with Iron Barn.txt:3 It will not open again, we are shutting down",
+   "kept chat with Iron Barn.txt:3 It will not open again, we are shutting down",
    "broke chat with Iron Barn.txt:6 The form says the months left will be returned"
   ],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "flight",
@@ -574,12 +534,7 @@
   "right": 5,
   "pinned": 5,
   "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "wedding",
@@ -589,9 +544,9 @@
   "verdict": "thread",
   "invented": [],
   "points": {
-   "gave": "file",
+   "gave": "thread",
    "agreed": "thread",
-   "kept": "file",
+   "kept": "thread",
    "broke": "thread"
   },
   "pins": [
@@ -600,13 +555,6 @@
     "side": "for",
     "at": "chat with Ramesh.txt:5",
     "quote": "50000 मिल गए, तारीख पक्की",
-    "own": false
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Ramesh.txt:2",
-    "quote": "एडवांस 50000 लगेगा",
     "own": false
    },
    {
@@ -624,13 +572,6 @@
     "own": true
    },
    {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Ramesh.txt:7",
-    "quote": "ठीक है जी, रद्द कर दी",
-    "own": false
-   },
-   {
     "point": "broke",
     "side": "for",
     "at": "chat with Ramesh.txt:9",
@@ -638,17 +579,10 @@
     "own": false
    }
   ],
-  "right": 5,
-  "pinned": 6,
-  "wrong": [
-   "gave chat with Ramesh.txt:2 एडवांस 50000 लगेगा"
-  ],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "right": 4,
+  "pinned": 4,
+  "wrong": [],
+  "missed": []
  },
  {
   "id": "wardrobe",
@@ -659,8 +593,8 @@
   "invented": [],
   "points": {
    "gave": "file",
-   "agreed": "file",
-   "kept": "thread",
+   "agreed": "thread",
+   "kept": "file",
    "broke": "file"
   },
   "pins": [
@@ -681,23 +615,16 @@
    {
     "point": "agreed",
     "side": "for",
-    "at": "chat with Salim.txt:2",
-    "quote": "Total 38000 lagega. 15000 advance, 3 hafte mein de dunga",
+    "at": "chat with Salim.txt:8",
+    "quote": "10000 wapas karunga",
     "own": false
    },
    {
     "point": "kept",
     "side": "for",
-    "at": "chat with Salim.txt:7",
-    "quote": "Ab cancel karo, advance wapas do",
+    "at": "chat with Salim.txt:5",
+    "quote": "3 hafte ho gaye, almirah kab aayegi?",
     "own": true
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Salim.txt:8",
-    "quote": "Theek hai sir cancel. 10000 wapas karunga",
-    "own": false
    },
    {
     "point": "broke",
@@ -712,17 +639,22 @@
     "at": "chat with Salim.txt:10",
     "quote": "Dukaan band hai abhi, baad mein dekhte hai",
     "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Salim.txt:2",
+    "quote": "Total 38000 lagega. 15000 advance, 3 hafte mein de dunga",
+    "own": false
    }
   ],
-  "right": 7,
+  "right": 5,
   "pinned": 7,
-  "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "wrong": [
+   "kept chat with Salim.txt:5 3 hafte ho gaye, almirah kab aayegi?",
+   "kept chat with Salim.txt:2 Total 38000 lagega. 15000 advance, 3 hafte mein de dunga"
+  ],
+  "missed": []
  },
  {
   "id": "fridge",
@@ -733,8 +665,8 @@
   "invented": [],
   "points": {
    "gave": "thread",
-   "agreed": "firm",
-   "kept": "thread",
+   "agreed": "thread",
+   "kept": "file",
    "broke": "file"
   },
   "pins": [
@@ -743,13 +675,6 @@
     "side": "for",
     "at": "order.txt:3",
     "quote": "CoolBox 190 L fridge: Rs. 21,990, paid by card",
-    "own": false
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "order.txt:4",
-    "quote": "Refund in 5 working days after pickup.",
     "own": false
    },
    {
@@ -769,56 +694,44 @@
    {
     "point": "broke",
     "side": "for",
+    "at": "chat with HomeNest support.txt:5",
+    "quote": "The refund is rejected",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
     "at": "chat with HomeNest support.txt:4",
     "quote": "No refund yet, it is 12 days",
     "own": true
    },
    {
-    "point": "broke",
+    "point": "kept",
     "side": "for",
-    "at": "chat with HomeNest support.txt:5",
-    "quote": "The refund is rejected",
-    "own": false
+    "at": "chat with HomeNest support.txt:6",
+    "quote": "Your man took the fridge from my hands",
+    "own": true
    }
   ],
   "right": 6,
   "pinned": 6,
   "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "tuition",
   "by": "model",
-  "amount": 24000,
+  "amount": 8000,
   "wanted": 16000,
-  "verdict": "falls",
+  "verdict": "thread",
   "invented": [],
   "points": {
    "gave": "firm",
    "agreed": "file",
-   "kept": "gone",
+   "kept": "thread",
    "broke": "thread"
   },
   "pins": [
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Anil Bhatt.txt:2",
-    "quote": "8000 a month, 3 classes a week",
-    "own": true
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Anil Bhatt.txt:3",
-    "quote": "I will pay at month end",
-    "own": false
-   },
    {
     "point": "gave",
     "side": "for",
@@ -836,16 +749,30 @@
    {
     "point": "gave",
     "side": "for",
-    "at": "chat with Anil Bhatt.txt:6",
-    "quote": "October also done. Total 16000",
-    "own": true
+    "at": "class register.txt:4",
+    "quote": "October 2026: 12 classes, signed by parent: A. Bhatt",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:3",
+    "quote": "I will pay at month end",
+    "own": false
    },
    {
     "point": "agreed",
     "side": "for",
     "at": "chat with Anil Bhatt.txt:7",
-    "quote": "Yes 16000. Some problem this week, next week sure",
+    "quote": "Yes 16000",
     "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:6",
+    "quote": "October also done.",
+    "own": true
    },
    {
     "point": "broke",
@@ -858,12 +785,7 @@
   "right": 7,
   "pinned": 7,
   "wrong": [],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "missed": []
  },
  {
   "id": "photos",
@@ -874,18 +796,11 @@
   "invented": [],
   "points": {
    "gave": "file",
-   "agreed": "thread",
-   "kept": "file",
-   "broke": "file"
+   "agreed": "file",
+   "kept": "thread",
+   "broke": "thread"
   },
   "pins": [
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:1",
-    "quote": "Wedding package 90000. 60000 before the date",
-    "own": false
-   },
    {
     "point": "gave",
     "side": "for",
@@ -897,22 +812,29 @@
     "point": "gave",
     "side": "for",
     "at": "chat with Studio Laal.txt:4",
-    "quote": "60000 received, thank you.",
+    "quote": "60000 received, thank you",
     "own": false
    },
    {
-    "point": "kept",
+    "point": "agreed",
     "side": "for",
-    "at": "chat with Studio Laal.txt:6",
-    "quote": "it is 54 days. Where are the photos?",
-    "own": true
+    "at": "chat with Studio Laal.txt:1",
+    "quote": "Photos in 45 days",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Studio Laal.txt:9",
+    "quote": "Will give 20000 back",
+    "own": false
    },
    {
     "point": "broke",
     "side": "for",
-    "at": "chat with Studio Laal.txt:9",
-    "quote": "Hard disk crashed, photos are gone.",
-    "own": false
+    "at": "chat with Studio Laal.txt:6",
+    "quote": "it is 54 days. Where are the photos?",
+    "own": true
    },
    {
     "point": "broke",
@@ -929,16 +851,252 @@
     "own": false
    }
   ],
-  "right": 6,
+  "right": 7,
   "pinned": 7,
-  "wrong": [
-   "kept chat with Studio Laal.txt:6 it is 54 days. Where are the photos?"
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "room",
+  "by": "model",
+  "amount": 8000,
+  "wanted": 8000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "file",
+   "agreed": "thread",
+   "kept": "file",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Green PG.txt:3",
+    "quote": "8000 bhej diye",
+    "own": true
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Green PG.txt:4",
+    "quote": "Mil gaye",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Green PG.txt:2",
+    "quote": "advance 8000. Chhodne par advance wapas",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Green PG.txt:7",
+    "quote": "Room khali kar diya, chaabi reception par di",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Green PG.txt:8",
+    "quote": "Chaabi mil gayi",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Green PG.txt:10",
+    "quote": "Cleaning mein lag gaya, kuch nahi bacha",
+    "own": false
+   }
   ],
-  "missed": [
-   null,
-   null,
-   null,
-   null
-  ]
+  "right": 6,
+  "pinned": 6,
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "concert",
+  "by": "model",
+  "amount": 4500,
+  "wanted": 4500,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "firm",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "ticket mail.txt:6",
+    "quote": "Paid: Rs. 4,500",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:2",
+    "quote": "How do I get my money back for 3 tickets?",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "ticket mail.txt:7",
+    "quote": "If the show is cancelled by us, ticket money is returned",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:3",
+    "quote": "Refunds will start soon",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:4",
+    "quote": "It is more than a month now. 4500 please",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:5",
+    "quote": "No cash refunds",
+    "own": false
+   }
+  ],
+  "right": 5,
+  "pinned": 6,
+  "wrong": [
+   "gave chat with Starlight Events.txt:2 How do I get my money back for 3 tickets?"
+  ],
+  "missed": []
+ },
+ {
+  "id": "translation",
+  "by": "model",
+  "amount": 22400,
+  "wanted": 22400,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:13",
+    "quote": "The full Telugu translation, 56 pages, is attached.",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:6",
+    "quote": "We will pay Rs. 400 a page, Rs. 22,400 in all",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:20",
+    "quote": "this is excellent. It has gone to the printer.",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:34",
+    "quote": "We can pay half now and nothing more.",
+    "own": false
+   }
+  ],
+  "right": 4,
+  "pinned": 4,
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "repair",
+  "by": "model",
+  "amount": 3200,
+  "wanted": 3200,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "file",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "bill.txt:4",
+    "quote": "Screen replaced: Rs. 3,200, PAID",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "bill.txt:5",
+    "quote": "If the screen fails, new screen or money back.",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:1",
+    "quote": "Bhaiya screen pe lines aa rahi hai",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:3",
+    "quote": "Phone aapke paas chhod diya hai",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:4",
+    "quote": "Haan dekh liya, 2 din mein bata dunga",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:5",
+    "quote": "3200 wapas kar do, screen ab bhi kharab hai",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:6",
+    "quote": "Paani gaya hai phone mein, warranty nahi milegi",
+    "own": false
+   }
+  ],
+  "right": 7,
+  "pinned": 7,
+  "wrong": [],
+  "missed": []
  }
 ]

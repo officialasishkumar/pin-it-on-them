@@ -1,0 +1,9 @@
+**The chat helps, but by itself it does not prove that you paid ₹15,000.** It supports that you and Salim discussed a custom almirah for ₹38,000, with ₹15,000 due in advance and delivery in three weeks. It also records your cancellation and refund demand, plus Salim’s later denial that he received any money. That denial makes the payment evidence especially important.
+
+The key missing item is **proof of the UPI transfer**: a bank statement or UPI transaction record showing the date, amount, recipient or UPI ID, transaction ID, and status. Keep the original chat on your phone and export it with the contact details and timestamps; a plain text copy may be challenged as incomplete or unauthenticated. For court use in India, electronic records are subject to the Bharatiya Sakshya Adhiniyam’s requirements, including section 63 for electronic-record evidence. [India Code: Bharatiya Sakshya Adhiniyam](https://www.indiacode.nic.in/indiacode/bitstream/123456789/20063/1/aa202347.pdf#page=30)
+
+Also gather the design you sent, any invoice or order confirmation, Salim’s shop/business details, and any messages or notices after the chat. If the transfer went to someone else’s UPI ID, you’ll need evidence connecting that account to Salim or his business. A dated written refund demand and proof it was delivered may help document your attempts to resolve this.
+
+**Assessment:** the chat supports an order and a dispute, but the payment record is the main gap in proving the ₹15,000 claim. The dates shown are in 2026; if those are correct, preserve everything and act promptly. India’s National Consumer Helpline accepts grievances, and says consumers may approach the appropriate Consumer Commission if unresolved. [National Consumer Helpline](https://consumerhelpline.gov.in/public/about)
+
+This is a practical evidence assessment, not a prediction of what a court or commission will decide.
