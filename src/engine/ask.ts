@@ -3,7 +3,7 @@ import { rupees } from "./money.ts";
 import { namesToHide } from "./mask.ts";
 import type { SentFile } from "./prompt.ts";
 import { readByRules } from "./rules.ts";
-import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type SourceFile } from "./types.ts";
+import { POINTS, type Attack, type CaseFile, type Proof, type SourceFile } from "./types.ts";
 
 export type Post = (path: string, body: unknown) => Promise<any>;
 
@@ -108,16 +108,17 @@ export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked:
     return { ...attack, id: "", ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask };
   });
   const extra = answer?.extra;
-  const at = extra && POINTS.includes(extra.point) && typeof extra.quote === "string" && clean(extra.say, 130)
+  const at = extra && typeof extra.quote === "string" && clean(extra.english, 130)
     ? masked.locate(Number(extra.file ?? 1) - 1, Number(extra.line ?? 0), extra.quote) : null;
   const source = at ? masked.files[at.file] : null;
   const theirs = at && source!.lines.find(line => line.n === at.line)?.who !== made.me;
   if (at && theirs && !found.some(attack => attack.source === source!.name && attack.line === at.line)) {
+    const known = made.proofs.find(proof => proof.source === source!.name && proof.line === at.line);
     found.push({
-      id: "", point: extra.point as PointKey,
-      proof: made.proofs.find(proof => proof.source === source!.name && proof.line === at.line)?.id ?? null,
+      id: "", point: known?.point ?? "broke", proof: known?.id ?? null,
       source: source!.name, line: at.line, quote: at.quote, deduct: null,
-      say: clean(extra.say, 130), ask: clean(extra.ask, 260),
+      // Now and then the model copies the line instead of putting it in plain words. The line is shown anyway.
+      say: masked.locate(at.file, at.line, String(extra.english)) ? "They give a reason." : clean(extra.english, 130), ask: clean(extra.ask, 260),
     });
   }
   // An attack that leans on a line comes before one that only says "more". Three is enough to answer in one go.

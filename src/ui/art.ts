@@ -46,11 +46,13 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
 }
 
 /** Sets text as large as fits, then cuts it with an ellipsis if it still does not. */
-function fit(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, sizes: number[], width: number, rows: number) {
+function fit(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, sizes: number[], width: number, most: number | ((size: number) => number)) {
+  const rowsAt = typeof most === "number" ? () => most : most;
+  const rows = rowsAt(sizes.at(-1)!);
   for (const size of sizes) {
     ctx.font = font(size);
     const lines = wrap(ctx, text, width);
-    if (lines.length <= rows && lines.every(line => ctx.measureText(line).width <= width)) return { lines, size };
+    if (lines.length <= rowsAt(size) && lines.every(line => ctx.measureText(line).width <= width)) return { lines, size };
   }
   const size = sizes.at(-1)!;
   ctx.font = font(size);
@@ -122,11 +124,11 @@ export function slip(proof: Proof, look: Look, w: number, h: number): HTMLCanvas
 
   const face = bubble || look === "sms" || look === "photo" ? "Hind" : "'Special Elite'";
   const font = (size: number) => `500 ${size}px ${face}, Hind, sans-serif`;
-  const top = 0.24;
-  const { lines, size } = fit(ctx, proof.quote, font, bubble ? [0.235, 0.21, 0.185] : [0.215, 0.19, 0.17], w - pad * 2, h > 1 ? 3 : 2);
-  const lead = size * 1.22;
+  const top = 0.2;
+  const { lines, size } = fit(ctx, proof.quote, font, bubble ? [0.24, 0.215, 0.19, 0.168] : [0.215, 0.19, 0.165], w - pad * 2, size => size < 0.18 ? 3 : 2);
+  const lead = size * 1.16;
   const block = lines.length * lead;
-  const room = h - top - 0.25;
+  const room = h - top - 0.27;
   let y = top + Math.max(0, (room - block) / 2) + size * 0.86;
   for (const line of lines) {
     if (!bubble) {
@@ -141,7 +143,7 @@ export function slip(proof: Proof, look: Look, w: number, h: number): HTMLCanvas
   ctx.fillStyle = "rgba(43,38,32,.62)";
   const meta = bubble ? `${proof.who?.split(" ")[0] ?? ""}  ${shortDate(proof.date)}`.trim() : proof.source.replace(/\.[a-z0-9]+$/i, "");
   ctx.textAlign = bubble ? "right" : "left";
-  ctx.fillText(meta.length > 34 ? `${meta.slice(0, 33)}…` : meta, bubble ? w - pad : pad, h - 0.115);
+  ctx.fillText(meta.length > 34 ? `${meta.slice(0, 33)}…` : meta, bubble ? w - pad : pad, h - 0.13);
   return el;
 }
 
@@ -176,7 +178,9 @@ export function card(text: string, w: number, h: number): HTMLCanvasElement {
 export function sign(them: string, amount: string, w: number, h: number): HTMLCanvasElement {
   const [el, ctx] = canvas(w, h);
   const random = seeded(them);
-  ctx.fillStyle = "#16386b";
+  const glaze = ctx.createLinearGradient(0, 0, w * 0.35, h * 2.4);
+  glaze.addColorStop(0, "#1d4685"); glaze.addColorStop(0.35, "#143263"); glaze.addColorStop(0.52, "#1b4381"); glaze.addColorStop(1, "#0f2850");
+  ctx.fillStyle = glaze;
   ctx.beginPath();
   ctx.roundRect(0, 0, w, h, 0.16);
   ctx.fill();
@@ -203,11 +207,11 @@ export function sign(them: string, amount: string, w: number, h: number): HTMLCa
     ctx.fillText(amount, start + left + 0.5, h / 2 + size * 0.34);
   } else {
     ctx.textAlign = "center";
-    const { lines, size } = fit(ctx, words, type, [0.48, 0.42, 0.36, 0.3], w - 0.7, 1);
-    ctx.fillText(lines[0], w / 2, 0.36 + size * 0.5);
-    ctx.font = type(0.86);
+    const { lines, size } = fit(ctx, words, type, [0.42, 0.37, 0.32, 0.27], w - 0.8, 1);
+    ctx.fillText(lines[0], w / 2, 0.37 + size * 0.5);
+    ctx.font = type(0.8);
     ctx.fillStyle = "#ffd34d";
-    ctx.fillText(amount, w / 2, h - 0.34);
+    ctx.fillText(amount, w / 2, h - 0.3);
   }
   // Chips in the enamel, at the edges.
   for (let i = 0; i < 26; i++) {
@@ -260,16 +264,16 @@ export function cork(): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } 
   };
   const [color, c] = make();
   const [height, b] = make();
-  c.fillStyle = "#c39058";
+  c.fillStyle = "#bd8a52";
   c.fillRect(0, 0, size, size);
   b.fillStyle = "#808080";
   b.fillRect(0, 0, size, size);
-  const tones = ["#d3a36a", "#b67f47", "#dbb07a", "#a56f3b", "#c8965d", "#8d5a2c", "#e2bb88"];
+  const tones = ["#c99a62", "#b58149", "#cfa26b", "#a9753f", "#c08d55", "#99673a", "#d3a874"];
   for (let i = 0; i < 15000; i++) {
     const x = random() * size, y = random() * size, r = 2 + random() ** 2 * 10;
     const tone = Math.floor(random() * tones.length);
     const shape = [r, r * (0.45 + random() * 0.5), random() * 3] as const;
-    c.globalAlpha = 0.25 + random() * 0.5;
+    c.globalAlpha = 0.2 + random() * 0.4;
     c.fillStyle = tones[tone];
     const level = Math.round(90 + random() * 90);
     b.globalAlpha = 0.5;
@@ -325,9 +329,9 @@ export function twine(): THREE.CanvasTexture {
   const el = document.createElement("canvas");
   el.width = 32; el.height = 32;
   const ctx = el.getContext("2d")!;
-  ctx.fillStyle = "#c2242f";
+  ctx.fillStyle = "#e02a36";
   ctx.fillRect(0, 0, 32, 32);
-  ctx.strokeStyle = "#7d0f18";
+  ctx.strokeStyle = "#9c1420";
   ctx.lineWidth = 7;
   for (const x of [-32, 0, 32]) {
     ctx.beginPath();

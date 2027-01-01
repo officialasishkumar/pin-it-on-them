@@ -1,0 +1,166 @@
+{
+ "files": [
+  "mails with Zenith Classes.txt",
+  "fee receipt.txt",
+  "chat with Zenith counsellor.txt"
+ ],
+ "case": {
+  "title": "NEET batch fee refund",
+  "me": "Arjun Verma",
+  "them": "Zenith Classes",
+  "kind": "company",
+  "points": {
+   "gave": "You paid the NEET batch fee",
+   "agreed": "They promised a full refund upon withdrawal",
+   "kept": "You withdrew before classes started",
+   "broke": "They refused to process your refund"
+  },
+  "proofs": [
+   {
+    "id": "p1",
+    "point": "gave",
+    "side": "for",
+    "source": "fee receipt.txt",
+    "line": 5,
+    "quote": "Amount received: Rs. 64,000",
+    "say": "You paid the fee.",
+    "own": false,
+    "date": "2026-11-09",
+    "amount": 64000,
+    "role": "paid"
+   },
+   {
+    "id": "p2",
+    "point": "agreed",
+    "side": "for",
+    "source": "mails with Zenith Classes.txt",
+    "line": 8,
+    "quote": "withdraws within 7 days of payment",
+    "say": "They agreed to a full refund.",
+    "own": false,
+    "who": "Zenith Classes Admissions",
+    "date": "2026-11-09",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p3",
+    "point": "agreed",
+    "side": "for",
+    "source": "chat with Zenith counsellor.txt",
+    "line": 2,
+    "quote": "Full refund aa jayega 10 working days mein",
+    "say": "They promised a full refund.",
+    "own": false,
+    "who": "Pooja Zenith",
+    "date": "2026-11-06",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p4",
+    "point": "kept",
+    "side": "for",
+    "source": "mails with Zenith Classes.txt",
+    "line": 17,
+    "quote": "I am withdrawing from the batch today, 6 November 2026",
+    "say": "You withdrew on time.",
+    "own": true,
+    "who": "Arjun Verma",
+    "date": "2026-11-06",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p5",
+    "point": "kept",
+    "side": "for",
+    "source": "mails with Zenith Classes.txt",
+    "line": 26,
+    "quote": "Your withdrawal request is registered.",
+    "say": "They accepted your withdrawal.",
+    "own": false,
+    "who": "Zenith Classes Admissions",
+    "date": "2026-11-06",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p6",
+    "point": "broke",
+    "side": "for",
+    "source": "mails with Zenith Classes.txt",
+    "line": 33,
+    "quote": "fees once paid are not refundable.",
+    "say": "They refused the refund.",
+    "own": false,
+    "who": "Zenith Classes Admissions",
+    "date": "2026-11-21",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p7",
+    "point": "broke",
+    "side": "for",
+    "source": "chat with Zenith counsellor.txt",
+    "line": 5,
+    "quote": "Ma'am they are saying no refund.",
+    "say": "They denied the refund.",
+    "own": true,
+    "who": "Arjun Verma",
+    "date": "2026-11-22",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p8",
+    "point": "broke",
+    "side": "for",
+    "source": "chat with Zenith counsellor.txt",
+    "line": 6,
+    "quote": "Sorry Arjun it is not in my hands now",
+    "say": "They will not pay.",
+    "own": false,
+    "who": "Pooja Zenith",
+    "date": "2026-11-22",
+    "amount": null,
+    "role": "none"
+   }
+  ],
+  "rejected": []
+ },
+ "attacks": [
+  {
+   "point": "gave",
+   "proof": "p1",
+   "deduct": null,
+   "source": "fee receipt.txt",
+   "line": 5,
+   "quote": "Amount received: Rs. 64,000",
+   "say": "Just one line shows you paid the NEET batch fee.",
+   "ask": "Sir, could you confirm you received my Rs.64,000 fee on 2 Nov 2026, as per receipt No.10882?",
+   "id": "a1"
+  },
+  {
+   "id": "a2",
+   "point": "broke",
+   "proof": "p6",
+   "source": "mails with Zenith Classes.txt",
+   "line": 33,
+   "quote": "Dear student, as per management decision fees once paid are not refundable. You may use the amount for another course within 12 months.",
+   "deduct": null,
+   "say": "Sorry Arjun Verma it is not in my hands now",
+   "ask": "Sir, could you clarify why the refund cannot be processed despite the policy?"
+  },
+  {
+   "point": "kept",
+   "proof": "p4",
+   "deduct": null,
+   "say": "One file is all that shows you withdrew before classes started.",
+   "ask": "Sir, please confirm my withdrawal was logged on 6 Nov 2026, before the batch started on 9 Nov, right?",
+   "id": "a3"
+  }
+ ],
+ "replies": {}
+}

@@ -46,6 +46,7 @@ export class Plate {
     this.flight = null;
     for (let i = 0; i < 4; i++) {
       const [u, v] = CORNERS[i];
+      this.at[i * 3 + 2] = Math.max(this.at[i * 3 + 2], this.back);
       this.was[i * 3] = this.at[i * 3] - (vx - v * this.h * twist) * STEP;
       this.was[i * 3 + 1] = this.at[i * 3 + 1] - (vy + u * this.w * twist) * STEP;
       this.was[i * 3 + 2] = this.at[i * 3 + 2] - (vz + v * tip) * STEP;
@@ -134,6 +135,8 @@ export class Plate {
     }
     for (let i = 0; i < 12; i += 3) {
       if (at[i + 2] < this.back) {
+        // No bounce off the board: what it gains by being moved out must not become speed.
+        was[i + 2] = Math.min(this.back, was[i + 2] + this.back - at[i + 2]);
         at[i + 2] = this.back;
         was[i] += (at[i] - was[i]) * 0.004;
       }
@@ -226,10 +229,12 @@ export class Cord {
     if (this.cut !== null) return;
     this.tied = false;
     this.cut = node;
-    for (const i of [node, node + 1]) {
-      if (i < 0 || i >= NODES) continue;
-      this.was[i * 3] = this.at[i * 3] - (Math.random() - 0.5) * 0.03;
-      this.was[i * 3 + 2] = this.at[i * 3 + 2] - 0.02;
+    // The loose ends whip to one side; a cord left perfectly straight would balance on its end.
+    const side = Math.random() < 0.5 ? -1 : 1;
+    for (let i = 0; i < NODES; i++) {
+      const loose = i <= node ? i / Math.max(1, node) : (NODES - 1 - i) / (NODES - 1 - node);
+      this.was[i * 3] = this.at[i * 3] - side * loose * (0.02 + Math.random() * 0.02);
+      this.was[i * 3 + 2] = this.at[i * 3 + 2] - loose * 0.012;
     }
   }
 

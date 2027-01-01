@@ -1,0 +1,138 @@
+{
+ "files": [
+  "chat with Kabir.txt",
+  "invoice.txt"
+ ],
+ "case": {
+  "title": "Cafe Branding Design Payment",
+  "me": "Meher Gill",
+  "them": "Kabir Sethi",
+  "kind": "person",
+  "points": {
+   "gave": "You delivered logo, menu, and signboard files",
+   "agreed": "They agreed to pay ₹35,000 on delivery",
+   "kept": "You completed the work and sent files",
+   "broke": "They refused to pay the full amount"
+  },
+  "proofs": [
+   {
+    "id": "p1",
+    "point": "gave",
+    "side": "for",
+    "source": "chat with Kabir.txt",
+    "line": 7,
+    "quote": "All final files are in the drive link.",
+    "say": "You delivered the final work.",
+    "own": true,
+    "who": "Meher Gill",
+    "date": "2026-10-27",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p2",
+    "point": "gave",
+    "side": "for",
+    "source": "invoice.txt",
+    "line": 4,
+    "quote": "Logo, menu and signboard design          Rs. 35,000",
+    "say": "The total price is 35,000.",
+    "own": false,
+    "who": "Meher Gill, Design",
+    "date": "2026-11-05",
+    "amount": 35000,
+    "role": "none"
+   },
+   {
+    "id": "p3",
+    "point": "agreed",
+    "side": "for",
+    "source": "chat with Kabir.txt",
+    "line": 3,
+    "quote": "35k done, deliver by 25th Oct",
+    "say": "They agreed to pay 35,000.",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-10-03",
+    "amount": 35000,
+    "role": "none"
+   },
+   {
+    "id": "p4",
+    "point": "agreed",
+    "side": "for",
+    "source": "chat with Kabir.txt",
+    "line": 10,
+    "quote": "Bhai abhi cash tight hai, next month kar dunga pakka",
+    "say": "They promised to pay next month.",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-11-05",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p5",
+    "point": "kept",
+    "side": "for",
+    "source": "chat with Kabir.txt",
+    "line": 8,
+    "quote": "Got the files, board is going to print today",
+    "say": "They received the completed work.",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-10-28",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p6",
+    "point": "broke",
+    "side": "for",
+    "source": "chat with Kabir.txt",
+    "line": 12,
+    "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua.",
+    "say": "They claim they won't use your work.",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-12-14",
+    "amount": null,
+    "role": "none"
+   }
+  ],
+  "rejected": []
+ },
+ "attacks": [
+  {
+   "point": "kept",
+   "proof": "p5",
+   "deduct": null,
+   "source": "chat with Kabir.txt",
+   "line": 8,
+   "quote": "Got the files, board is going to print today",
+   "say": "Just one line shows you completed the work and sent files.",
+   "ask": "Sir, just to confirm: you received all final files on 27 Oct, right?",
+   "id": "a1"
+  },
+  {
+   "id": "a2",
+   "point": "broke",
+   "proof": "p6",
+   "source": "chat with Kabir.txt",
+   "line": 12,
+   "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua. 10k se zyada nahi dunga",
+   "deduct": null,
+   "say": "Your logo wasn't used.",
+   "ask": "Sir, could you clarify why the logo wasn't used and confirm the payment amount?"
+  },
+  {
+   "point": "agreed",
+   "proof": "p3",
+   "deduct": null,
+   "say": "One file is all that shows they agreed to pay ₹35,000 on delivery.",
+   "ask": "Sir, please confirm we agreed on full ₹35,000 payment upon delivery?",
+   "id": "a3"
+  }
+ ],
+ "replies": {}
+}

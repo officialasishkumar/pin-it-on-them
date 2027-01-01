@@ -7,8 +7,8 @@ import { card, cork, gap, lookOf, sign, slip, texture, twine, wood } from "./art
 import { Cord, NODES, Plate, World, type Pose } from "./physics.ts";
 import { Scissors } from "./scissors.ts";
 
-const SLIP = { w: 2.7, h: 0.9 };
-const ROW = 0.99;
+const SLIP = { w: 2.7, h: 1 };
+const ROW = 1.08;
 const RINGS = 26;
 const SIDES = 6;
 
@@ -29,8 +29,8 @@ function plan(tall: boolean) {
   const signSize = tall ? { w: 6.1, h: 1.5 } : { w: 12.9, h: 1.42 };
   const offset = tall ? 0.2 : 0.38;
   const columns = tall ? [-1.6, 1.6, -1.6, 1.6] : [-5.6, -1.87, 1.87, 5.6];
-  const cards = tall ? [-3.18, -3.18, -7.42, -7.42] : [-3.55, -3.55, -3.55, -3.55];
-  const signY = tall ? -9.22 : -5.42;
+  const cards = tall ? [-3.55, -3.55, -8.05, -8.05] : [-3.85, -3.85, -3.85, -3.85];
+  const signY = tall ? -9.82 : -5.68;
   const floor = signY - signSize.h / 2 - (tall ? 0.5 : 0.62);
   const ties = tall ? [-0.055, 0.055, -0.42, 0.42] : columns.map(x => x / signSize.w);
   const cardTie = tall ? [0.455, -0.455, -0.3, 0.3] : [0, 0, 0, 0];
@@ -79,7 +79,7 @@ export class Stage {
   constructor(private readonly canvas: HTMLCanvasElement, private readonly events: Events) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.NoToneMapping;
     const studio = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = studio.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -105,9 +105,9 @@ export class Stage {
 
   private buildBoard(): void {
     const { map, bump } = this.cork;
-    map.repeat.set(9, 9);
-    bump.repeat.set(9, 9);
-    this.corkMesh = new THREE.Mesh(new THREE.PlaneGeometry(54, 54), new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.6, roughness: 0.96 }));
+    map.repeat.set(13, 13);
+    bump.repeat.set(13, 13);
+    this.corkMesh = new THREE.Mesh(new THREE.PlaneGeometry(54, 54), new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.1, roughness: 0.96 }));
     this.corkMesh.receiveShadow = true;
     const grain = wood();
     grain.repeat.set(4, 1);
@@ -153,7 +153,7 @@ export class Stage {
 
   // ---------- putting a case up
 
-  show(made: CaseFile, files: SourceFile[], standing: Standing, cut: ReadonlySet<PointKey>, enter: boolean): void {
+  show(made: CaseFile, files: SourceFile[], standing: Standing, cut: ReadonlySet<PointKey>, enter: boolean, fresh: ReadonlySet<string> = new Set()): void {
     this.clear();
     this.current = { made, files, standing, cut };
     const { layout } = this;
@@ -190,7 +190,7 @@ export class Stage {
         const shift = count === 1 ? 0 : count === 2 ? (index ? layout.offset : -layout.offset) : [-layout.offset, layout.offset, 0][index];
         const tie = count === 1 ? 0 : count === 2 ? (index ? 0.43 : -0.43) : [-0.44, 0.44, 0][index];
         const angle = (((proof.line * 7 + index * 13) % 9) - 4) * 0.008;
-        const home: Pose = { x: x + shift, y: y + 0.96 + (2.55 - row) * ROW - (this.tall ? 0.08 : 0), z: 0.05, angle };
+        const home: Pose = { x: x + shift, y: y + 1.0 + (2.5 - row) * ROW - (this.tall ? 0.12 : 0), z: 0.05, angle };
         const paper = new Plate(SLIP.w, SLIP.h, home, 5, 0.28);
         paper.air = 0.012;
         const look = lookOf(proof, files.find(file => file.name === proof.source), made.me);
@@ -206,7 +206,7 @@ export class Stage {
         world.plates.push(paper);
       });
       if (!count) {
-        const empty = this.patch("+", { x, y: y + 0.96 + 1.55 * ROW, z: 0.02, angle: 0 }, "");
+        const empty = this.patch("+", { x, y: y + 1.0 + 1.5 * ROW, z: 0.02, angle: 0 }, "");
         empty.userData = { fill: key };
         empty.visible = true;
         this.gaps.push(empty);
@@ -220,7 +220,11 @@ export class Stage {
     if (enter) this.enter();
     this.signUp = true;
     this.update(standing, cut, !enter);
-    this.resizeSoon();
+    for (const item of this.slips) {
+      if (!fresh.has(item.proof.id) || !item.up) continue;
+      item.plate.place({ x: 0, y: layout.floor - 3, z: 4, angle: 0.5 });
+      this.pinBack(item);
+    }
     this.wake();
   }
 
@@ -331,7 +335,7 @@ export class Stage {
     pin.speed.set((Math.random() - 0.5) * 3, 3.5 + Math.random() * 2, 7);
     plate.floor = null;
     if (this.held?.slip === item) plate.release();
-    else plate.release((Math.random() - 0.5) * 2.4, 2.2, 4.2, (Math.random() - 0.5) * 2.5, -5);
+    else plate.release((Math.random() - 0.5) * 3, 2.6, 7, (Math.random() - 0.5) * 3, -7);
     this.after(0.5, () => { if (!item.up) item.hole.visible = true; });
     this.wake();
   }
@@ -518,7 +522,6 @@ export class Stage {
 
   private after(seconds: number, run: () => void): void { this.later.push({ at: this.clock + seconds, run }); }
   private thud(force: number): void { if (!this.still) this.shake = Math.max(this.shake, force); }
-  private resizeSoon(): void { /* The layout is already sized; kept so that show() works before the first resize. */ }
   wake(): void { this.quiet = 0; }
 
   private frame(now: number): void {

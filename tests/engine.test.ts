@@ -197,7 +197,7 @@ test("the weak spots come from the board, with or without a model", async () => 
 
 test("an extra attack needs a real line", async () => {
   const { files, made } = depositCase();
-  const argue = async (quote: string) => (await attackCase(made, files, async () => ({ messages: [{ spot: 2, ask: "THEM, you got the keys?" }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }))).attacks;
+  const argue = async (quote: string) => (await attackCase(made, files, async () => ({ messages: [{ spot: 2, ask: "THEM, you got the keys?" }], extra: { file: 1, line: 18, quote, english: "THEM paid for painting." } }))).attacks;
   expect((await argue("Painting ka kharcha bahut aaya hai")).at(-1)).toMatchObject({ say: "Mahesh Shetty paid for painting.", line: 18 });
   expect((await argue("He has all the bills")).map(attack => attack.ask)).toEqual(["", "Mahesh Shetty, you got the keys?"]);
 });

@@ -1,0 +1,186 @@
+{
+ "files": [
+  "chat with Shetty.txt",
+  "rent agreement.txt",
+  "bank sms.txt"
+ ],
+ "case": {
+  "title": "Indiranagar Flat Deposit Refund",
+  "me": "Riya Nair",
+  "them": "Mahesh Shetty",
+  "kind": "person",
+  "points": {
+   "gave": "You paid the security deposit of ₹80,000",
+   "agreed": "They agreed to refund the deposit after vacating",
+   "kept": "You vacated the flat and returned the keys",
+   "broke": "They refused to return the deposit after deductions"
+  },
+  "proofs": [
+   {
+    "id": "p1",
+    "point": "gave",
+    "side": "for",
+    "source": "bank sms.txt",
+    "line": 2,
+    "quote": "Rs.80,000.00 debited from A/c XX4471 on 28-09-25 to MAHESH SHETTY",
+    "say": "You paid the deposit to Mahesh Shetty.",
+    "own": false,
+    "date": "2025-09-28",
+    "amount": 80000,
+    "role": "paid"
+   },
+   {
+    "id": "p2",
+    "point": "gave",
+    "side": "for",
+    "source": "chat with Shetty.txt",
+    "line": 6,
+    "quote": "80000 received",
+    "say": "Mahesh Shetty received the deposit.",
+    "own": false,
+    "who": "Mahesh Shetty",
+    "date": "2025-09-28",
+    "amount": 80000,
+    "role": "paid"
+   },
+   {
+    "id": "p3",
+    "point": "agreed",
+    "side": "for",
+    "source": "chat with Shetty.txt",
+    "line": 3,
+    "quote": "Deposit fully refundable when you vacate",
+    "say": "Mahesh Shetty promised a full refund.",
+    "own": false,
+    "who": "Mahesh Shetty",
+    "date": "2025-09-12",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p4",
+    "point": "agreed",
+    "side": "for",
+    "source": "rent agreement.txt",
+    "line": 6,
+    "quote": "Owner shall refund the deposit within 15 days",
+    "say": "Mahesh Shetty must refund within 15 days.",
+    "own": false,
+    "date": "2025-09-30",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p5",
+    "point": "kept",
+    "side": "for",
+    "source": "chat with Shetty.txt",
+    "line": 11,
+    "quote": "flat is empty and cleaned. Keys given",
+    "say": "You vacated and returned keys.",
+    "own": true,
+    "who": "Riya Nair",
+    "date": "2026-08-14",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p6",
+    "point": "kept",
+    "side": "against",
+    "source": "chat with Shetty.txt",
+    "line": 14,
+    "quote": "1200 kaat lijiye uske liye",
+    "say": "You agreed to a 1200 deduction.",
+    "own": true,
+    "who": "Riya Nair",
+    "date": "2026-08-16",
+    "amount": 1200,
+    "role": "deduct"
+   },
+   {
+    "id": "p7",
+    "point": "broke",
+    "side": "for",
+    "source": "chat with Shetty.txt",
+    "line": 18,
+    "quote": "Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya",
+    "say": "Mahesh Shetty kept deposit for painting.",
+    "own": false,
+    "who": "Mahesh Shetty",
+    "date": "2026-09-05",
+    "amount": null,
+    "role": "none"
+   },
+   {
+    "id": "p8",
+    "point": "broke",
+    "side": "for",
+    "source": "chat with Shetty.txt",
+    "line": 20,
+    "quote": "calling since 10 days, you are not picking up",
+    "say": "Mahesh Shetty is ignoring your calls.",
+    "own": true,
+    "who": "Riya Nair",
+    "date": "2026-09-19",
+    "amount": null,
+    "role": "none"
+   }
+  ],
+  "rejected": []
+ },
+ "attacks": [
+  {
+   "point": "kept",
+   "proof": "p6",
+   "source": "chat with Shetty.txt",
+   "line": 14,
+   "quote": "1200 kaat lijiye uske liye",
+   "deduct": 1200,
+   "say": "You said to take ₹1,200 off.",
+   "ask": "",
+   "id": "a1"
+  },
+  {
+   "point": "kept",
+   "proof": "p5",
+   "deduct": null,
+   "source": "chat with Shetty.txt",
+   "line": 11,
+   "quote": "flat is empty and cleaned. Keys given",
+   "say": "Only you say you vacated the flat and returned the keys.",
+   "ask": "Sir, just to confirm: you noted the flat was empty, cleaned and keys given, right?",
+   "id": "a2"
+  },
+  {
+   "id": "a3",
+   "point": "gave",
+   "proof": "p7",
+   "source": "chat with Shetty.txt",
+   "line": 18,
+   "quote": "Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya",
+   "deduct": null,
+   "say": "Painting ka kharcha bahut aaya hai.",
+   "ask": "Sir, please share the painting bill and cost details, right?"
+  }
+ ],
+ "replies": {
+  "a2": {
+   "file": "reply from Shetty.txt",
+   "proof": {
+    "id": "p90",
+    "point": "kept",
+    "side": "for",
+    "source": "reply from Shetty.txt",
+    "line": 3,
+    "quote": "Haan, keys usi din mil gayi thi",
+    "say": "They got the keys that day",
+    "own": false,
+    "who": "Mahesh Shetty",
+    "date": "2026-10-01",
+    "amount": null,
+    "role": "none"
+   }
+  }
+ }
+}
