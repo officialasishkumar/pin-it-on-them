@@ -64,8 +64,6 @@ export interface Attack {
   line?: number;
   quote?: string;
   deduct: number | null;
-  /** What would answer it. */
-  need: string;
-  /** A message that could get it. */
+  /** A message that could get the proof that answers it. */
   ask: string;
 }

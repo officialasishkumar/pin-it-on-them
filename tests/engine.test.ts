@@ -189,14 +189,14 @@ test("a quote with words skipped keeps its longest real piece", () => {
 test("the weak spots come from the board, with or without a model", async () => {
   const { files, made } = depositCase();
   const spots = weakSpots(made, files);
-  expect(spots.map(spot => [spot.point, spot.deduct])).toEqual([["kept", 1200], ["kept", null], ["broke", null]]);
+  expect(spots.map(spot => [spot.point, spot.deduct])).toEqual([["kept", 1200], ["kept", null]]);
   const attacks = await attackCase(made, files, async () => { throw new Error("offline"); });
-  expect(attacks.map(attack => attack.say)).toEqual(["You said this yourself.", "Only you say this.", "It is all in one file."]);
+  expect(attacks.map(attack => attack.say)).toEqual(["You said to take ₹1,200 off.", "Only you say you left and gave the keys."]);
 });
 
 test("an extra attack needs a real line", async () => {
   const { files, made } = depositCase();
-  const argue = (quote: string) => attackCase(made, files, async () => ({ attacks: [{ spot: 1, say: "You broke the tap." }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }));
+  const argue = (quote: string) => attackCase(made, files, async () => ({ messages: [{ spot: 2, ask: "THEM, you got the keys?" }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }));
   expect((await argue("Painting ka kharcha bahut aaya hai")).at(-1)).toMatchObject({ say: "Mahesh Shetty paid for painting.", line: 18 });
-  expect(await argue("He has all the bills")).toHaveLength(3);
+  expect((await argue("He has all the bills")).map(attack => attack.ask)).toEqual(["", "Mahesh Shetty, you got the keys?"]);
 });

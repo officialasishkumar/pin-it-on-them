@@ -1,4 +1,5 @@
 import { buildCase, Masked, stand, type Reading } from "./case.ts";
+import { rupees } from "./money.ts";
 import { namesToHide } from "./mask.ts";
 import type { SentFile } from "./prompt.ts";
 import { readByRules } from "./rules.ts";
@@ -31,7 +32,7 @@ export async function readCase(files: SourceFile[], me: string, them: string, po
   return { case: buildCase(readByRules(files, me), masked, me, them), by: "rules" };
 }
 
-type Spot = Omit<Attack, "id" | "say" | "need" | "ask"> & { why: string; say: string; need: string; ask: string };
+type Spot = Omit<Attack, "id"> & { why: string };
 
 /** Where the other side will push. Worked out from the board, so it is the same every time and never invented. */
 export function weakSpots(made: CaseFile, files: SourceFile[]): Spot[] {
@@ -39,32 +40,30 @@ export function weakSpots(made: CaseFile, files: SourceFile[]): Spot[] {
   const spots: Spot[] = [];
   for (const proof of made.proofs) {
     if (proof.side !== "against") continue;
+    const off = proof.role === "deduct" ? proof.amount : null;
     spots.push({
-      point: proof.point, proof: proof.id, source: proof.source, line: proof.line, quote: proof.quote,
-      deduct: proof.role === "deduct" ? proof.amount : null,
-      why: `ME wrote this, and it helps THEM: "${proof.quote}"${proof.role === "deduct" ? " (ME already agreed to take this sum off)" : ""}`,
-      say: "You said this yourself.", need: proof.role === "deduct" ? "Take it off the sum" : "Something that explains it", ask: "",
+      point: proof.point, proof: proof.id, source: proof.source, line: proof.line, quote: proof.quote, deduct: off,
+      say: off ? `You said to take ${rupees(off)} off.` : "You said this yourself.", ask: "",
+      why: off ? "ME already agreed to take this sum off. No message is needed." : `ME wrote this and it helps THEM: "${proof.quote}"`,
     });
   }
   const order = { gone: 0, thread: 1, file: 2, firm: 3 };
   for (const point of [...now.points].sort((a, b) => order[a.state] - order[b.state])) {
-    if (point.state === "firm") continue;
     const proof = made.proofs.find(item => item.id === point.up[0]);
     const own = point.up.length > 0 && point.up.every(id => made.proofs.find(item => item.id === id)!.own);
-    const said = made.points[point.key];
+    // Their own refusal in writing is not a weak proof of refusing.
+    if (point.state === "firm" || (point.key === "broke" && proof && !own)) continue;
+    const text = made.points[point.key];
+    const said = text.replace(/^(You|They)\b/, word => word.toLowerCase());
     spots.push({
       point: point.key, proof: proof?.id ?? null, deduct: null,
       ...(proof && point.state === "thread" ? { source: proof.source, line: proof.line, quote: proof.quote } : {}),
-      why: point.state === "gone" ? `Nothing in the files proves: "${said}"`
-        : own ? `Only ME's own words prove: "${said}". The line is: "${proof!.quote}"`
-          : point.state === "thread" ? `Only one line proves: "${said}". It is: "${proof!.quote}"`
-            : `All the proof of "${said}" is in one file`,
-      say: point.state === "gone" ? "Nothing shows this." : own ? "Only you say this." : point.state === "thread" ? "One line. That is all you have." : "It is all in one file.",
-      need: own || point.state === "gone" ? "Anything from them that says so" : "A second proof, from elsewhere",
-      ask: "Just to confirm in writing: this is correct, right?",
+      say: point.state === "gone" ? `Nothing shows ${said}.` : own ? `Only you say ${said}.` : point.state === "thread" ? `Just one line shows ${said}.` : `One file is all that shows ${said}.`,
+      ask: `Just to confirm in writing: ${said}, right?`,
+      why: point.state === "gone" ? `Nothing proves: "${text}"` : own ? `Only ME's own words prove: "${text}". The line is: "${proof!.quote}"` : `More proof is needed of: "${text}"`,
     });
   }
-  return spots.slice(0, 3);
+  return spots;
 }
 
 export async function attackCase(made: CaseFile, files: SourceFile[], post: Post): Promise<Attack[]> {
@@ -81,33 +80,28 @@ export async function attackCase(made: CaseFile, files: SourceFile[], post: Post
   return mergeAttacks(spots, answer, made, masked);
 }
 
-/** The model's words on the computed spots, and one attack of its own if the line it leans on is really there. */
+/** The model's messages for the computed spots, and one attack of its own if they really wrote the line it leans on. */
 export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked: Masked): Attack[] {
   const clean = (text: unknown, max: number) => text && text !== "null"
     ? masked.unmask(String(text).replace(/\s+/g, " ").trim().slice(0, max), made.me, made.them) : "";
-  const worded = spots.map((spot, index): Attack & { broad: boolean } => {
-    const words = (Array.isArray(answer?.attacks) ? answer.attacks : []).find((item: any) => Number(item?.spot) === index + 1);
-    const { why: _, ...rest } = spot;
-    return {
-      ...rest, id: "", broad: !spot.source && !spot.need.startsWith("Anything"),
-      say: clean(words?.say, 130) || spot.say,
-      need: clean(words?.need, 70) || spot.need,
-      ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask,
-    };
+  const found = spots.map((spot, index) => {
+    const words = (Array.isArray(answer?.messages) ? answer.messages : []).find((item: any) => Number(item?.spot) === index + 1);
+    const { why: _, ...attack } = spot;
+    return { ...attack, id: "", ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask };
   });
   const extra = answer?.extra;
   const at = extra && POINTS.includes(extra.point) && typeof extra.quote === "string" && clean(extra.say, 130)
     ? masked.locate(Number(extra.file ?? 1) - 1, Number(extra.line ?? 0), extra.quote) : null;
-  const source = at ? masked.files[at.file].name : "";
-  if (at && !worded.some(attack => attack.source === source && attack.line === at.line)) {
-    worded.push({
-      id: "", broad: false, point: extra.point as PointKey,
-      proof: made.proofs.find(proof => proof.source === source && proof.line === at.line)?.id ?? null,
-      source, line: at.line, quote: at.quote, deduct: null,
-      say: clean(extra.say, 130), need: clean(extra.need, 70) || "Something that answers it", ask: clean(extra.ask, 260),
+  const source = at ? masked.files[at.file] : null;
+  const theirs = at && source!.lines.find(line => line.n === at.line)?.who !== made.me;
+  if (at && theirs && !found.some(attack => attack.source === source!.name && attack.line === at.line)) {
+    found.push({
+      id: "", point: extra.point as PointKey,
+      proof: made.proofs.find(proof => proof.source === source!.name && proof.line === at.line)?.id ?? null,
+      source: source!.name, line: at.line, quote: at.quote, deduct: null,
+      say: clean(extra.say, 130), ask: clean(extra.ask, 260),
     });
   }
-  // A line that hurts comes before a point that merely sits in one file. Three is enough to answer in one go.
-  return worded.sort((a, b) => Number(a.broad) - Number(b.broad)).slice(0, 3).map(({ broad: _, ...attack }, index) => ({ ...attack, id: `a${index + 1}` }));
+  // An attack that leans on a line comes before one that only says "more". Three is enough to answer in one go.
+  return found.sort((a, b) => Number(!a.source) - Number(!b.source)).slice(0, 3).map((attack, index) => ({ ...attack, id: `a${index + 1}` }));
 }
-

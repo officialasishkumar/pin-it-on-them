@@ -25,5 +25,5 @@ await Promise.all((ids.length ? ids : Object.keys(truth)).map(async id => {
   for (const point of now.points) console.log(` ${point.key} [${point.state}] ${read.case.points[point.key]}`);
   for (const proof of read.case.proofs) console.log(`  ${proof.side === "for" ? "+" : "-"} ${proof.point} ${proof.source}:${proof.line} "${proof.quote}" => ${proof.say} (${proof.role} ${proof.amount})`);
   for (const bad of read.case.rejected) console.log("  REJECTED", bad.quote);
-  for (const attack of attacks) console.log(`  ! ${attack.point}: ${attack.say} [${attack.source ?? "gap"}:${attack.line ?? ""} ${attack.quote ?? ""}] deduct ${attack.deduct} need: ${attack.need} ask: ${attack.ask}`);
+  for (const attack of attacks) console.log(`  ! ${attack.point}: ${attack.say} [${attack.source ?? "gap"}:${attack.line ?? ""} ${attack.quote ?? ""}] deduct ${attack.deduct} ask: ${attack.ask}`);
 }));
