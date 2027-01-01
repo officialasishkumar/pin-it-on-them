@@ -51,7 +51,8 @@ Two models work on Cloudflare Workers AI. Gemma 4 reads the files. GPT-OSS 120B 
 - The first try, on 13 cases, got 76 of 85 lines and 11 of 13 sums. I used those misses to fix the prompt.
 - Eight cases were written later. The first time it read each one whole, it pinned 37 of 38 lines correctly.
 - That full run left one card empty in 5 complete cases. I fixed the cause and re-ran those 5: none empty. I did not repeat the full run after the last two prompt edits.
-- It still misses the gap in `loan`, `concert`, `repair` and `parcel`, and takes the whole fee in `gym`, where part was used. Tap the sum to correct it.
+- It still misses the gap in `loan`, `concert`, `repair` and `parcel`.
+- The one wrong sum was `gym`: it took the whole fee, though the member had asked for part. Code now never goes above the sum the person asked for in writing, which makes all 21 right on the same saved answers (`tests/asked-check.ts`). That rule was written after seeing the miss. Tap the sum to change it.
 
 All results are in [`tests/measured`](tests/measured).
 

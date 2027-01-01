@@ -3,10 +3,11 @@ import * as fc from "fast-check";
 import { readText } from "../src/engine/files.ts";
 import { amountsIn } from "../src/engine/money.ts";
 import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
-import { buildCase, stand, total } from "../src/engine/case.ts";
+import { askedFor, buildCase, Masked, stand, total } from "../src/engine/case.ts";
 import { checkHindi, writeLetter, turnRound } from "../src/engine/letter.ts";
 import { attackCase, weakSpots, withProof } from "../src/engine/ask.ts";
 import { Board } from "../src/engine/board.ts";
+import { readByRules } from "../src/engine/rules.ts";
 import { POINTS } from "../src/engine/types.ts";
 import { depositCase, load, READING } from "./help.ts";
 
@@ -256,4 +257,20 @@ test("a date inside a sentence never becomes the date of the lines after it", ()
   const mail = "From: Zenith\nDate: 2 November 2026\nSubject: Welcome\n\nThe batch starts 9 November 2026.\nA student who withdraws within 7 days gets a full refund.";
   expect(dateOf("mail.txt", mail, "within 7 days")).toBe("2026-11-02");
   expect(dateOf("sms.txt", "Rs.500 debited on 01-02-26\nRs.900 debited on 05-02-26", "900")).toBe("2026-02-05");
+});
+
+test("the sum is never more than the person asked for in writing", () => {
+  const chat = (ask: string) => [readText("chat.txt", `08/09/26, 10:00 - Iron Barn: Received 12000 for the year\n09/09/26, 10:00 - Rohit Das: ${ask}`)];
+  expect(askedFor(chat("I used only 2 months. Please return Rs 10,000"), "Rohit Das")).toBe(10000);
+  expect(askedFor(chat("Please return at least 2000 today"), "Rohit Das")).toBe(null);
+  expect(askedFor(chat("10000 bhi nahi aaya. Poora 15000 wapas karo"), "Rohit Das")).toBe(null);
+  const files = chat("I used only 2 months. Please return Rs 10,000");
+  const made = buildCase({ proofs: [{ file: 1, line: 1, quote: "Received 12000 for the year", point: "gave", side: "for", amount: 12000, role: "paid" }] }, new Masked(files, []), "Rohit Das", "Iron Barn");
+  expect(stand(made, files).amount).toBe(10000);
+  expect(stand({ ...made, asked: 11000 }, files).amount).toBe(11000);
+});
+
+test("without a model, a refusal to refund is never read as a promise", () => {
+  const files = [readText("chat.txt", "12/09/26, 09:00 - Rohit Das: hello\n12/09/26, 10:00 - Iron Barn: Fees are non refundable, see the form"), readText("form.txt", "Fees are not refundable if a member stops coming.\nIf the gym closes, the fee will be returned.")];
+  expect(readByRules(files, "Rohit Das").proofs!.map(proof => [proof.point, proof.quote!.slice(0, 8)])).toEqual([["broke", "Fees are"], ["agreed", "If the g"]]);
 });

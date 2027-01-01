@@ -140,6 +140,20 @@ export function total(amounts: number[], called: number[] = []): number {
   return sums.length > 2 && sums[0] === rest ? sums[0] : sums[0] === undefined ? 0 : sums[0] + rest;
 }
 
+const PLEA = /\b(refund|return|pay|wapas|vapas|lauta\w*|give back|chahiye)\b|वापस|लौटा/i;
+const PART = /\b(at ?least|kam se kam|for now|abhi|today|aaj|first|half|aadha|part|per|each|month(?:ly)?|advance)\b/i;
+
+/** The sum the person last asked for in writing. A letter that claims more than that hands the other side an answer. */
+export function askedFor(files: SourceFile[], me: string): number | null {
+  let last: number | null = null;
+  for (const file of files) for (const line of file.lines) {
+    if (line.who !== me || !PLEA.test(line.text) || PART.test(line.text)) continue;
+    const sums = amountsIn(line.text);
+    if (sums.length === 1) last = sums[0];
+  }
+  return last;
+}
+
 /** firm: two files or more. file: all from one file. thread: one proof, or only the person's own word. gone: none. */
 export type PointState = "firm" | "file" | "thread" | "gone";
 export type Verdict = "holds" | "thread" | "falls";
@@ -273,7 +287,8 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
   const paid = caseFile.proofs.filter(proof => proof.role === "paid" && proof.amount && isUp(proof));
   const admitted = paid.every(proof => proof.own) ? agreed.filter(proof => !proof.own && amountsIn(proof.quote).length === 1).map(proof => proof.amount!) : [];
   const owed = Math.max(money("paid"), ...admitted) || Math.max(0, ...agreed.map(proof => proof.amount!));
-  const amount = Math.max(0, (caseFile.asked ?? owed - money("refunded")) - conceded);
+  const due = owed - money("refunded") - conceded;
+  const amount = Math.max(0, caseFile.asked === undefined ? Math.min(due, askedFor(files, caseFile.me) ?? due) : caseFile.asked - conceded);
   const fell = points.some(point => point.state === "gone");
   return {
     board,
