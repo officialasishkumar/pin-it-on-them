@@ -3,7 +3,10 @@ import { docx, type Block } from "./docx.ts";
 import { rupees } from "./money.ts";
 import type { CaseFile, SourceFile } from "./types.ts";
 
+export type Tongue = "en" | "hi";
+
 export interface Letter {
+  tongue: Tongue;
   from: string;
   to: string;
   date: string;
@@ -16,8 +19,35 @@ export interface Letter {
 }
 
 const DAYS = 15;
-const long = (date: Date) => date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-const nice = (iso?: string) => iso ? long(new Date(`${iso}T12:00`)) : "";
+const long = (date: Date, tongue: Tongue = "en") => date.toLocaleDateString(`${tongue}-IN`, { day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" });
+const nice = (iso?: string, tongue?: Tongue) => iso ? long(new Date(`${iso}T12:00`), tongue) : "";
+
+/** Everything in a letter but the four facts. Written by hand, so no model touches a sum or a date. */
+export const WORDS = {
+  en: {
+    to: "To", about: (sum: string) => `Payment of ${sum}`, annexure: "Annexure", annexures: "Annexures", line: "line",
+    off: (sum: string) => `I have already taken off ${sum}.`,
+    pay: (sum: string, by: string) => `Please pay ${sum} by ${by}.`,
+    company: "If you do not, I will complain to the National Consumer Helpline (1915) and then to the Consumer Commission.",
+    person: "If you do not, I will take legal steps to get it back.",
+  },
+  hi: {
+    to: "सेवा में", about: (sum: string) => `${sum} का भुगतान`, annexure: "संलग्नक", annexures: "संलग्नक", line: "पंक्ति",
+    off: (sum: string) => `${sum} पहले ही घटा दिए गए हैं।`,
+    pay: (sum: string, by: string) => `कृपया ${by} तक ${sum} चुका दें।`,
+    company: "ऐसा न होने पर राष्ट्रीय उपभोक्ता हेल्पलाइन (1915) पर और फिर उपभोक्ता आयोग में शिकायत की जाएगी।",
+    person: "ऐसा न होने पर पैसे वापस पाने के लिए कानूनी कदम उठाए जाएँगे।",
+  },
+};
+
+const figures = (text: string) => (text.match(/\d[\d,]*/g) ?? []).map(found => found.replace(/,/g, "")).sort().join(" ");
+
+/** Accepts facts put into Hindi only if none is missing and every figure is still there. */
+export function checkHindi(english: string[], hindi: unknown): string[] | null {
+  if (!Array.isArray(hindi) || hindi.length !== english.length) return null;
+  const lines = hindi.map(line => String(line ?? "").replace(/\s+/g, " ").trim());
+  return lines.every((line, index) => /[\u0900-\u097f]{2}/.test(line) && line.length < 400 && figures(line) === figures(english[index])) ? lines : null;
+}
 
 /** "You paid them" on the board is "I paid you" in the letter. */
 export function turnRound(text: string, them: string): string {
@@ -32,44 +62,57 @@ export function turnRound(text: string, them: string): string {
 }
 
 /** Built by code from what still stands. Every sentence has its proof, and the sum is the one on the sign. */
-export function writeLetter(made: CaseFile, files: SourceFile[], now: Standing, conceded: number, today = new Date()): Letter {
+export function writeLetter(made: CaseFile, files: SourceFile[], now: Standing, conceded: number, today = new Date(), hindi?: string[] | null): Letter {
+  const tongue: Tongue = hindi ? "hi" : "en";
+  const words = WORDS[tongue];
   const used = files.filter(file => now.points.some(point => point.up.some(id => made.proofs.find(proof => proof.id === id)!.source === file.name)));
   const mark = new Map(used.map((file, index) => [file.name, String.fromCharCode(65 + index)]));
   const by = new Date(today.getTime() + DAYS * 86_400_000);
   return {
+    tongue,
     from: made.me,
     to: made.them,
-    date: long(today),
+    date: long(today, tongue),
     sum: rupees(now.amount),
     off: conceded ? rupees(conceded) : null,
-    facts: now.points.filter(point => point.up.length).map(point => ({
-      text: `${turnRound(made.points[point.key], made.them)}.`,
+    facts: now.points.filter(point => point.up.length).map((point, index) => ({
+      text: hindi?.[index] ?? `${turnRound(made.points[point.key], made.them)}.`,
       refs: point.up.map(id => {
         const proof = made.proofs.find(item => item.id === id)!;
-        return { mark: mark.get(proof.source)!, quote: proof.quote, where: [nice(proof.date), `line ${proof.line}`].filter(Boolean).join(", ") };
+        return { mark: mark.get(proof.source)!, quote: proof.quote, where: [nice(proof.date, tongue), `${words.line} ${proof.line}`].filter(Boolean).join(", ") };
       }),
     })),
-    pay: `Please pay ${rupees(now.amount)} by ${long(by)}.`,
-    next: made.kind === "company"
-      ? "If you do not, I will complain to the National Consumer Helpline (1915) and then to the Consumer Commission."
-      : "If you do not, I will take legal steps to get it back.",
+    pay: words.pay(rupees(now.amount), long(by, tongue)),
+    next: words[made.kind],
     annexures: used.map(file => ({ mark: mark.get(file.name)!, name: file.name, sha256: file.sha256 })),
   };
 }
 
+/** The letter as plain text, to send. */
+export function letterText(letter: Letter): string {
+  const words = WORDS[letter.tongue];
+  return [
+    letter.date, `${words.to}\n${letter.to}`, words.about(letter.sum),
+    ...letter.facts.map((fact, index) => `${index + 1}. ${fact.text}\n${fact.refs.map(ref => `“${ref.quote}” (${ref.mark}, ${ref.where})`).join("\n")}`),
+    ...(letter.off ? [words.off(letter.off)] : []), `${letter.pay}\n${letter.next}`, letter.from,
+    letter.annexures.map(item => `${item.mark}. ${item.name}`).join("\n"),
+  ].join("\n\n");
+}
+
 export function letterDocx(letter: Letter): Uint8Array {
+  const words = WORDS[letter.tongue];
   const blocks: Block[] = [
-    { text: letter.date }, { text: `To\n${letter.to}` },
-    { text: `Payment of ${letter.sum}`, bold: true, size: 14 },
+    { text: letter.date }, { text: `${words.to}\n${letter.to}` },
+    { text: words.about(letter.sum), bold: true, size: 14 },
     ...letter.facts.flatMap((fact, index): Block[] => [
       { text: `${index + 1}.  ${fact.text}`, after: 40 },
-      ...fact.refs.map((ref): Block => ({ text: `“${ref.quote}”  (Annexure ${ref.mark}, ${ref.where})`, indent: 420, size: 10, gray: true, after: 60 })),
+      ...fact.refs.map((ref): Block => ({ text: `“${ref.quote}”  (${words.annexure} ${ref.mark}, ${ref.where})`, indent: 420, size: 10, gray: true, after: 60 })),
       { text: "", after: 0, size: 5 },
     ]),
-    ...(letter.off ? [{ text: `I have already taken off ${letter.off}.` }] : []),
+    ...(letter.off ? [{ text: words.off(letter.off) }] : []),
     { text: letter.pay, bold: true }, { text: letter.next },
     { text: `\n\n${letter.from}` },
-    { text: "Annexures", bold: true, after: 60 },
+    { text: words.annexures, bold: true, after: 60 },
     ...letter.annexures.map((item): Block => ({ text: `${item.mark}.  ${item.name}`, after: 30 })),
   ];
   return docx(blocks);

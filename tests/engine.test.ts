@@ -4,7 +4,7 @@ import { readText } from "../src/engine/files.ts";
 import { amountsIn } from "../src/engine/money.ts";
 import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
 import { buildCase, stand, total } from "../src/engine/case.ts";
-import { writeLetter, turnRound } from "../src/engine/letter.ts";
+import { checkHindi, writeLetter, turnRound } from "../src/engine/letter.ts";
 import { attackCase, weakSpots, withProof } from "../src/engine/ask.ts";
 import { Board } from "../src/engine/board.ts";
 import { POINTS } from "../src/engine/types.ts";
@@ -222,4 +222,19 @@ test("the letter says what the board says, turned round", () => {
   expect(letter.pay).toBe("Please pay ₹80,000 by 16 January 2027.");
   expect(letter.annexures.map(item => item.mark)).toEqual(["A", "B", "C"]);
   expect(turnRound("They owe you for your work", "")).toBe("You owe me for my work");
+});
+
+test("a quote is found whichever way its letters are stored", () => {
+  const line = new MaskedLine("Cafe\u0301 ka kiraya \u092a\u0922\u093c\u093e", []);
+  expect(line.find("Caf\u00e9 ka")).toBe("Cafe\u0301 ka");
+  expect(line.find("\u092a\u095d\u093e")).toBe("\u092a\u0922\u093c\u093e");
+  expect(line.find("Cafe ka")).toBeNull();
+});
+
+test("Hindi is refused if a figure changed or a line is missing", () => {
+  const english = ["I paid ₹80,000.", "You agreed to return it."];
+  expect(checkHindi(english, ["मैंने ₹80,000 दिए।", "आपने लौटाने को कहा था।"])).toHaveLength(2);
+  expect(checkHindi(english, ["मैंने ₹8,000 दिए।", "आपने लौटाने को कहा था।"])).toBeNull();
+  expect(checkHindi(english, ["मैंने ₹80,000 दिए।"])).toBeNull();
+  expect(checkHindi(english, ["I paid ₹80,000.", "You agreed."])).toBeNull();
 });

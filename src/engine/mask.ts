@@ -9,6 +9,16 @@ const PATTERNS: [RegExp, string][] = [
   [/\b(?:a\/?c|account)\s*(?:no\.?\s*)?[xX*]*\d{3,}\b/gi, "[account]"],
 ];
 
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Matches a word whichever way Unicode stores its letters: é as one character or as e and a mark, ढ़ as one or two. */
+function eitherForm(word: string): string {
+  return word.replace(/\P{M}\p{M}*/gu, letter => {
+    const forms = [...new Set([letter, letter.normalize("NFC"), letter.normalize("NFD")])].map(literal);
+    return forms.length > 1 ? `(?:${forms.join("|")})` : forms[0];
+  });
+}
+
 /** A line with names and numbers hidden, and a way back to the words that were there. */
 export class MaskedLine {
   readonly text: string;
@@ -52,7 +62,7 @@ export class MaskedLine {
   find(quote: string): string | null {
     const wanted = quote.trim();
     if (!wanted) return null;
-    const pattern = wanted.split(/\s+/).map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+    const pattern = wanted.split(/\s+/).map(eitherForm).join("\\s+");
     const match = new RegExp(pattern, "iu").exec(this.text);
     if (!match) return null;
     return this.original.slice(this.back(match.index, false), this.back(match.index + match[0].length, true)).trim() || null;

@@ -6,6 +6,7 @@ import { POINTS, type CaseFile, type PointKey, type Proof, type SourceFile } fro
 import { card, cork, gap, lookOf, sign, slip, texture, twine, wood } from "./art.ts";
 import { Cord, NODES, Plate, World, type Pose } from "./physics.ts";
 import { Scissors } from "./scissors.ts";
+import type { Sound } from "./sound.ts";
 
 const SLIP = { w: 2.7, h: 1 };
 const ROW = 1.08;
@@ -21,6 +22,7 @@ export interface Events {
   back(id: string): void;
   fill(point: PointKey): void;
   hover(id: string | null): void;
+  sound(name: Sound, volume?: number): void;
 }
 
 /** Where everything hangs, in board units, for a wide or a tall screen. */
@@ -240,6 +242,7 @@ export class Stage {
       item.plate.flyHome(0.62, 0.1 + index * 0.075, () => {
         item.pin.mesh.visible = true;
         item.pin.drop = 1;
+        this.events.sound("tack", 0.6);
       });
     });
     const landed = 0.1 + slips.length * 0.075 + 0.55;
@@ -305,7 +308,7 @@ export class Stage {
         if (!want) {
           lost = true;
           hung.plate.floor = this.layout.floor;
-          wait(0.28, () => hung.cord.snap(0));
+          wait(0.28, () => { hung.cord.snap(0); this.events.sound("snap", 0.7); });
         } else this.hoist(hung);
       }
     }
@@ -317,7 +320,7 @@ export class Stage {
       for (const key of cut) this.cards.find(hung => hung.key === key)?.cord.snap(5);
       const start = quick ? 0 : lost || cut.size ? 1.15 : 0;
       const others = this.cards.filter(hung => hung.up && !cut.has(hung.key));
-      others.forEach((hung, index) => wait(start + index * 0.16, () => hung.cord.snap(5)));
+      others.forEach((hung, index) => wait(start + index * 0.16, () => { hung.cord.snap(5); this.events.sound("snap"); }));
       wait(start + others.length * 0.16 + 0.24, () => this.thud(1));
     } else {
       this.signPlate.flyHome(this.still ? 0.01 : 0.8, 0.25, () => {
@@ -332,6 +335,7 @@ export class Stage {
 
   private drop(item: Slip): void {
     const { pin, plate } = item;
+    this.events.sound("pull");
     item.cord.snap(0);
     pin.loose = true;
     pin.speed.set((Math.random() - 0.5) * 3, 3.5 + Math.random() * 2, 7);
@@ -352,6 +356,7 @@ export class Stage {
     item.plate.flyHome(this.still ? 0.01 : 0.55, 0, () => {
       item.pin.mesh.visible = true;
       item.pin.drop = 1;
+      this.events.sound("tack");
       const { plate } = this.hungFor(item);
       if (plate.flying) return;
       item.cord.tie();
@@ -395,7 +400,7 @@ export class Stage {
   }
 
   snip(then: () => void): void {
-    this.scissors.snip(then);
+    this.scissors.snip(() => { this.events.sound("snip"); then(); });
     this.wake();
   }
 
@@ -528,7 +533,11 @@ export class Stage {
   // ---------- every frame
 
   private after(seconds: number, run: () => void): void { this.later.push({ at: this.clock + seconds, run }); }
-  private thud(force: number): void { if (!this.still) this.shake = Math.max(this.shake, force); }
+  private thud(force: number): void {
+    this.events.sound("thud", force);
+    if (!this.still) this.shake = Math.max(this.shake, force);
+  }
+
   wake(): void { this.quiet = 0; }
 
   private frame(now: number): void {

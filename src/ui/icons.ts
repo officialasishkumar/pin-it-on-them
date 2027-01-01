@@ -14,5 +14,9 @@ export const icons = {
   copy: icon('<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'),
   print: icon('<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>'),
   down: icon('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
+  send: icon('<path d="M4 12 20 4l-5 16-4-6zM11 14l9-10"/>'),
+  phone: icon('<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>'),
+  loud: icon('<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
+  quiet: icon('<path d="M4 9v6h4l5 4V5L8 9zM16.500 9.500l5 5M21.500 9.500l-5 5"/>'),
   file: icon('<path d="M6 3h8l4 4v14H6z"/>'),
 };

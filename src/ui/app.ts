@@ -7,18 +7,20 @@ import "../style.css";
 import { attackCase, readCase, withProof, type Argument, type Post } from "../engine/ask.ts";
 import { stand, type Standing } from "../engine/case.ts";
 import { readText } from "../engine/files.ts";
-import { writeLetter } from "../engine/letter.ts";
+import { checkHindi, letterText, WORDS, writeLetter } from "../engine/letter.ts";
 import { rupees } from "../engine/money.ts";
 import { makePack } from "../engine/pack.ts";
 import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type SourceFile } from "../engine/types.ts";
 import { icons } from "./icons.ts";
 import { takeIn, trim } from "./intake.ts";
+import { forget, keep, recall, type Kept } from "./keep.ts";
+import { isQuiet, play, setQuiet, wave } from "./sound.ts";
 import { Stage } from "./stage.ts";
 
 const SAMPLES: [id: string, label: string][] = [["deposit", "Flat"], ["class", "Fees"], ["logo", "Work"]];
 
 type Answer = { kind: "proof"; proof: string } | { kind: "concede" };
-interface Recorded { files: string[]; case: CaseFile; attacks: Attack[]; replies: Record<string, { file: string; proof: Proof }> }
+interface Recorded { files: string[]; case: CaseFile; attacks: Attack[]; replies: Record<string, { file: string; proof: Proof }>; hindi: Record<string, string> }
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const html = (text: string) => text.replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -39,6 +41,7 @@ let originals = new Map<string, Uint8Array>();
 let made: CaseFile;
 let now: Standing;
 let argument: Promise<Argument> | null = null;
+let kept: Kept | undefined;
 let attacks: Attack[] = [];
 let heard = false;
 let turn = -1;
@@ -58,6 +61,7 @@ const stage = new Stage($<HTMLCanvasElement>("board"), {
   },
   fill: point => openAdd(point),
   hover: id => label(id),
+  sound: play,
 });
 
 function weigh(): Standing {
@@ -198,6 +202,7 @@ async function hear(): Promise<void> {
     }
   } else if (recorded) attacks = structuredClone(recorded.attacks);
   heard = true;
+  save({ attacks, found: [] });
   main.disabled = false;
   refresh();
   if (attacks.length) face(0);
@@ -260,12 +265,14 @@ function addProof(proofs: Proof[], attack?: Attack): void {
   const first = proofs.find(proof => proof.side === "for" && (!attack || proof.point === attack.point));
   if (attack && first) answers.set(attack.id, { kind: "proof", proof: first.id });
   put(withProof(made, proofs), false, proofs);
+  save();
   if (attack) { closeAttack(); setTimeout(next, 1300); }
 }
 
 function settle(attack: Attack, answer: Answer): void {
   answers.set(attack.id, answer);
   refresh();
+  save();
   closeAttack();
   setTimeout(next, 1100);
 }
@@ -315,7 +322,7 @@ function openAdd(point?: PointKey, attack?: Attack): void {
           ${draft.me && names.length > 2 ? `<div class="ask"><b>Who owes you</b><div class="chips">${names.filter(name => name !== draft.me).slice(0, 6).map(name => `<button data-them="${html(name)}" aria-pressed="${name === draft.them}">${html(name)}</button>`).join("")}</div></div>` : ""}`
         : `<div class="ask"><input name="me" placeholder="Your name" value="${html(draft.me)}" autocomplete="name"><input name="them" placeholder="Who owes you" value="${html(draft.them)}"></div>` : ""}
       <button class="big" data-do="go" ${ready || draft.paste ? "" : "hidden"}>${draft.paste ? "Add" : "Pin it"}</button>
-      ${draft.files.length || draft.paste ? "" : '<button class="link" data-do="paste">Paste text</button>'}
+      ${draft.files.length || draft.paste ? "" : `<div class="links"><button class="link" data-do="paste">Paste text</button>${kept && !point ? '<button class="link" data-do="forget">Delete mine</button>' : ""}</div>`}
       <div class="small">${icons.lock}Both names are hidden. Photos are not.</div></div>`;
   };
   const take = async (list: File[]) => {
@@ -338,6 +345,14 @@ function openAdd(point?: PointKey, attack?: Attack): void {
     if (button.dataset.drop) { const [gone] = draft.files.splice(Number(button.dataset.drop), 1); draft.originals.delete(gone.name); draw(); }
     if (button.dataset.do === "close") box.close();
     if (button.dataset.do === "paste") { draft.paste = true; draw(); box.querySelector("textarea")!.focus(); }
+    if (button.dataset.do === "forget") {
+      await forget();
+      kept = undefined;
+      toast("Deleted");
+      box.close();
+      if (!sample) await openSample("deposit");
+      paintSamples();
+    }
     if (button.dataset.do === "go") {
       if (draft.paste) {
         const text = box.querySelector("textarea")!.value.trim();
@@ -384,6 +399,9 @@ async function pinMine(draft: Draft): Promise<void> {
   paintSamples();
   if (read.by === "rules") toast("Read without AI. Check each slip.");
   begin(draft.files, read.case, attackCase(read.case, sent, post));
+  kept = undefined;
+  save();
+  paintSamples();
 }
 
 async function more(draft: Draft, point: PointKey, attack?: Attack): Promise<void> {
@@ -404,35 +422,68 @@ async function more(draft: Draft, point: PointKey, attack?: Attack): Promise<voi
 
 // ---------- the letter
 
-function showLetter(): void {
+const inHindi = new Map<string, string[]>();
+
+/** The facts in Hindi: recorded for an example, else from the model. Null when a figure went missing. */
+async function hindi(facts: string[]): Promise<string[] | null> {
+  const key = facts.join("\n");
+  const known = inHindi.get(key) ?? (facts.every(fact => recorded?.hindi?.[fact]) ? facts.map(fact => recorded!.hindi[fact]) : null);
+  if (known) return known;
+  const hide = (text: string) => text.split(made.them).join("THEM").split(made.me).join("ME");
+  const answer = await post("/api/hindi", { facts: facts.map(hide) }).catch(() => null);
+  const lines = checkHindi(facts, answer?.hindi)?.map(line => line.replace(/\bTHEM\b/g, made.them).replace(/\bME\b/g, made.me)) ?? null;
+  if (lines) inHindi.set(key, lines);
+  return lines;
+}
+
+function showLetter(facts?: string[]): void {
   hideHint();
   if (falls()) return toast(cut.size ? "It fell. Tie it back first." : "It fell. Pin it back first.");
   const conceded = attacks.reduce((sum, attack) => sum + (answers.get(attack.id)?.kind === "concede" ? attack.deduct ?? 0 : 0), 0);
-  const letter = writeLetter(made, files, now, conceded);
+  const letter = writeLetter(made, files, now, conceded, new Date(), facts);
+  const words = WORDS[letter.tongue];
   const box = $<HTMLDialogElement>("paper");
   box.innerHTML = `<div class="sheetwrap"><div class="tools">
-      <button data-do="print">${icons.print}<span class="label">Print</span></button>
-      <button class="go" data-do="pack">${icons.down}Everything</button>
+      <div class="seg"><button data-do="en" aria-pressed="${!facts}">English</button><button data-do="hi" aria-pressed="${Boolean(facts)}" lang="hi">हिंदी</button></div>
+      ${made.kind === "company" ? `<a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">${icons.phone}1915</a>` : ""}
+      <button data-do="send" aria-label="Send">${icons.send}</button>
+      <button data-do="print" aria-label="Print">${icons.print}</button>
+      <button class="go" data-do="pack">${icons.down}<span class="label">Everything</span></button>
       <button class="x" data-do="close" aria-label="Close">${icons.close}</button></div>
-    <div class="scroll"><article class="letter" contenteditable="plaintext-only" spellcheck="false" aria-label="Letter">
-      <p>${letter.date}</p><p>To<br>${html(letter.to)}</p>
+    <div class="scroll"><article class="letter" lang="${letter.tongue}" contenteditable="plaintext-only" spellcheck="false" aria-label="Letter">
+      <p>${letter.date}</p><p>${words.to}<br>${html(letter.to)}</p>
       <p class="sum">${letter.sum}</p>
       <ol>${letter.facts.map(fact => `<li>${html(fact.text)}${fact.refs.map(ref => `<span class="ref">“${html(ref.quote)}” ${ref.mark}, ${ref.where}</span>`).join("")}</li>`).join("")}</ol>
-      ${letter.off ? `<p>I have already taken off ${letter.off}.</p>` : ""}
+      ${letter.off ? `<p>${words.off(letter.off)}</p>` : ""}
       <p><b>${letter.pay}</b><br>${letter.next}</p><p>${html(letter.from)}</p>
       <p class="ref">${letter.annexures.map(item => `${item.mark}. ${html(item.name)}`).join("<br>")}</p></article></div></div>`;
-  box.onclick = event => {
+  box.onclick = async event => {
     if (event.target === box) return box.close();
-    const act = (event.target as HTMLElement).closest<HTMLElement>("[data-do]")?.dataset.do;
+    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-do]");
+    const act = button?.dataset.do;
     if (act === "close") box.close();
     if (act === "print") print();
+    if (act === "en") showLetter();
+    if (act === "hi" && !facts) {
+      button!.textContent = "…";
+      const lines = await hindi(letter.facts.map(fact => fact.text));
+      if (!box.open) return;
+      if (lines) return showLetter(lines);
+      button!.textContent = "हिंदी";
+      toast("Hindi is not ready. Try again.");
+    }
+    if (act === "send") {
+      const text = letterText(letter);
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text }).catch(() => undefined);
+      else await navigator.clipboard.writeText(text).then(() => toast("Copied"));
+    }
     if (act === "pack") {
       const url = URL.createObjectURL(new Blob([makePack(letter, made, files, now, originals) as BlobPart], { type: "application/zip" }));
       Object.assign(document.createElement("a"), { href: url, download: `${made.them} owes ${made.me}.zip` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     }
   };
-  box.showModal();
+  if (!box.open) box.showModal();
 }
 
 // ---------- examples
@@ -457,16 +508,50 @@ async function openSample(id: string): Promise<void> {
 }
 
 function paintSamples(): void {
-  $("samples").innerHTML = SAMPLES.map(([id, text]) => `<button data-id="${id}" aria-pressed="${id === sample}">${text}</button>`).join("");
+  const tabs: [string, string][] = kept ? [...SAMPLES, ["mine", "Mine"]] : SAMPLES;
+  $("samples").innerHTML = tabs.map(([id, text]) => `<button data-id="${id}" aria-pressed="${id === (sample ?? "mine")}">${text}</button>`).join("");
+}
+
+// ---------- a case of your own is kept in this browser
+
+function save(argued: Argument | null = kept?.argument ?? null): void {
+  if (sample) return;
+  kept = { files, originals, made, argument: argued, answers: [...answers] };
+  void keep(kept);
+}
+
+function openMine(): void {
+  if (!kept) return;
+  sample = null;
+  recorded = null;
+  originals = new Map(kept.originals);
+  paintSamples();
+  const { answers: given, argument: argued } = kept;
+  begin(kept.files, kept.made, argued ? Promise.resolve({ attacks: argued.attacks, found: [] }) : attackCase(kept.made, trim(kept.files), post));
+  if (!given.length || !argued) return;
+  attacks = argued.attacks;
+  heard = true;
+  for (const [id, answer] of given) answers.set(id, answer);
+  refresh();
 }
 $("samples").onclick = event => {
   const { id } = (event.target as HTMLElement).dataset;
-  if (id) void openSample(id);
+  if (id === "mine") openMine();
+  else if (id) void openSample(id);
 };
 $("mine").onclick = () => openAdd();
 
+function paintEars(): void {
+  $("ears").innerHTML = isQuiet() ? icons.quiet : icons.loud;
+  $("ears").setAttribute("aria-pressed", String(!isQuiet()));
+}
+$("ears").onclick = () => { setQuiet(!isQuiet()); paintEars(); play("tack"); };
+paintEars();
+
 let toasting = 0;
 function toast(text: string): void {
+  // An open dialog covers the page, so the note goes inside it.
+  (document.querySelector("dialog[open]") ?? document.body).append($("toast"));
   $("toast").textContent = text;
   $("toast").classList.add("on");
   clearTimeout(toasting);
@@ -479,6 +564,7 @@ addEventListener("drop", event => event.preventDefault());
 
 await Promise.all(["500 20px Hind", "600 20px Hind", "700 20px Kalam", "400 20px 'Special Elite'", "400 20px 'Yatra One'"].map(font => document.fonts.load(font, "₹A"))).catch(() => undefined);
 stage.resize();
+kept = await recall();
 const wanted = new URLSearchParams(location.search).get("case");
 await openSample(SAMPLES.some(([id]) => id === wanted) ? wanted! : "deposit");
-if (import.meta.env.DEV || location.search.includes("film")) Object.assign(window, { stage, pin: { POINTS } });
+if (import.meta.env.DEV || location.search.includes("film")) Object.assign(window, { stage, wave });
