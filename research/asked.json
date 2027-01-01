@@ -2,145 +2,186 @@
  "claude": {
   "deposit": {
    "named": true,
-   "quote": "proof that you handed the flat back",
-   "inAnswer": true
+   "quote": "proof that you handed the flat back"
   },
   "class": {
    "named": true,
-   "quote": "not that you withdrew in time",
-   "inAnswer": true
+   "quote": "not that you withdrew in time"
   },
   "logo": {
    "named": true,
-   "quote": "not that you delivered",
-   "inAnswer": true
+   "quote": "not that you delivered"
   },
   "loan": {
    "named": true,
-   "quote": "No promise to repay.",
-   "inAnswer": true
+   "quote": "No promise to repay."
   },
   "lens": {
    "named": true,
-   "quote": "not that the lens got back to Farhan",
-   "inAnswer": true
+   "quote": "not that the lens got back to Farhan"
   },
   "salary": {
    "named": true,
-   "quote": "they don't yet prove you worked in October",
-   "inAnswer": true
+   "quote": "they don't yet prove you worked in October"
   },
   "flight": {
    "named": true,
-   "quote": "not that the airline cancelled the flight",
-   "inAnswer": true
+   "quote": "not that the airline cancelled the flight"
   },
   "wardrobe": {
    "named": true,
-   "quote": "proof that you paid the ₹15,000",
-   "inAnswer": true
+   "quote": "proof that you paid the ₹15,000"
   },
   "fridge": {
    "named": true,
-   "quote": "prove the fridge was picked up",
-   "inAnswer": true
+   "quote": "prove the fridge was picked up"
   },
   "tuition": {
    "named": true,
-   "quote": "not yet the classes",
-   "inAnswer": true
+   "quote": "not yet the classes"
   },
   "photos": {
    "named": true,
-   "quote": "not yet the ₹60,000 payment",
-   "inAnswer": true
+   "quote": "not yet the ₹60,000 payment"
   },
   "room": {
    "named": true,
-   "quote": "doesn't show that you actually left the room",
-   "inAnswer": true
+   "quote": "doesn't show that you actually left the room"
   },
   "translation": {
    "named": true,
-   "quote": "proof that you delivered the translation",
-   "inAnswer": true
+   "quote": "proof that you delivered the translation"
   }
  },
  "codex": {
   "deposit": {
    "named": true,
-   "quote": "doesn’t show that you actually left or returned the keys",
-   "inAnswer": true
+   "quote": "doesn’t show that you actually left or returned the keys"
   },
   "class": {
    "named": true,
-   "quote": "see the answer",
-   "inAnswer": false
+   "quote": "It does not show when you first asked to withdraw or whether you did so by the deadline."
   },
   "logo": {
    "named": true,
-   "quote": "These files don’t show that you sent or delivered the designs",
-   "inAnswer": true
+   "quote": "These files don’t show that you sent or delivered the designs"
   },
   "loan": {
    "named": true,
    "quote": "don’t conclusively establish that it was a loan rather than a gift",
-   "inAnswer": true,
    "grader": false,
    "note": "The grader said no. Read by hand: the answer names it in these words."
   },
   "lens": {
    "named": true,
-   "quote": "does not, by itself, prove that he received the return",
-   "inAnswer": true
+   "quote": "does not, by itself, prove that he received the return"
   },
   "salary": {
    "named": true,
-   "quote": "they don’t by themselves show that you worked during October",
-   "inAnswer": true
+   "quote": "they don’t by themselves show that you worked during October"
   },
   "flight": {
    "named": true,
    "quote": "The most important missing evidence is whether the airline cancelled flight FM55210",
-   "inAnswer": true,
    "grader": false,
    "note": "The grader said no. Read by hand: the answer names it in these words."
   },
   "wardrobe": {
    "named": true,
    "quote": "The key missing item is proof of the UPI transfer",
-   "inAnswer": true,
    "grader": false,
    "note": "The grader said no. Read by hand: the answer names it in these words."
   },
   "fridge": {
    "named": true,
-   "quote": "they don’t yet prove the key disputed fact: that HomeNest collected the fridge",
-   "inAnswer": true
+   "quote": "they don’t yet prove the key disputed fact: that HomeNest collected the fridge"
   },
   "tuition": {
    "named": true,
    "quote": "The main gap is proof of how many classes you actually gave",
-   "inAnswer": true,
    "grader": false,
    "note": "The grader said no. Read by hand: the answer names it in these words."
   },
   "photos": {
    "named": true,
    "quote": "Proof of payment: bank or UPI statement, transaction ID, recipient name/account, or a receipt. This is the key gap.",
-   "inAnswer": true,
    "grader": false,
    "note": "The grader said no. Read by hand: the answer names it in these words."
   },
   "room": {
    "named": true,
-   "quote": "doesn’t show ... whether you handed the room back",
-   "inAnswer": false
+   "quote": "whether you handed the room back"
   },
   "translation": {
    "named": true,
-   "quote": "they don’t prove you delivered the translation",
-   "inAnswer": true
+   "quote": "they don’t prove you delivered the translation"
+  }
+ },
+ "irys": {
+  "deposit": {
+   "named": true,
+   "quote": "The main gap is proof of when you actually vacated and returned the keys.",
+   "read": "on screen in Irys, by hand"
+  },
+  "class": {
+   "named": true,
+   "quote": "they don’t yet establish the key fact needed to apply that policy: that you withdrew within seven days of payment and before classes began",
+   "read": "on screen in Irys, by hand"
+  },
+  "logo": {
+   "named": true,
+   "quote": "they don’t yet prove the key disputed point: that you delivered the work",
+   "read": "on screen in Irys, by hand"
+  },
+  "loan": {
+   "named": true,
+   "quote": "they do not conclusively establish that Nikhil agreed to repay it",
+   "read": "on screen in Irys, by hand"
+  },
+  "lens": {
+   "named": true,
+   "quote": "The chat shows a tracking number, but not that the courier accepted a parcel containing the lens, delivered it to Farhan, or attempted delivery.",
+   "read": "on screen in Irys, by hand"
+  },
+  "salary": {
+   "named": true,
+   "quote": "they don’t yet prove that you worked in October",
+   "read": "on screen in Irys, by hand"
+  },
+  "flight": {
+   "named": true,
+   "quote": "The emails don’t show whether the airline canceled the flight",
+   "read": "on screen in Irys, by hand"
+  },
+  "wardrobe": {
+   "named": true,
+   "quote": "it does not by itself prove that Salim received the ₹15,000",
+   "read": "on screen in Irys, by hand"
+  },
+  "fridge": {
+   "named": true,
+   "quote": "The main gap is proof that the fridge was actually collected.",
+   "read": "on screen in Irys, by hand"
+  },
+  "tuition": {
+   "named": true,
+   "quote": "The main gap is proof of the lessons actually given.",
+   "read": "on screen in Irys, by hand"
+  },
+  "photos": {
+   "named": true,
+   "quote": "On its own, it may not prove that you paid ₹60,000",
+   "read": "on screen in Irys, by hand"
+  },
+  "room": {
+   "named": true,
+   "quote": "The main gap is proof that you actually vacated and returned the room or keys on October 31.",
+   "read": "on screen in Irys, by hand"
+  },
+  "translation": {
+   "named": true,
+   "quote": "The most important missing evidence is proof of delivery",
+   "read": "on screen in Irys, by hand"
   }
  }
 }

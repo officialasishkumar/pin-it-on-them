@@ -41,13 +41,17 @@ export function readText(name: string, raw: string, kind?: SourceFile["kind"], b
   text.split(/\r?\n/).forEach((line, index) => {
     if (!line.trim()) return;
     if (!chat) {
-      date = dateIn(line) ?? date;
+      // A mail was written on the date in its header. A bill or an agreement has one date of its own; an SMS list has one on
+      // each line. A date inside a sentence ("classes start 09-11-2026") is about something else and is never carried down.
+      const here = dateIn(line);
+      if (here && (mail ? /^(date|sent):/i.test(line.trim()) : !date || /\bdated?\b/i.test(line) || /^\W*\d/.test(line))) date = here;
+      const own = mail ? date : here ?? date;
       const sender = mail ? /^from:\s*"?([^"<]{2,60})/i.exec(line.trim()) : null;
       if (sender) {
         who = sender[1].trim();
         people.set(who, (people.get(who) ?? 0) + 1);
       }
-      lines.push({ n: index + 1, text: line.trim(), ...(who ? { who } : {}), ...(date ? { date } : {}) });
+      lines.push({ n: index + 1, text: line.trim(), ...(who ? { who } : {}), ...(own ? { date: own } : {}) });
       return;
     }
     const stamp = STAMP.exec(line);

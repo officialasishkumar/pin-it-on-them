@@ -96,11 +96,14 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
   const defaults: Record<PointKey, string> = {
     gave: "You paid", agreed: "They agreed", kept: "You kept your side", broke: "They did not keep theirs",
   };
+  const points = Object.fromEntries(POINTS.map(key => [key, pointText(say(reading.points?.[key], 90)) || defaults[key]])) as Record<PointKey, string>;
+  // For work, the third card is about them. "You delivered the files" there would only repeat the first card.
+  if (reading.for === "work" && !/^they\b/i.test(points.kept)) points.kept = "They got your work and kept it";
   return {
     title: say(reading.title, 60) || "My case",
     me, them,
     kind: reading.kind === "company" ? "company" : "person",
-    points: Object.fromEntries(POINTS.map(key => [key, pointText(say(reading.points?.[key], 90)) || defaults[key]])) as Record<PointKey, string>,
+    points,
     proofs, rejected,
   };
 }

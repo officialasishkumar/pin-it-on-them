@@ -248,3 +248,12 @@ test("unpaid work: lines filed under one of two twin points are shared out", () 
   expect(made("work")).toEqual(["gave", "kept"]);
   expect(made("money back")).toEqual(["gave", "gave"]);
 });
+
+test("a date inside a sentence never becomes the date of the lines after it", () => {
+  const dateOf = (name: string, text: string, words: string) => readText(name, text).lines.find(line => line.text.includes(words))?.date;
+  const receipt = "FEE RECEIPT   Date: 02-11-2026\nCourse: NEET (classes start 09-11-2026)\nAmount received: Rs. 64,000";
+  expect(dateOf("receipt.txt", receipt, "64,000")).toBe("2026-11-02");
+  const mail = "From: Zenith\nDate: 2 November 2026\nSubject: Welcome\n\nThe batch starts 9 November 2026.\nA student who withdraws within 7 days gets a full refund.";
+  expect(dateOf("mail.txt", mail, "within 7 days")).toBe("2026-11-02");
+  expect(dateOf("sms.txt", "Rs.500 debited on 01-02-26\nRs.900 debited on 05-02-26", "900")).toBe("2026-02-05");
+});
