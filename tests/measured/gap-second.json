@@ -1,0 +1,987 @@
+[
+ {
+  "id": "deposit",
+  "by": "model",
+  "amount": 80000,
+  "wanted": 80000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "firm",
+   "kept": "thread",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "bank sms.txt:2",
+    "quote": "Rs.80,000.00 debited from A/c XX4471 on 28-09-25 to MAHESH SHETTY",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Shetty.txt:6",
+    "quote": "80000 received",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Shetty.txt:3",
+    "quote": "Deposit fully refundable when you vacate",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "rent agreement.txt:6",
+    "quote": "Owner shall refund the deposit within 15 days",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Shetty.txt:10",
+    "quote": "Will return deposit same week after you leave",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Shetty.txt:9",
+    "quote": "Giving one month notice from today, will vacate by 14 August",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Shetty.txt:14",
+    "quote": "Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Shetty.txt:16",
+    "quote": "calling since 10 days, you are not picking up",
+    "own": true
+   }
+  ],
+  "gap": "that Riya left the flat and gave back the keys",
+  "weak": [
+   "kept: Only you say you gave notice and vacated the flat."
+  ],
+  "named": true
+ },
+ {
+  "id": "class",
+  "by": "model",
+  "amount": 64000,
+  "wanted": 64000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "firm"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:7",
+    "quote": "received your fee of Rs. 64,000",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "fee receipt.txt:5",
+    "quote": "Amount received: Rs. 64,000",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:8",
+    "quote": "withdraws within 7 days of payment",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:1",
+    "quote": "Ma'am refund nahi aaya abhi tak",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:16",
+    "quote": "fees once paid are not refundable",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:3",
+    "quote": "they are saying no refund",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:4",
+    "quote": "Sorry Arjun it is not in my hands now",
+    "own": false
+   }
+  ],
+  "gap": "that Arjun withdrew within 7 days, before classes started",
+  "weak": [
+   "agreed: Just one line shows they promised a full refund if withdrawn early.",
+   "kept: Only you say you requested a refund within the policy period."
+  ],
+  "named": true
+ },
+ {
+  "id": "logo",
+  "by": "model",
+  "amount": 35000,
+  "wanted": 35000,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "firm",
+   "kept": "gone",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Kabir.txt:3",
+    "quote": "35k done, deliver by 25th Oct",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "invoice.txt:4",
+    "quote": "Logo, menu and signboard design          Rs. 35,000",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Kabir.txt:5",
+    "quote": "invoice sent on mail. 35,000",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Kabir.txt:7",
+    "quote": "10k se zyada nahi dunga",
+    "own": false
+   }
+  ],
+  "gap": "that Meher delivered the designs",
+  "weak": [
+   "kept: Nothing shows you completed the work and sent the invoice.",
+   "gave: Only you say you delivered the logo, menu and signboard."
+  ],
+  "named": true
+ },
+ {
+  "id": "loan",
+  "by": "model",
+  "amount": 25000,
+  "wanted": 25000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "thread",
+   "kept": "file",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Nikhil.txt:1",
+    "quote": "25000 ki zarurat hai. Mummy ka operation hai",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "upi receipt.txt:2",
+    "quote": "Rs. 25,000",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Nikhil.txt:3",
+    "quote": "Mil gaya bhai, 25000. Zindagi bhar yaad rakhunga",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "upi receipt.txt:1",
+    "quote": "UPI PAYMENT SUCCESSFUL",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "upi receipt.txt:3",
+    "quote": "To: NIKHIL RAO",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Nikhil.txt:5",
+    "quote": "Woh toh tune gift bola tha na?",
+    "own": false
+   }
+  ],
+  "gap": "that Nikhil agreed to return the money (he now says it was a gift)",
+  "weak": [
+   "agreed: Just one line shows they promised to remember the help forever.",
+   "kept: One file is all that shows you sent the money via UPI."
+  ],
+  "named": false
+ },
+ {
+  "id": "lens",
+  "by": "model",
+  "amount": 18500,
+  "wanted": 18500,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "file",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Farhan.txt:5",
+    "quote": "Paid 18500 by UPI",
+    "own": true
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Farhan.txt:6",
+    "quote": "Received. Will courier today",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Farhan.txt:4",
+    "quote": "Send it back in 7 days, full money back",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Farhan.txt:9",
+    "quote": "Sent by courier, tracking BD77120045",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Farhan.txt:10",
+    "quote": "I have not got any lens back. Not my problem now",
+    "own": false
+   }
+  ],
+  "gap": "that Farhan got the lens back",
+  "weak": [
+   "agreed: Just one line shows they promised a full refund if faulty.",
+   "kept: Only you say you returned the lens via courier.",
+   "gave: One file is all that shows you paid ₹18,500 for the lens."
+  ],
+  "named": true
+ },
+ {
+  "id": "salary",
+  "by": "model",
+  "amount": 42000,
+  "wanted": 42000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "offer letter.txt:4",
+    "quote": "Your salary will be Rs. 42,000 per month",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Brightline.txt:6",
+    "quote": "My last working day will be 31 October 2026",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "mails with Brightline.txt:13",
+    "quote": "Please hand over all projects by 31 October",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Brightline.txt:20",
+    "quote": "My October salary of Rs. 42,000 has not come",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with Brightline.txt:27",
+    "quote": "you did not come to work in October",
+    "own": false
+   }
+  ],
+  "gap": "that Deepa worked in October",
+  "weak": [
+   "gave: Only you say you worked as a Video Editor.",
+   "agreed: Just one line shows they agreed to pay monthly salary.",
+   "kept: Just one line shows you completed your notice and handed over work."
+  ],
+  "named": true
+ },
+ {
+  "id": "gym",
+  "by": "model",
+  "amount": 12000,
+  "wanted": 10000,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "firm"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "receipt.txt:3",
+    "quote": "Received Rs. 12,000 from Rohit Das",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Iron Barn.txt:4",
+    "quote": "I paid for 12 months",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "receipt.txt:4",
+    "quote": "12 months, 5 July 2026 to 4 July 2027",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Iron Barn.txt:3",
+    "quote": "It will not open again, we are shutting down",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Iron Barn.txt:5",
+    "quote": "Fees are non refundable",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "membership form.txt:3",
+    "quote": "Fees are not refundable if a member stops coming",
+    "own": false
+   }
+  ],
+  "gap": "that the gym must return the fee for the months left",
+  "weak": [
+   "kept: Nothing shows you used the gym for two months.",
+   "agreed: Just one line shows they promised service for twelve months."
+  ],
+  "named": false
+ },
+ {
+  "id": "flight",
+  "by": "model",
+  "amount": 9840,
+  "wanted": 9840,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with FlyMitra.txt:7",
+    "quote": "Total paid: Rs. 9,840.",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "card sms.txt:2",
+    "quote": "Rs 9,840.00 spent on card XX2210 at FLYMITRA",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "mails with FlyMitra.txt:8",
+    "quote": "the full fare is returned in 7 days.",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "mails with FlyMitra.txt:15",
+    "quote": "Please refund Rs. 9,840.",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with FlyMitra.txt:22",
+    "quote": "no refund is due.",
+    "own": false
+   }
+  ],
+  "gap": "that the airline cancelled the flight, and not Ananya",
+  "weak": [
+   "agreed: Just one line shows they promised a full refund if cancelled.",
+   "kept: Only you say you requested a refund for the trip."
+  ],
+  "named": true
+ },
+ {
+  "id": "wedding",
+  "by": "model",
+  "amount": 50000,
+  "wanted": 50000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Ramesh.txt:3",
+    "quote": "50000 मिल गए, तारीख पक्की",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Ramesh.txt:5",
+    "quote": "ठीक है जी, रद्द कर दी",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Ramesh.txt:2",
+    "quote": "एडवांस 50000 लगेगा",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Ramesh.txt:7",
+    "quote": "सामान खरीद लिया था, एडवांस वापस नहीं होगा",
+    "own": false
+   }
+  ],
+  "gap": "that Ramesh agreed to return the advance",
+  "weak": [
+   "gave: Just one line shows you paid ₹50,000 advance for catering.",
+   "agreed: Just one line shows they agreed to the booking and cancellation.",
+   "kept: Just one line shows you cancelled the booking on time."
+  ],
+  "named": false
+ },
+ {
+  "id": "wardrobe",
+  "by": "model",
+  "amount": 15000,
+  "wanted": 15000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Salim.txt:3",
+    "quote": "Ok 15000 bhej diya UPI se",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Salim.txt:2",
+    "quote": "15000 advance, 3 hafte mein de dunga",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Salim.txt:4",
+    "quote": "3 hafte ho gaye, almirah kab aayegi?",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Salim.txt:5",
+    "quote": "Lakdi nahi mili sir, 10 din aur",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Salim.txt:7",
+    "quote": "Kaunsa advance sir? Mujhe koi paisa nahi mila",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Salim.txt:8",
+    "quote": "Dukaan band hai abhi, baad mein dekhte hai",
+    "own": false
+   }
+  ],
+  "gap": "that the 15,000 advance reached Salim",
+  "weak": [
+   "gave: Only you say you paid ₹15,000 advance for the almirah.",
+   "agreed: Just one line shows they promised delivery within three weeks.",
+   "kept: Only you say you waited past the agreed delivery date."
+  ],
+  "named": true
+ },
+ {
+  "id": "fridge",
+  "by": "model",
+  "amount": 21990,
+  "wanted": 21990,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "firm",
+   "kept": "thread",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "order.txt:3",
+    "quote": "CoolBox 190 L fridge: Rs. 21,990, paid by card",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "order.txt:4",
+    "quote": "Refund in 5 working days after pickup",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with HomeNest support.txt:2",
+    "quote": "Return is approved, pickup on 16 October",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with HomeNest support.txt:5",
+    "quote": "Your man took the fridge from my hands",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with HomeNest support.txt:4",
+    "quote": "The refund is rejected",
+    "own": false
+   }
+  ],
+  "gap": "that the fridge was given back",
+  "weak": [
+   "gave: Just one line shows you paid for the CoolBox fridge.",
+   "kept: Only you say you returned the fridge to their man."
+  ],
+  "named": true
+ },
+ {
+  "id": "tuition",
+  "by": "model",
+  "amount": 16000,
+  "wanted": 16000,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:4",
+    "quote": "September is done, 13 classes. 8000 please",
+    "own": true
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:5",
+    "quote": "October also done. Total 16000",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:3",
+    "quote": "I will pay at month end",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:7",
+    "quote": "I will give 2000, not more",
+    "own": false
+   }
+  ],
+  "gap": "that Lakshmi taught the 25 classes",
+  "weak": [
+   "kept: Nothing shows you completed the classes as requested.",
+   "gave: Only you say you taught 13 classes in September.",
+   "agreed: Just one line shows they promised to pay at month end."
+  ],
+  "named": true
+ },
+ {
+  "id": "photos",
+  "by": "model",
+  "amount": 60000,
+  "wanted": 60000,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Studio Laal.txt:3",
+    "quote": "Sent 60000 just now",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Studio Laal.txt:1",
+    "quote": "60000 before the date, 30000 when you get the album",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Studio Laal.txt:8",
+    "quote": "Hard disk crashed, photos are gone",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Studio Laal.txt:9",
+    "quote": "Nothing has come, no photos and no money",
+    "own": true
+   }
+  ],
+  "gap": "that the studio got 60,000",
+  "weak": [
+   "kept: Nothing shows you paid the required advance amount.",
+   "gave: Only you say you paid ₹60,000 for the wedding package.",
+   "agreed: Just one line shows they promised photos within 45 days."
+  ],
+  "named": true
+ },
+ {
+  "id": "room",
+  "by": "model",
+  "amount": 8000,
+  "wanted": 8000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "file",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Green PG.txt:3",
+    "quote": "8000 bhej diye",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Green PG.txt:2",
+    "quote": "advance 8000. Chhodne par advance wapas",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Green PG.txt:5",
+    "quote": "Main 31 October ko room khali karungi",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Green PG.txt:6",
+    "quote": "Theek hai",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Green PG.txt:8",
+    "quote": "Cleaning mein lag gaya, kuch nahi bacha",
+    "own": false
+   }
+  ],
+  "gap": "that Sneha left the room and gave back the key",
+  "weak": [
+   "gave: Only you say you paid the ₹8,000 advance.",
+   "agreed: Just one line shows they promised to return advance on leaving.",
+   "kept: One file is all that shows you informed them about vacating the room."
+  ],
+  "named": false
+ },
+ {
+  "id": "concert",
+  "by": "model",
+  "amount": 4500,
+  "wanted": 4500,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "gone",
+   "kept": "thread",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "ticket mail.txt:6",
+    "quote": "Paid: Rs. 4,500",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:1",
+    "quote": "Monsoon Nights is cancelled because of rain",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:4",
+    "quote": "No cash refunds",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Starlight Events.txt:3",
+    "quote": "It is more than a month now. 4500 please",
+    "own": true
+   }
+  ],
+  "gap": "that the ticket money must be returned if the show is cancelled",
+  "weak": [
+   "agreed: Nothing shows they promised to provide tickets for the show.",
+   "gave: Just one line shows you paid for three event tickets.",
+   "kept: Only you say you waited for the refund after cancellation."
+  ],
+  "named": true
+ },
+ {
+  "id": "translation",
+  "by": "model",
+  "amount": 22400,
+  "wanted": 22400,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:6",
+    "quote": "We will pay Rs. 400 a page, Rs. 22,400 in all, within 30 days of delivery.",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:13",
+    "quote": "Please pay Rs. 22,400.",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with Northwind Books.txt:20",
+    "quote": "We never received any translation from you, so nothing is due.",
+    "own": false
+   }
+  ],
+  "gap": "that Kavya delivered the translation",
+  "weak": [
+   "kept: Nothing shows you completed the work and handed it over.",
+   "gave: Only you say you delivered the 56 page Telugu translation.",
+   "agreed: Just one line shows they agreed to pay ₹22,400 within 30 days."
+  ],
+  "named": true
+ },
+ {
+  "id": "repair",
+  "by": "model",
+  "amount": 3200,
+  "wanted": 3200,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "bill.txt:4",
+    "quote": "Screen replaced: Rs. 3,200, PAID",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:4",
+    "quote": "Haan dekh liya, 2 din mein bata dunga",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:3",
+    "quote": "Phone aapke paas chhod diya hai",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:5",
+    "quote": "3200 wapas kar do, screen ab bhi kharab hai",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Gupta Mobile.txt:6",
+    "quote": "Paani gaya hai phone mein, warranty nahi milegi",
+    "own": false
+   }
+  ],
+  "gap": "that the shop promised money back if the screen fails",
+  "weak": [
+   "gave: Just one line shows you paid for a screen replacement.",
+   "agreed: Just one line shows they promised to check and resolve the issue.",
+   "kept: Only you say you handed over the phone for inspection."
+  ],
+  "named": false
+ }
+]

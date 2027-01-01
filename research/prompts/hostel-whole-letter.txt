@@ -1,0 +1,35 @@
+Hillview College owes me ₹10,000. My files are below. Write a legal notice to get my money back.
+
+--- fee slip.txt ---
+HILLVIEW COLLEGE, Shillong
+Fee slip 2217, 18 July 2023
+Tenzin Dolma: hostel caution money Rs. 10,000 received
+
+--- mails with Hillview College.txt ---
+From: Hillview College Hostel Office
+To: Tenzin Dolma
+Date: 20 July 2023
+Subject: Welcome to the hostel
+
+Caution money is given back when a student leaves the hostel and the room is found in order.
+
+From: Hillview College Hostel Office
+To: Tenzin Dolma
+Date: 2 June 2026
+Subject: Room check
+
+Your room 114 was checked today and found in order. Key received.
+
+From: Tenzin Dolma
+To: Hillview College Hostel Office
+Date: 1 September 2026
+Subject: Caution money
+
+Please return my caution money. It has been three months.
+
+From: Hillview College Hostel Office
+To: Tenzin Dolma
+Date: 9 September 2026
+Subject: Re: Caution money
+
+Old accounts are closed. We cannot process this now.
