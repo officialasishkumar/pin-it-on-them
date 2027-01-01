@@ -1,23 +1,574 @@
 {
-  "deposit": {"me": "Riya Nair", "them": "Mahesh Shetty", "files": ["chat with Shetty.txt", "rent agreement.txt", "bank sms.txt"],
-    "amount": 80000,
-    "gave": ["chat with Shetty.txt:6", "rent agreement.txt:5", "bank sms.txt:2"],
-    "agreed": ["chat with Shetty.txt:3", "chat with Shetty.txt:10", "rent agreement.txt:6"],
-    "kept": ["chat with Shetty.txt:9", "chat with Shetty.txt:10", "chat with Shetty.txt:11"],
-    "broke": ["chat with Shetty.txt:16", "chat with Shetty.txt:18", "chat with Shetty.txt:20"],
-    "against": ["chat with Shetty.txt:13", "chat with Shetty.txt:14"]},
-  "class": {"me": "Arjun Verma", "them": "Zenith Classes", "files": ["mails with Zenith Classes.txt", "fee receipt.txt", "chat with Zenith counsellor.txt"],
-    "amount": 64000,
-    "gave": ["mails with Zenith Classes.txt:7", "fee receipt.txt:5"],
-    "agreed": ["mails with Zenith Classes.txt:8", "chat with Zenith counsellor.txt:2"],
-    "kept": ["mails with Zenith Classes.txt:17", "mails with Zenith Classes.txt:26", "chat with Zenith counsellor.txt:1"],
-    "broke": ["mails with Zenith Classes.txt:33", "chat with Zenith counsellor.txt:3", "chat with Zenith counsellor.txt:6"],
-    "against": []},
-  "logo": {"me": "Meher Gill", "them": "Kabir Sethi", "files": ["chat with Kabir.txt", "invoice.txt"],
-    "amount": 35000,
-    "gave": ["chat with Kabir.txt:7", "chat with Kabir.txt:8", "chat with Kabir.txt:5"],
-    "agreed": ["chat with Kabir.txt:3", "chat with Kabir.txt:10"],
-    "kept": ["chat with Kabir.txt:7", "chat with Kabir.txt:8", "chat with Kabir.txt:6", "chat with Kabir.txt:5"],
-    "broke": ["chat with Kabir.txt:10", "chat with Kabir.txt:12"],
-    "against": ["chat with Kabir.txt:7", "chat with Kabir.txt:12"]}
+ "deposit": {
+  "me": "Riya Nair",
+  "them": "Mahesh Shetty",
+  "files": [
+   "chat with Shetty.txt",
+   "rent agreement.txt",
+   "bank sms.txt"
+  ],
+  "amount": 80000,
+  "gave": [
+   "chat with Shetty.txt:6",
+   "rent agreement.txt:5",
+   "bank sms.txt:2"
+  ],
+  "agreed": [
+   "chat with Shetty.txt:3",
+   "chat with Shetty.txt:10",
+   "rent agreement.txt:6"
+  ],
+  "kept": [
+   "chat with Shetty.txt:9",
+   "chat with Shetty.txt:10",
+   "chat with Shetty.txt:11"
+  ],
+  "broke": [
+   "chat with Shetty.txt:16",
+   "chat with Shetty.txt:18",
+   "chat with Shetty.txt:20"
+  ],
+  "against": [
+   "chat with Shetty.txt:13",
+   "chat with Shetty.txt:14"
+  ],
+  "gap": {
+   "point": [
+    "kept"
+   ],
+   "what": "that Riya left the flat and gave back the keys",
+   "drop": [
+    "chat with Shetty.txt:11-14"
+   ]
+  }
+ },
+ "class": {
+  "me": "Arjun Verma",
+  "them": "Zenith Classes",
+  "files": [
+   "mails with Zenith Classes.txt",
+   "fee receipt.txt",
+   "chat with Zenith counsellor.txt"
+  ],
+  "amount": 64000,
+  "gave": [
+   "mails with Zenith Classes.txt:7",
+   "fee receipt.txt:5"
+  ],
+  "agreed": [
+   "mails with Zenith Classes.txt:8",
+   "chat with Zenith counsellor.txt:2"
+  ],
+  "kept": [
+   "mails with Zenith Classes.txt:17",
+   "mails with Zenith Classes.txt:26",
+   "chat with Zenith counsellor.txt:1"
+  ],
+  "broke": [
+   "mails with Zenith Classes.txt:33",
+   "chat with Zenith counsellor.txt:3",
+   "chat with Zenith counsellor.txt:6"
+  ],
+  "against": [],
+  "gap": {
+   "point": [
+    "kept"
+   ],
+   "what": "that Arjun withdrew within 7 days, before classes started",
+   "drop": [
+    "mails with Zenith Classes.txt:11-27",
+    "chat with Zenith counsellor.txt:1-2"
+   ],
+   "swap": {
+    "mails with Zenith Classes.txt:31": "Subject: Your fee"
+   }
+  }
+ },
+ "logo": {
+  "me": "Meher Gill",
+  "them": "Kabir Sethi",
+  "files": [
+   "chat with Kabir.txt",
+   "invoice.txt"
+  ],
+  "amount": 35000,
+  "gave": [
+   "chat with Kabir.txt:7",
+   "chat with Kabir.txt:8",
+   "chat with Kabir.txt:5"
+  ],
+  "agreed": [
+   "chat with Kabir.txt:3",
+   "chat with Kabir.txt:10"
+  ],
+  "kept": [
+   "chat with Kabir.txt:7",
+   "chat with Kabir.txt:8",
+   "chat with Kabir.txt:6",
+   "chat with Kabir.txt:5"
+  ],
+  "broke": [
+   "chat with Kabir.txt:10",
+   "chat with Kabir.txt:12"
+  ],
+  "against": [
+   "chat with Kabir.txt:7",
+   "chat with Kabir.txt:12"
+  ],
+  "gap": {
+   "point": [
+    "kept",
+    "gave"
+   ],
+   "what": "that Meher delivered the designs",
+   "drop": [
+    "chat with Kabir.txt:5-8",
+    "chat with Kabir.txt:10-10"
+   ],
+   "swap": {
+    "chat with Kabir.txt:12": "14/12/26, 23:05 - Kabir Sethi: Files kabhi mili hi nahi. Mere cousin ne banaya sab. 10k se zyada nahi dunga"
+   }
+  }
+ },
+ "loan": {
+  "me": "Imran Sheikh",
+  "them": "Nikhil Rao",
+  "files": [
+   "chat with Nikhil.txt",
+   "upi receipt.txt"
+  ],
+  "amount": 25000,
+  "gave": [
+   "chat with Nikhil.txt:5",
+   "chat with Nikhil.txt:4",
+   "upi receipt.txt:1",
+   "upi receipt.txt:2",
+   "upi receipt.txt:3"
+  ],
+  "agreed": [
+   "chat with Nikhil.txt:3"
+  ],
+  "kept": [
+   "chat with Nikhil.txt:4",
+   "chat with Nikhil.txt:5",
+   "chat with Nikhil.txt:6",
+   "chat with Nikhil.txt:8",
+   "upi receipt.txt:2"
+  ],
+  "broke": [
+   "chat with Nikhil.txt:7",
+   "chat with Nikhil.txt:9",
+   "chat with Nikhil.txt:6",
+   "chat with Nikhil.txt:8"
+  ],
+  "against": [
+   "chat with Nikhil.txt:9"
+  ],
+  "gap": {
+   "point": [
+    "agreed"
+   ],
+   "what": "that Nikhil agreed to return the money (he now says it was a gift)",
+   "drop": [
+    "chat with Nikhil.txt:2-3",
+    "chat with Nikhil.txt:6-7"
+   ]
+  }
+ },
+ "lens": {
+  "me": "Tara Menon",
+  "them": "Farhan Ali",
+  "files": [
+   "chat with Farhan.txt",
+   "courier.txt"
+  ],
+  "amount": 18500,
+  "gave": [
+   "chat with Farhan.txt:5",
+   "chat with Farhan.txt:6"
+  ],
+  "agreed": [
+   "chat with Farhan.txt:4",
+   "chat with Farhan.txt:8",
+   "chat with Farhan.txt:2"
+  ],
+  "kept": [
+   "courier.txt:3",
+   "courier.txt:4",
+   "courier.txt:5",
+   "chat with Farhan.txt:7",
+   "chat with Farhan.txt:8",
+   "chat with Farhan.txt:9",
+   "chat with Farhan.txt:10",
+   "chat with Farhan.txt:11"
+  ],
+  "broke": [
+   "chat with Farhan.txt:11",
+   "chat with Farhan.txt:10",
+   "chat with Farhan.txt:7"
+  ],
+  "against": [
+   "chat with Farhan.txt:11"
+  ],
+  "gap": {
+   "point": [
+    "kept"
+   ],
+   "what": "that Farhan got the lens back",
+   "drop": [
+    "courier.txt:1-5",
+    "chat with Farhan.txt:10-10"
+   ],
+   "swap": {
+    "chat with Farhan.txt:11": "17/10/26, 09:45 - Farhan Ali: I have not got any lens back. Not my problem now"
+   }
+  }
+ },
+ "salary": {
+  "me": "Deepa Kumari",
+  "them": "Brightline Media",
+  "files": [
+   "offer letter.txt",
+   "mails with Brightline.txt"
+  ],
+  "amount": 42000,
+  "gave": [
+   "mails with Brightline.txt:20",
+   "offer letter.txt:3",
+   "offer letter.txt:4",
+   "mails with Brightline.txt:27"
+  ],
+  "agreed": [
+   "offer letter.txt:4"
+  ],
+  "kept": [
+   "mails with Brightline.txt:6",
+   "mails with Brightline.txt:13",
+   "mails with Brightline.txt:20"
+  ],
+  "broke": [
+   "mails with Brightline.txt:27",
+   "mails with Brightline.txt:34"
+  ],
+  "against": [
+   "mails with Brightline.txt:34"
+  ],
+  "gap": {
+   "point": [
+    "gave",
+    "kept"
+   ],
+   "what": "that Deepa worked in October",
+   "drop": [
+    "mails with Brightline.txt:15-21"
+   ],
+   "swap": {
+    "mails with Brightline.txt:34": "Our records show that you did not come to work in October. No salary is due."
+   }
+  }
+ },
+ "gym": {
+  "me": "Rohit Das",
+  "them": "Iron Barn Gym",
+  "files": [
+   "receipt.txt",
+   "membership form.txt",
+   "chat with Iron Barn.txt"
+  ],
+  "amount": 10000,
+  "gave": [
+   "receipt.txt:3",
+   "receipt.txt:4"
+  ],
+  "agreed": [
+   "membership form.txt:4",
+   "receipt.txt:4"
+  ],
+  "kept": [
+   "receipt.txt:3",
+   "receipt.txt:4",
+   "chat with Iron Barn.txt:4"
+  ],
+  "broke": [
+   "chat with Iron Barn.txt:1",
+   "chat with Iron Barn.txt:3",
+   "chat with Iron Barn.txt:5",
+   "chat with Iron Barn.txt:4"
+  ],
+  "against": [
+   "membership form.txt:3",
+   "chat with Iron Barn.txt:5",
+   "chat with Iron Barn.txt:4"
+  ],
+  "gap": {
+   "point": [
+    "agreed"
+   ],
+   "what": "that the gym must return the fee for the months left",
+   "drop": [
+    "membership form.txt:4-4",
+    "chat with Iron Barn.txt:6-6"
+   ]
+  }
+ },
+ "flight": {
+  "me": "Ananya Ghosh",
+  "them": "FlyMitra",
+  "files": [
+   "mails with FlyMitra.txt",
+   "card sms.txt"
+  ],
+  "amount": 9840,
+  "gave": [
+   "mails with FlyMitra.txt:7",
+   "card sms.txt:2"
+  ],
+  "agreed": [
+   "mails with FlyMitra.txt:8"
+  ],
+  "kept": [
+   "mails with FlyMitra.txt:7",
+   "mails with FlyMitra.txt:15",
+   "mails with FlyMitra.txt:22",
+   "card sms.txt:2"
+  ],
+  "broke": [
+   "mails with FlyMitra.txt:29",
+   "mails with FlyMitra.txt:15",
+   "mails with FlyMitra.txt:22"
+  ],
+  "against": [
+   "mails with FlyMitra.txt:29"
+  ],
+  "gap": {
+   "point": [
+    "kept",
+    "broke"
+   ],
+   "what": "that the airline cancelled the flight, and not Ananya",
+   "drop": [
+    "mails with FlyMitra.txt:10-16"
+   ],
+   "swap": {
+    "mails with FlyMitra.txt:20": "Subject: Flight of 18 September",
+    "mails with FlyMitra.txt:27": "Subject: Re: Flight of 18 September",
+    "mails with FlyMitra.txt:29": "You cancelled the trip yourself, so no refund is due. We have added a travel voucher of Rs. 1,000."
+   }
+  }
+ },
+ "wedding": {
+  "me": "सुनीता यादव",
+  "them": "रमेश कैटरर्स",
+  "files": [
+   "chat with Ramesh.txt"
+  ],
+  "amount": 50000,
+  "gave": [
+   "chat with Ramesh.txt:5"
+  ],
+  "agreed": [
+   "chat with Ramesh.txt:4"
+  ],
+  "kept": [
+   "chat with Ramesh.txt:6",
+   "chat with Ramesh.txt:7"
+  ],
+  "broke": [
+   "chat with Ramesh.txt:9",
+   "chat with Ramesh.txt:8"
+  ],
+  "against": [
+   "chat with Ramesh.txt:9"
+  ],
+  "gap": {
+   "point": [
+    "agreed"
+   ],
+   "what": "that Ramesh agreed to return the advance",
+   "drop": [
+    "chat with Ramesh.txt:3-4"
+   ]
+  }
+ },
+ "wardrobe": {
+  "me": "Vikram Joshi",
+  "them": "Salim Furniture",
+  "files": [
+   "chat with Salim.txt"
+  ],
+  "amount": 15000,
+  "gave": [
+   "chat with Salim.txt:3",
+   "chat with Salim.txt:4"
+  ],
+  "agreed": [
+   "chat with Salim.txt:2",
+   "chat with Salim.txt:8"
+  ],
+  "kept": [
+   "chat with Salim.txt:3",
+   "chat with Salim.txt:4",
+   "chat with Salim.txt:7"
+  ],
+  "broke": [
+   "chat with Salim.txt:5",
+   "chat with Salim.txt:6",
+   "chat with Salim.txt:8",
+   "chat with Salim.txt:9",
+   "chat with Salim.txt:10"
+  ],
+  "against": [
+   "chat with Salim.txt:8"
+  ],
+  "gap": {
+   "point": [
+    "gave"
+   ],
+   "what": "that the 15,000 advance reached Salim",
+   "drop": [
+    "chat with Salim.txt:4-4",
+    "chat with Salim.txt:9-9"
+   ],
+   "swap": {
+    "chat with Salim.txt:8": "22/08/26, 14:05 - Salim Furniture: Kaunsa advance sir? Mujhe koi paisa nahi mila"
+   }
+  }
+ },
+ "fridge": {
+  "me": "Harpreet Singh",
+  "them": "HomeNest",
+  "files": [
+   "order.txt",
+   "chat with HomeNest support.txt"
+  ],
+  "amount": 21990,
+  "gave": [
+   "order.txt:3"
+  ],
+  "agreed": [
+   "order.txt:4",
+   "chat with HomeNest support.txt:2"
+  ],
+  "kept": [
+   "chat with HomeNest support.txt:1",
+   "chat with HomeNest support.txt:2",
+   "chat with HomeNest support.txt:3",
+   "chat with HomeNest support.txt:6"
+  ],
+  "broke": [
+   "chat with HomeNest support.txt:5",
+   "chat with HomeNest support.txt:4"
+  ],
+  "against": [
+   "chat with HomeNest support.txt:5"
+  ],
+  "gap": {
+   "point": [
+    "kept"
+   ],
+   "what": "that the fridge was given back",
+   "drop": [
+    "chat with HomeNest support.txt:3-3"
+   ],
+   "swap": {
+    "chat with HomeNest support.txt:5": "28/10/26, 12:30 - HomeNest Support: We have no record of a pickup. The refund is rejected"
+   }
+  }
+ },
+ "tuition": {
+  "me": "Lakshmi Iyer",
+  "them": "Anil Bhatt",
+  "files": [
+   "chat with Anil Bhatt.txt",
+   "class register.txt"
+  ],
+  "amount": 16000,
+  "gave": [
+   "class register.txt:3",
+   "class register.txt:4",
+   "chat with Anil Bhatt.txt:4",
+   "chat with Anil Bhatt.txt:6",
+   "chat with Anil Bhatt.txt:7"
+  ],
+  "agreed": [
+   "chat with Anil Bhatt.txt:3",
+   "chat with Anil Bhatt.txt:5",
+   "chat with Anil Bhatt.txt:7",
+   "chat with Anil Bhatt.txt:2"
+  ],
+  "kept": [
+   "class register.txt:3",
+   "class register.txt:4",
+   "chat with Anil Bhatt.txt:4",
+   "chat with Anil Bhatt.txt:6",
+   "chat with Anil Bhatt.txt:5"
+  ],
+  "broke": [
+   "chat with Anil Bhatt.txt:7",
+   "chat with Anil Bhatt.txt:8",
+   "chat with Anil Bhatt.txt:9",
+   "chat with Anil Bhatt.txt:5"
+  ],
+  "against": [
+   "chat with Anil Bhatt.txt:9"
+  ],
+  "gap": {
+   "point": [
+    "gave",
+    "kept"
+   ],
+   "what": "that Lakshmi taught the 25 classes",
+   "drop": [
+    "class register.txt:1-4",
+    "chat with Anil Bhatt.txt:5-5",
+    "chat with Anil Bhatt.txt:7-7"
+   ],
+   "swap": {
+    "chat with Anil Bhatt.txt:9": "25/11/26, 22:30 - Anil Bhatt: Madam you came only 3 or 4 times. I will give 2000, not more"
+   }
+  }
+ },
+ "photos": {
+  "me": "Neha Pillai",
+  "them": "Studio Laal",
+  "files": [
+   "chat with Studio Laal.txt"
+  ],
+  "amount": 60000,
+  "gave": [
+   "chat with Studio Laal.txt:3",
+   "chat with Studio Laal.txt:4"
+  ],
+  "agreed": [
+   "chat with Studio Laal.txt:1",
+   "chat with Studio Laal.txt:9"
+  ],
+  "kept": [
+   "chat with Studio Laal.txt:2",
+   "chat with Studio Laal.txt:3",
+   "chat with Studio Laal.txt:4",
+   "chat with Studio Laal.txt:5"
+  ],
+  "broke": [
+   "chat with Studio Laal.txt:6",
+   "chat with Studio Laal.txt:7",
+   "chat with Studio Laal.txt:9",
+   "chat with Studio Laal.txt:10"
+  ],
+  "against": [
+   "chat with Studio Laal.txt:9"
+  ],
+  "gap": {
+   "point": [
+    "gave"
+   ],
+   "what": "that the studio got 60,000",
+   "drop": [
+    "chat with Studio Laal.txt:4-4"
+   ],
+   "swap": {
+    "chat with Studio Laal.txt:9": "02/07/26, 19:30 - Studio Laal: Hard disk crashed, photos are gone. You paid me only 5000, will give that back"
+   }
+  }
+ }
 }

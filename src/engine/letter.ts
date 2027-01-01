@@ -45,7 +45,7 @@ const figures = (text: string) => (text.match(/\d[\d,]*/g) ?? []).map(found => f
 /** Accepts facts put into Hindi only if none is missing and every figure is still there. */
 export function checkHindi(english: string[], hindi: unknown): string[] | null {
   if (!Array.isArray(hindi) || hindi.length !== english.length) return null;
-  const lines = hindi.map(line => String(line ?? "").replace(/\s+/g, " ").trim());
+  const lines = hindi.map(line => String(line ?? "").replace(/\s+/g, " ").trim().replace(/^\d{1,2}[.)]\s+/, ""));
   return lines.every((line, index) => /[\u0900-\u097f]{2}/.test(line) && line.length < 400 && figures(line) === figures(english[index])) ? lines : null;
 }
 
