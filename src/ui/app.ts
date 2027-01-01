@@ -551,7 +551,7 @@ paintEars();
 let toasting = 0;
 function toast(text: string): void {
   // An open dialog covers the page, so the note goes inside it.
-  (document.querySelector("dialog[open]") ?? document.body).append($("toast"));
+  (document.querySelector<HTMLElement>("dialog[open]") ?? document.body).appendChild($("toast"));
   $("toast").textContent = text;
   $("toast").classList.add("on");
   clearTimeout(toasting);
