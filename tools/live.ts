@@ -1,6 +1,6 @@
 // Reads sample cases through a running site and saves what came back: npx vite-node tools/live.ts [url] [case...]
 import { mkdirSync, writeFileSync } from "node:fs";
-import { attackCase, readCase, type Post } from "../src/engine/ask.ts";
+import { attackCase, readCase, withProof, type Post } from "../src/engine/ask.ts";
 import { stand } from "../src/engine/case.ts";
 import { load, truth } from "../tests/help.ts";
 
@@ -18,7 +18,9 @@ await Promise.all((ids.length ? ids : Object.keys(truth)).map(async id => {
   const start = Date.now();
   const read = await readCase(files, me, them, post);
   const readTime = Date.now() - start;
-  const attacks = read.by === "model" ? await attackCase(read.case, files, post).catch(error => { console.log(id, "argue failed", error.message); return []; }) : [];
+  const { attacks, found } = await attackCase(read.case, files, post);
+  read.case = withProof(read.case, found);
+  for (const proof of found) console.log(id, "FOUND", proof.source, proof.line, proof.quote);
   const now = stand(read.case, files);
   writeFileSync(`notes/live/${id}.json`, JSON.stringify({ case: read.case, attacks }, null, 1));
   console.log(`\n## ${id} by ${read.by} ${readTime} ms, argue ${Date.now() - start - readTime} ms, ₹${now.amount}, ${now.verdict}`);

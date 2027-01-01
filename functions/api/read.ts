@@ -5,5 +5,6 @@ import { asFiles, askForJson, guarded, json, READER, type Env } from "../_model.
 export const onRequestPost = ({ request, env }: { request: Request; env: Env }) => guarded(request, async body => {
   const files = asFiles(body?.files);
   if (!files) return json({ error: "bad_request" }, 400);
-  return json(await askForJson(env, READER, READ_SYSTEM, printFiles(files), 3500));
+  const about = typeof body.about === "string" ? `\n\nME added this file to prove one point. Look for that first: ${body.about.slice(0, 200)}` : "";
+  return json(await askForJson(env, READER, READ_SYSTEM, printFiles(files) + about, 3500));
 });

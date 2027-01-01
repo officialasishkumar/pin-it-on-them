@@ -70,3 +70,6 @@ export function readText(name: string, raw: string, kind?: SourceFile["kind"], b
     people: [...people].sort((a, b) => b[1] - a[1]).map(([person]) => person),
   };
 }
+
+/** The name of the plain text that quotes are checked against. Irys reads text, so a PDF or a picture gets a .txt beside it. */
+export const corpusName = (name: string): string => /\.(txt|eml|md|csv)$/i.test(name) ? name : `${name}.txt`;

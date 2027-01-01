@@ -1,4 +1,5 @@
 import { Board } from "./board.ts";
+import { corpusName } from "./files.ts";
 import { amountsIn, rupees } from "./money.ts";
 import { MaskedLine } from "./mask.ts";
 import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type Role, type SourceFile } from "./types.ts";
@@ -154,7 +155,7 @@ const WEIGHT: Record<SourceFile["kind"], number> = { paper: 4, mail: 3, picture:
  */
 export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressure = {}): Standing {
   const { pulled = new Set(), thrown = new Set(), attacks = [], answers = new Map() } = pressure;
-  const corpus = new Map(files.map(file => [file.name, file.text]));
+  const corpus = new Map(files.map(file => [corpusName(file.name), file.text]));
   const byName = new Map(files.map(file => [file.name, file]));
   const board = Board.open("case", `${caseFile.title}: does it hold?`);
   const ids = new Map<string, string>();
@@ -166,7 +167,7 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
       target_ids: [proof.side === "for" ? proof.point : `against-${proof.point}`],
       anchors: proof.amount ? [String(proof.amount)] : [],
       provenance: {
-        source_id: proof.source, quote: proof.quote, verification_status: "verified", locator: `line ${proof.line}`,
+        source_id: corpusName(proof.source), quote: proof.quote, verification_status: "verified", locator: `line ${proof.line}`,
       },
     }));
   }

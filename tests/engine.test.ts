@@ -4,7 +4,8 @@ import { readText } from "../src/engine/files.ts";
 import { amountsIn } from "../src/engine/money.ts";
 import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
 import { buildCase, stand, total } from "../src/engine/case.ts";
-import { attackCase, weakSpots } from "../src/engine/ask.ts";
+import { writeLetter, turnRound } from "../src/engine/letter.ts";
+import { attackCase, weakSpots, withProof } from "../src/engine/ask.ts";
 import { Board } from "../src/engine/board.ts";
 import { POINTS } from "../src/engine/types.ts";
 import { depositCase, load, READING } from "./help.ts";
@@ -190,13 +191,35 @@ test("the weak spots come from the board, with or without a model", async () => 
   const { files, made } = depositCase();
   const spots = weakSpots(made, files);
   expect(spots.map(spot => [spot.point, spot.deduct])).toEqual([["kept", 1200], ["kept", null]]);
-  const attacks = await attackCase(made, files, async () => { throw new Error("offline"); });
+  const { attacks } = await attackCase(made, files, async () => { throw new Error("offline"); });
   expect(attacks.map(attack => attack.say)).toEqual(["You said to take ₹1,200 off.", "Only you say you left and gave the keys."]);
 });
 
 test("an extra attack needs a real line", async () => {
   const { files, made } = depositCase();
-  const argue = (quote: string) => attackCase(made, files, async () => ({ messages: [{ spot: 2, ask: "THEM, you got the keys?" }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }));
+  const argue = async (quote: string) => (await attackCase(made, files, async () => ({ messages: [{ spot: 2, ask: "THEM, you got the keys?" }], extra: { point: "broke", file: 1, line: 18, quote, say: "THEM paid for painting." } }))).attacks;
   expect((await argue("Painting ka kharcha bahut aaya hai")).at(-1)).toMatchObject({ say: "Mahesh Shetty paid for painting.", line: 18 });
   expect((await argue("He has all the bills")).map(attack => attack.ask)).toEqual(["", "Mahesh Shetty, you got the keys?"]);
+});
+
+test("proof the first reading missed goes up, if they wrote it", async () => {
+  const { files, made } = depositCase();
+  const look = (line: number, quote: string) => attackCase(made, files, async () => ({ messages: [{ spot: 2, found: { file: 1, line, quote, say: "They noted it" }, ask: "" }] }));
+  const good = await look(10, "Ok noted madam");
+  expect(good.found[0]).toMatchObject({ point: "kept", line: 10, own: false });
+  expect(good.attacks.map(attack => attack.deduct)).toEqual([1200]);
+  expect(stand(withProof(made, good.found), files).points[2].state).toBe("file");
+  expect((await look(9, "will vacate by 14 August")).found).toEqual([]);
+  expect((await look(9, "I have the keys")).found).toEqual([]);
+});
+
+test("the letter says what the board says, turned round", () => {
+  const { files, made } = depositCase();
+  const letter = writeLetter(made, files, stand(made, files), 0, new Date("2027-01-01T12:00"));
+  expect(letter.facts.map(fact => fact.text)).toEqual([
+    "I paid an ₹80,000 deposit.", "You agreed to return it.", "I left and gave the keys.", "You kept it.",
+  ]);
+  expect(letter.pay).toBe("Please pay ₹80,000 by 16 January 2027.");
+  expect(letter.annexures.map(item => item.mark)).toEqual(["A", "B", "C"]);
+  expect(turnRound("They owe you for your work", "")).toBe("You owe me for my work");
 });

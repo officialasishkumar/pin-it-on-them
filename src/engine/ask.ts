@@ -1,9 +1,9 @@
-import { buildCase, Masked, stand, type Reading } from "./case.ts";
+import { buildCase, Masked, MOST, stand, type Reading } from "./case.ts";
 import { rupees } from "./money.ts";
 import { namesToHide } from "./mask.ts";
 import type { SentFile } from "./prompt.ts";
 import { readByRules } from "./rules.ts";
-import { POINTS, type Attack, type CaseFile, type PointKey, type SourceFile } from "./types.ts";
+import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type SourceFile } from "./types.ts";
 
 export type Post = (path: string, body: unknown) => Promise<any>;
 
@@ -22,10 +22,12 @@ export function toSend(masked: Masked): SentFile[] {
   }));
 }
 
-export async function readCase(files: SourceFile[], me: string, them: string, post: Post): Promise<{ case: CaseFile; by: "model" | "rules" }> {
+export async function readCase(
+  files: SourceFile[], me: string, them: string, post: Post, about?: string,
+): Promise<{ case: CaseFile; by: "model" | "rules" }> {
   const masked = new Masked(files, namesToHide(files, me, them));
   try {
-    const reading: Reading = await post("/api/read", { files: toSend(masked) });
+    const reading: Reading = await post("/api/read", { files: toSend(masked), ...(about ? { about } : {}) });
     const made = buildCase(reading, masked, me, them);
     if (made.proofs.length) return { case: made, by: "model" };
   } catch { /* The word rules below need no network. */ }
@@ -66,7 +68,13 @@ export function weakSpots(made: CaseFile, files: SourceFile[]): Spot[] {
   return spots;
 }
 
-export async function attackCase(made: CaseFile, files: SourceFile[], post: Post): Promise<Attack[]> {
+export interface Argument {
+  attacks: Attack[];
+  /** Proof the first reading missed, for a point that was weak. */
+  found: Proof[];
+}
+
+export async function attackCase(made: CaseFile, files: SourceFile[], post: Post): Promise<Argument> {
   const masked = new Masked(files, namesToHide(files, made.me, made.them));
   const spots = weakSpots(made, files);
   const number = new Map(files.map((file, index) => [file.name, index + 1]));
@@ -81,11 +89,21 @@ export async function attackCase(made: CaseFile, files: SourceFile[], post: Post
 }
 
 /** The model's messages for the computed spots, and one attack of its own if they really wrote the line it leans on. */
-export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked: Masked): Attack[] {
+export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked: Masked): Argument {
   const clean = (text: unknown, max: number) => text && text !== "null"
     ? masked.unmask(String(text).replace(/\s+/g, " ").trim().slice(0, max), made.me, made.them) : "";
-  const found = spots.map((spot, index) => {
-    const words = (Array.isArray(answer?.messages) ? answer.messages : []).find((item: any) => Number(item?.spot) === index + 1);
+  const messages: any[] = Array.isArray(answer?.messages) ? answer.messages : [];
+  const missed: Proof[] = [];
+  const left = spots.filter((spot, index) => {
+    const found = messages.find(item => Number(item?.spot) === index + 1)?.found;
+    if (spot.deduct || !found || typeof found.quote !== "string") return true;
+    const [proof] = buildCase({ proofs: [{ ...found, point: spot.point, side: "for" }] }, masked, made.me, made.them).proofs;
+    if (!proof || proof.own || [...made.proofs, ...missed].some(item => item.source === proof.source && item.line === proof.line)) return true;
+    missed.push({ ...proof, id: `p${made.proofs.length + missed.length + 1}` });
+    return false;
+  });
+  const found = left.map(spot => {
+    const words = messages.find(item => Number(item?.spot) === spots.indexOf(spot) + 1);
     const { why: _, ...attack } = spot;
     return { ...attack, id: "", ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask };
   });
@@ -103,5 +121,20 @@ export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked:
     });
   }
   // An attack that leans on a line comes before one that only says "more". Three is enough to answer in one go.
-  return found.sort((a, b) => Number(!a.source) - Number(!b.source)).slice(0, 3).map((attack, index) => ({ ...attack, id: `a${index + 1}` }));
+  const attacks = found.sort((a, b) => Number(!a.source) - Number(!b.source)).slice(0, 3).map((attack, index) => ({ ...attack, id: `a${index + 1}` }));
+  return { attacks, found: missed };
+}
+
+/** Adds proof to a case. New proof goes first, and the person's own words make room for it. */
+export function withProof(made: CaseFile, added: Proof[]): CaseFile {
+  let proofs = [...made.proofs];
+  for (const proof of added) {
+    const same = proofs.filter(item => item.point === proof.point && item.side === "for");
+    if (proof.side === "for" && same.length >= MOST) {
+      const out = same.findLast(item => item.own) ?? same.at(-1)!;
+      proofs = proofs.filter(item => item !== out);
+    }
+    proofs = [...proofs, proof];
+  }
+  return { ...made, proofs };
 }
