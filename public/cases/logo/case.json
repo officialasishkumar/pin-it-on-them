@@ -4,15 +4,15 @@
   "invoice.txt"
  ],
  "case": {
-  "title": "Cafe Branding Design Payment",
+  "title": "Cafe branding design work",
   "me": "Meher Gill",
   "them": "Kabir Sethi",
   "kind": "person",
   "points": {
-   "gave": "You delivered the logo, menu, and signboard files",
+   "gave": "You delivered the logo, menu and signboard files",
    "agreed": "They agreed to pay ₹35,000 on delivery",
-   "kept": "You provided all final files via drive link",
-   "broke": "They refused to pay the full agreed amount"
+   "kept": "They accepted the final files for their cafe",
+   "broke": "They refused to pay the full amount"
   },
   "proofs": [
    {
@@ -22,7 +22,7 @@
     "source": "chat with Kabir.txt",
     "line": 7,
     "quote": "All final files are in the drive link.",
-    "say": "You delivered the work.",
+    "say": "You delivered the final work",
     "own": true,
     "who": "Meher Gill",
     "date": "2026-10-27",
@@ -31,26 +31,12 @@
    },
    {
     "id": "p2",
-    "point": "gave",
-    "side": "for",
-    "source": "invoice.txt",
-    "line": 4,
-    "quote": "Logo, menu and signboard design          Rs. 35,000",
-    "say": "The total price is 35,000.",
-    "own": false,
-    "who": "Meher Gill, Design",
-    "date": "2026-11-05",
-    "amount": 35000,
-    "role": "none"
-   },
-   {
-    "id": "p3",
     "point": "agreed",
     "side": "for",
     "source": "chat with Kabir.txt",
     "line": 3,
     "quote": "35k done, deliver by 25th Oct",
-    "say": "They agreed to pay 35,000.",
+    "say": "They agreed to pay ₹35,000",
     "own": false,
     "who": "Kabir Sethi",
     "date": "2026-10-03",
@@ -58,27 +44,13 @@
     "role": "none"
    },
    {
-    "id": "p4",
-    "point": "agreed",
-    "side": "for",
-    "source": "chat with Kabir.txt",
-    "line": 10,
-    "quote": "Bhai abhi cash tight hai, next month kar dunga pakka",
-    "say": "They promised to pay next month.",
-    "own": false,
-    "who": "Kabir Sethi",
-    "date": "2026-11-05",
-    "amount": null,
-    "role": "none"
-   },
-   {
-    "id": "p5",
+    "id": "p3",
     "point": "kept",
     "side": "for",
     "source": "chat with Kabir.txt",
     "line": 8,
     "quote": "Got the files, board is going to print today",
-    "say": "They received the final files.",
+    "say": "They received and accepted the work",
     "own": false,
     "who": "Kabir Sethi",
     "date": "2026-10-28",
@@ -86,17 +58,17 @@
     "role": "none"
    },
    {
-    "id": "p6",
+    "id": "p4",
     "point": "broke",
     "side": "for",
     "source": "chat with Kabir.txt",
     "line": 12,
-    "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua.",
-    "say": "They claim they did not use it.",
+    "quote": "10k se zyada nahi dunga",
+    "say": "They refused to pay the full amount",
     "own": false,
     "who": "Kabir Sethi",
     "date": "2026-12-14",
-    "amount": null,
+    "amount": 10000,
     "role": "none"
    }
   ],
@@ -104,35 +76,44 @@
  },
  "attacks": [
   {
+   "point": "gave",
+   "proof": "p1",
+   "deduct": null,
+   "source": "chat with Kabir.txt",
+   "line": 7,
+   "quote": "All final files are in the drive link.",
+   "say": "Only you say you delivered the logo, menu and signboard files.",
+   "ask": "Sir, just to confirm: you received the final files on 27 Oct, right?",
+   "id": "a1"
+  },
+  {
+   "point": "agreed",
+   "proof": "p2",
+   "deduct": null,
+   "source": "chat with Kabir.txt",
+   "line": 3,
+   "quote": "35k done, deliver by 25th Oct",
+   "say": "Just one line shows they agreed to pay ₹35,000 on delivery.",
+   "ask": "Sir, just to confirm: you agreed to pay the full ₹35,000 on delivery, correct?",
+   "id": "a2"
+  },
+  {
    "point": "kept",
-   "proof": "p5",
+   "proof": "p3",
    "deduct": null,
    "source": "chat with Kabir.txt",
    "line": 8,
    "quote": "Got the files, board is going to print today",
-   "say": "Just one line shows you provided all final files via drive link.",
-   "ask": "Sir, can you confirm you received all final files via the drive link?",
-   "id": "a1"
-  },
-  {
-   "id": "a2",
-   "point": "broke",
-   "proof": "p6",
-   "source": "chat with Kabir.txt",
-   "line": 12,
-   "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua. 10k se zyada nahi dunga",
-   "deduct": null,
-   "say": "You didn't use my logo, so I will pay less than 10k.",
-   "ask": "Sir, please share the revised logo and the exact amount you intend to pay."
-  },
-  {
-   "point": "agreed",
-   "proof": "p3",
-   "deduct": null,
-   "say": "One file is all that shows they agreed to pay ₹35,000 on delivery.",
-   "ask": "Sir, just to confirm: you agreed to pay ₹35,000 on delivery, right?",
+   "say": "Just one line shows they accepted the final files for their cafe.",
+   "ask": "Sir, just to confirm: you accepted the final files for printing, right?",
    "id": "a3"
   }
  ],
- "replies": {}
+ "replies": {},
+ "hindi": {
+  "I delivered the logo, menu and signboard files.": "मैंने लोगो, मेनू और साइनबोर्ड फ़ाइलें डिलीवर कीं।",
+  "You agreed to pay ₹35,000 on delivery.": "आपने डिलीवरी पर ₹35,000 देने का वादा किया था।",
+  "You accepted the final files for your cafe.": "आपने अपने कैफ़े के लिए फ़ाइनल फ़ाइलें स्वीकार कीं।",
+  "You refused to pay the full amount.": "आपने पूरी राशि देने से मना कर दिया।"
+ }
 }

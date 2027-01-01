@@ -1,51 +1,58 @@
 [
  {
-  "id": "loan",
+  "id": "lens",
   "by": "model",
-  "amount": 25000,
-  "wanted": 25000,
+  "amount": 18500,
+  "wanted": 18500,
   "verdict": "thread",
   "invented": [],
   "points": {
    "gave": "thread",
    "agreed": "thread",
-   "kept": "thread",
+   "kept": "firm",
    "broke": "thread"
   },
   "pins": [
    {
     "point": "gave",
     "side": "for",
-    "at": "upi receipt.txt:2",
-    "quote": "Rs. 25,000",
-    "own": false
+    "at": "chat with Farhan.txt:5",
+    "quote": "Paid 18500 by UPI",
+    "own": true
    },
    {
     "point": "agreed",
     "side": "for",
-    "at": "chat with Nikhil.txt:3",
-    "quote": "30 June tak pakka wapas kar dunga",
+    "at": "chat with Farhan.txt:4",
+    "quote": "Send it back in 7 days, full money back",
     "own": false
    },
    {
     "point": "kept",
     "side": "for",
-    "at": "chat with Nikhil.txt:6",
-    "quote": "Bhai 30 June nikal gaya",
+    "at": "chat with Farhan.txt:9",
+    "quote": "Sent by courier, tracking BD77120045",
     "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "courier.txt:5",
+    "quote": "Status: DELIVERED 10-10-2026 12:41, signed by Farhan",
+    "own": false
    },
    {
     "point": "broke",
     "side": "for",
-    "at": "chat with Nikhil.txt:9",
-    "quote": "Woh toh tune gift bola tha na?",
+    "at": "chat with Farhan.txt:11",
+    "quote": "The lens I got back has a scratch. Not my problem now",
     "own": false
    }
   ],
   "misread": [],
   "attacks": [],
-  "right": 4,
-  "pinned": 4,
+  "right": 5,
+  "pinned": 5,
   "wrong": [],
   "missed": []
  },
@@ -81,7 +88,7 @@
     "point": "kept",
     "side": "for",
     "at": "chat with Iron Barn.txt:4",
-    "quote": "I paid for 12 months and used only 2. Please return Rs 10,000",
+    "quote": "I paid for 12 months and used only 2.",
     "own": true
    },
    {
@@ -96,63 +103,6 @@
   "attacks": [],
   "right": 4,
   "pinned": 4,
-  "wrong": [],
-  "missed": []
- },
- {
-  "id": "flight",
-  "by": "model",
-  "amount": 9840,
-  "wanted": 9840,
-  "verdict": "thread",
-  "invented": [],
-  "points": {
-   "gave": "firm",
-   "agreed": "thread",
-   "kept": "thread",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "mails with FlyMitra.txt:7",
-    "quote": "Total paid: Rs. 9,840.",
-    "own": false
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "card sms.txt:2",
-    "quote": "Rs 9,840.00 spent on card XX2210 at FLYMITRA",
-    "own": false
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "mails with FlyMitra.txt:8",
-    "quote": "the full fare is returned in 7 days.",
-    "own": false
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "mails with FlyMitra.txt:22",
-    "quote": "Please refund Rs. 9,840.",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "mails with FlyMitra.txt:29",
-    "quote": "Vouchers cannot be changed to cash.",
-    "own": false
-   }
-  ],
-  "misread": [],
-  "attacks": [],
-  "right": 5,
-  "pinned": 5,
   "wrong": [],
   "missed": []
  },
@@ -217,115 +167,6 @@
   "attacks": [],
   "right": 6,
   "pinned": 6,
-  "wrong": [],
-  "missed": []
- },
- {
-  "id": "photos",
-  "by": "model",
-  "amount": 60000,
-  "wanted": 60000,
-  "verdict": "thread",
-  "invented": [],
-  "points": {
-   "gave": "file",
-   "agreed": "thread",
-   "kept": "thread",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:3",
-    "quote": "Sent 60000 just now",
-    "own": true
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:4",
-    "quote": "60000 received, thank you",
-    "own": false
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:9",
-    "quote": "Will give 20000 back",
-    "own": false
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:8",
-    "quote": "Please send the photos or return the 60000",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Studio Laal.txt:10",
-    "quote": "Nothing has come, no photos and no money",
-    "own": true
-   }
-  ],
-  "misread": [],
-  "attacks": [],
-  "right": 4,
-  "pinned": 5,
-  "wrong": [
-   "kept chat with Studio Laal.txt:8 Please send the photos or return the 60000"
-  ],
-  "missed": []
- },
- {
-  "id": "bike",
-  "by": "model",
-  "amount": 5000,
-  "wanted": 5000,
-  "verdict": "thread",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "thread",
-   "kept": "thread",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Prakash.txt:5",
-    "quote": "5000 bhej diya",
-    "own": true
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Prakash.txt:4",
-    "quote": "Toh token wapas, tension mat lo",
-    "own": false
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Prakash.txt:7",
-    "quote": "Deal cancel, token wapas karo",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Prakash.txt:10",
-    "quote": "Token wapas nahi hota bhai",
-    "own": false
-   }
-  ],
-  "misread": [],
-  "attacks": [],
-  "right": 4,
-  "pinned": 4,
   "wrong": [],
   "missed": []
  }

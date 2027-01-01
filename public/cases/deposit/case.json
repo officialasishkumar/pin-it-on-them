@@ -5,68 +5,69 @@
   "bank sms.txt"
  ],
  "case": {
-  "title": "Indiranagar Flat Deposit Refund",
+  "title": "Indiranagar flat deposit refund",
   "me": "Riya Nair",
   "them": "Mahesh Shetty",
   "kind": "person",
   "points": {
-   "gave": "You paid the security deposit of ₹80,000",
-   "agreed": "They agreed to refund the deposit after vacating",
-   "kept": "You vacated the flat and returned the keys",
-   "broke": "They refused to return the deposit after deductions"
+   "gave": "You paid the security deposit",
+   "agreed": "They agreed to return the deposit",
+   "kept": "You vacated and handed over keys",
+   "broke": "They refused to return the deposit"
   },
   "proofs": [
    {
     "id": "p1",
     "point": "gave",
     "side": "for",
-    "source": "bank sms.txt",
-    "line": 2,
-    "quote": "Rs.80,000.00 debited from A/c XX4471 on 28-09-25 to MAHESH SHETTY",
-    "say": "You paid 80000 to them.",
-    "own": false,
+    "source": "chat with Shetty.txt",
+    "line": 5,
+    "quote": "Sir deposit sent by IMPS now",
+    "say": "You sent the deposit",
+    "own": true,
+    "who": "Riya Nair",
     "date": "2025-09-28",
-    "amount": 80000,
-    "role": "paid"
+    "amount": null,
+    "role": "none"
    },
    {
     "id": "p2",
     "point": "gave",
     "side": "for",
-    "source": "chat with Shetty.txt",
-    "line": 6,
-    "quote": "80000 received",
-    "say": "They received 80000.",
+    "source": "bank sms.txt",
+    "line": 2,
+    "quote": "Rs.80,000.00 debited from A/c XX4471 on 28-09-25 to MAHESH SHETTY",
+    "say": "You paid Mahesh Shetty ₹80,000",
     "own": false,
-    "who": "Mahesh Shetty",
     "date": "2025-09-28",
     "amount": 80000,
     "role": "paid"
    },
    {
     "id": "p3",
-    "point": "gave",
+    "point": "agreed",
     "side": "for",
-    "source": "rent agreement.txt",
-    "line": 5,
-    "quote": "Tenant has paid the Owner an interest-free security deposit of Rs. 80,000",
-    "say": "You paid 80000 deposit.",
+    "source": "chat with Shetty.txt",
+    "line": 3,
+    "quote": "Deposit fully refundable when you vacate",
+    "say": "They promised a refundable deposit",
     "own": false,
-    "date": "2025-09-30",
-    "amount": 80000,
-    "role": "paid"
+    "who": "Mahesh Shetty",
+    "date": "2025-09-12",
+    "amount": null,
+    "role": "none"
    },
    {
     "id": "p4",
     "point": "agreed",
     "side": "for",
     "source": "chat with Shetty.txt",
-    "line": 3,
-    "quote": "Deposit fully refundable when you vacate",
-    "say": "They promised full refund.",
+    "line": 10,
+    "quote": "Will return deposit same week after you leave",
+    "say": "They promised to return it",
     "own": false,
     "who": "Mahesh Shetty",
-    "date": "2025-09-12",
+    "date": "2026-07-14",
     "amount": null,
     "role": "none"
    },
@@ -76,8 +77,8 @@
     "side": "for",
     "source": "rent agreement.txt",
     "line": 6,
-    "quote": "Owner shall refund the deposit within 15 days",
-    "say": "They must refund within 15 days.",
+    "quote": "The Owner shall refund the deposit within 15 days",
+    "say": "They must refund within 15 days",
     "own": false,
     "date": "2025-09-30",
     "amount": null,
@@ -89,8 +90,8 @@
     "side": "for",
     "source": "chat with Shetty.txt",
     "line": 11,
-    "quote": "flat is empty and cleaned. Keys given to watchman",
-    "say": "You vacated and gave keys.",
+    "quote": "flat is empty and cleaned. Keys given to watchman Raju",
+    "say": "You vacated the flat",
     "own": true,
     "who": "Riya Nair",
     "date": "2026-08-14",
@@ -104,7 +105,7 @@
     "source": "chat with Shetty.txt",
     "line": 14,
     "quote": "1200 kaat lijiye uske liye",
-    "say": "You agreed to 1200 deduction.",
+    "say": "You allowed a ₹1,200 deduction",
     "own": true,
     "who": "Riya Nair",
     "date": "2026-08-16",
@@ -118,7 +119,7 @@
     "source": "chat with Shetty.txt",
     "line": 18,
     "quote": "Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya",
-    "say": "They kept deposit for painting.",
+    "say": "They kept money for painting",
     "own": false,
     "who": "Mahesh Shetty",
     "date": "2026-09-05",
@@ -132,7 +133,7 @@
     "source": "chat with Shetty.txt",
     "line": 20,
     "quote": "calling since 10 days, you are not picking up",
-    "say": "They are not responding.",
+    "say": "They are not responding",
     "own": true,
     "who": "Riya Nair",
     "date": "2026-09-19",
@@ -160,9 +161,9 @@
    "deduct": null,
    "source": "chat with Shetty.txt",
    "line": 11,
-   "quote": "flat is empty and cleaned. Keys given to watchman",
-   "say": "Only you say you vacated the flat and returned the keys.",
-   "ask": "Sir, please confirm flat was empty and keys handed over, right?",
+   "quote": "flat is empty and cleaned. Keys given to watchman Raju",
+   "say": "Only you say you vacated and handed over keys.",
+   "ask": "Sir, please confirm flat was empty and keys given to watchman.",
    "id": "a2"
   },
   {
@@ -173,8 +174,8 @@
    "line": 18,
    "quote": "Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya",
    "deduct": null,
-   "say": "Painting costs were high, deposit was adjusted.",
-   "ask": "Sir, please send the painting bill and cost details."
+   "say": "You caused painting costs, so I adjusted the deposit.",
+   "ask": "Sir, please send the painting bill and photos of the work."
   }
  ],
  "replies": {
@@ -195,5 +196,11 @@
     "role": "none"
    }
   }
+ },
+ "hindi": {
+  "I paid the security deposit.": "मैंने सिक्योरिटी डिपॉज़िट दिया।",
+  "You agreed to return the deposit.": "आपने डिपॉज़िट वापस करने के लिए सहमति दी।",
+  "I vacated and handed over keys.": "मैंने फ़्लैट खाली कर दिया और चाबियाँ सौंप दीं।",
+  "You refused to return the deposit.": "आपने डिपॉज़िट वापस करने से मना कर दिया।"
  }
 }
