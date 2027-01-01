@@ -6,6 +6,8 @@
 
 **Try it: [pin-it-on-them.pages.dev](https://pin-it-on-them.pages.dev)** (no sign-in; three made-up examples open at once)
 
+**Watch it: [89-second film](https://youtu.be/1OVBwO7Zrc0)**
+
 ## What it does
 
 A landlord keeps your deposit. You have a chat, a bank SMS and an agreement. Is that enough?
@@ -73,7 +75,7 @@ I gave Claude, Codex and Irys the same files with one fact missing. Asked "is so
 ```bash
 pnpm install
 pnpm dev      # the board, on localhost
-pnpm test     # 37 tests
+pnpm test     # 39 tests
 IRYS_SERVER=path/to/blackboard-mcp/dist/index.js pnpm test   # also opens the download in Irys's server
 ```
 
