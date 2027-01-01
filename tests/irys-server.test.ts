@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { unzipSync } from "fflate";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { stand } from "../src/engine/case.ts";
 import { writeLetter } from "../src/engine/letter.ts";
 import { makePack } from "../src/engine/pack.ts";
@@ -16,6 +16,8 @@ const server = process.env.IRYS_SERVER;
 /** Talks to the real Blackboard MCP server over stdio. */
 async function callTools(cwd: string, calls: { name: string; arguments: Record<string, unknown> }[]) {
   const child = spawn("node", [server!], { cwd, env: { ...process.env, BLACKBOARD_PROJECT_DIR: cwd }, stdio: ["pipe", "pipe", "inherit"] });
+  onTestFinished(() => { child.kill(); });
+  child.stdin.on("error", () => {}); // Closed early: the unanswered call below fails the test.
   const waiting = new Map<number, (value: any) => void>();
   createInterface({ input: child.stdout }).on("line", line => {
     const message = JSON.parse(line);
@@ -30,7 +32,6 @@ async function callTools(cwd: string, calls: { name: string; arguments: Record<s
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const answers = [];
   for (const call of calls) answers.push(JSON.parse((await send("tools/call", call)).result.content[0].text));
-  child.kill();
   return answers;
 }
 
