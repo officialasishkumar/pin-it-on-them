@@ -1,10 +1,13 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
+import { unzipSync } from "fflate";
 import { expect, test } from "vitest";
 import { stand } from "../src/engine/case.ts";
+import { writeLetter } from "../src/engine/letter.ts";
+import { makePack } from "../src/engine/pack.ts";
 import { depositCase } from "./help.ts";
 
 // Runs only where a build of Irys's own server is at hand: IRYS_SERVER=/path/to/blackboard-mcp/dist/index.js
@@ -34,11 +37,16 @@ async function callTools(cwd: string, calls: { name: string; arguments: Record<s
 test.skipIf(!server)("a board made in the browser opens, checks and matches in Irys's own server", async () => {
   const { files, made } = depositCase();
   const { board } = stand(made, files, { pulled: new Set(["p1"]) });
+  // Everything comes out of the zip that the person downloads, so the test covers what they get.
+  const originals = new Map(files.map(file => [file.name, new Uint8Array(readFileSync(`public/cases/deposit/${file.name}`))]));
+  const now = stand(made, files, { pulled: new Set(["p1"]) });
+  const pack = unzipSync(makePack(writeLetter(made, files, now, 0), made, files, { ...now, board }, originals));
   const dir = mkdtempSync(join(tmpdir(), "pin-"));
-  mkdirSync(join(dir, ".blackboard", "case"), { recursive: true });
-  mkdirSync(join(dir, "evidence"));
-  writeFileSync(join(dir, ".blackboard", "case", "events.jsonl"), board.toJsonl());
-  for (const file of files) writeFileSync(join(dir, "evidence", file.name), file.text);
+  for (const [name, bytes] of Object.entries(pack)) {
+    mkdirSync(dirname(join(dir, name)), { recursive: true });
+    writeFileSync(join(dir, name), bytes);
+  }
+  expect(Object.keys(pack).filter(name => name.endsWith(".docx"))).toHaveLength(3);
 
   const [opened, checked, packet] = await callTools(dir, [
     { name: "bb_open", arguments: { id: "case" } },
@@ -49,7 +57,7 @@ test.skipIf(!server)("a board made in the browser opens, checks and matches in I
   expect(opened.revision).toBe(board.state.revision);
   expect(packet.snapshot).toEqual(JSON.parse(JSON.stringify(board.state)));
 
-  const here = board.check(new Map(files.map((file: any) => [file.name, file.text])));
+  const here = board.check(new Map(files.map(file => [file.name, file.text])));
   expect(checked.grounding_status).toBe(here.summary.grounding_status);
   const grounding = Object.fromEntries(checked.evidence.map((item: any) => [item.record_id, item.grounding]));
   for (const [record, result] of here.groundings) expect(grounding[record.id]).toBe(result.grounding);

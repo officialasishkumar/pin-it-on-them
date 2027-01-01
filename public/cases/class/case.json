@@ -5,7 +5,7 @@
   "chat with Zenith counsellor.txt"
  ],
  "case": {
-  "title": "NEET batch fee refund",
+  "title": "NEET batch fee refund dispute",
   "me": "Arjun Verma",
   "them": "Zenith Classes",
   "kind": "company",
@@ -91,7 +91,7 @@
     "side": "for",
     "source": "mails with Zenith Classes.txt",
     "line": 33,
-    "quote": "fees once paid are not refundable.",
+    "quote": "fees once paid are not refundable",
     "say": "They refused the refund.",
     "own": false,
     "who": "Zenith Classes Admissions",
@@ -105,7 +105,7 @@
     "side": "for",
     "source": "chat with Zenith counsellor.txt",
     "line": 5,
-    "quote": "Ma'am they are saying no refund.",
+    "quote": "Ma'am they are saying no refund",
     "say": "They denied the refund.",
     "own": true,
     "who": "Arjun Verma",
@@ -120,7 +120,7 @@
     "source": "chat with Zenith counsellor.txt",
     "line": 6,
     "quote": "Sorry Arjun it is not in my hands now",
-    "say": "They will not pay.",
+    "say": "They cannot provide the refund.",
     "own": false,
     "who": "Pooja Zenith",
     "date": "2026-11-22",
@@ -139,7 +139,7 @@
    "line": 5,
    "quote": "Amount received: Rs. 64,000",
    "say": "Just one line shows you paid the NEET batch fee.",
-   "ask": "Sir, could you confirm you received my Rs.64,000 fee on 2 Nov 2026, as per receipt No.10882?",
+   "ask": "Sir, could you please confirm you received my Rs.64,000 payment?",
    "id": "a1"
   },
   {
@@ -150,15 +150,15 @@
    "line": 33,
    "quote": "Dear student, as per management decision fees once paid are not refundable. You may use the amount for another course within 12 months.",
    "deduct": null,
-   "say": "Sorry Arjun Verma it is not in my hands now",
-   "ask": "Sir, could you clarify why the refund cannot be processed despite the policy?"
+   "say": "They give a reason.",
+   "ask": "Sir, please share the refund policy document that states fees are non‑refundable."
   },
   {
    "point": "kept",
    "proof": "p4",
    "deduct": null,
    "say": "One file is all that shows you withdrew before classes started.",
-   "ask": "Sir, please confirm my withdrawal was logged on 6 Nov 2026, before the batch started on 9 Nov, right?",
+   "ask": "Sir, can you confirm my withdrawal was on 6 Nov, before classes started?",
    "id": "a3"
   }
  ],

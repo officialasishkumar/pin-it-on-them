@@ -185,6 +185,7 @@ function label(id: string | null): void {
 async function hear(): Promise<void> {
   hideHint();
   main.disabled = true;
+  document.body.classList.add("facing");
   if (argument) {
     $("state").dataset.is = "wait";
     $("state").textContent = "Sharpening";
@@ -200,7 +201,7 @@ async function hear(): Promise<void> {
   main.disabled = false;
   refresh();
   if (attacks.length) face(0);
-  else { stage.threaten(null); toast("They have nothing"); }
+  else { closeAttack(); toast("They have nothing"); }
 }
 
 function face(index: number): void {
@@ -301,7 +302,7 @@ function openAdd(point?: PointKey, attack?: Attack): void {
   const people = () => [...new Set(draft.files.flatMap(file => file.people))];
   const draw = () => {
     const names = people();
-    if (!point && names.length && !draft.them && draft.me) draft.them = names.find(name => name !== draft.me) ?? "";
+    if (!point && names.length === 2 && draft.me) draft.them = names.find(name => name !== draft.me)!;
     const ready = draft.files.length > 0 && draft.me && draft.them && !draft.busy;
     box.innerHTML = `<div class="envelope">
       <button class="x" data-do="close" aria-label="Close">${icons.close}</button>
@@ -315,7 +316,7 @@ function openAdd(point?: PointKey, attack?: Attack): void {
         : `<div class="ask"><input name="me" placeholder="Your name" value="${html(draft.me)}" autocomplete="name"><input name="them" placeholder="Who owes you" value="${html(draft.them)}"></div>` : ""}
       <button class="big" data-do="go" ${ready || draft.paste ? "" : "hidden"}>${draft.paste ? "Add" : "Pin it"}</button>
       ${draft.files.length || draft.paste ? "" : '<button class="link" data-do="paste">Paste text</button>'}
-      <div class="small">${icons.lock}Names and numbers are hidden before reading</div></div>`;
+      <div class="small">${icons.lock}Both names are hidden. Photos are not.</div></div>`;
   };
   const take = async (list: File[]) => {
     if (!list.length) return;
@@ -326,7 +327,6 @@ function openAdd(point?: PointKey, attack?: Attack): void {
     draft.files.push(...taken.files);
     for (const [name, bytes] of taken.originals) draft.originals.set(name, bytes);
     if (taken.skipped.length) toast(`Could not read ${taken.skipped[0]}`);
-    if (!point && people().length === 2 && !draft.me) draft.me = "";
     draw();
   };
   box.onclick = async event => {

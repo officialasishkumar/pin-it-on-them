@@ -83,7 +83,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
       source: source.name,
       line: at.line,
       quote: at.quote,
-      say: say(item.say, 140) || at.quote,
+      say: pointText(say(item.say, 140)) || at.quote,
       own: line.who === me,
       ...(line.who ? { who: line.who } : {}),
       ...(line.date ? { date: line.date } : {}),

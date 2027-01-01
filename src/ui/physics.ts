@@ -72,12 +72,16 @@ export class Plate {
   }
 
   /** Pushes the point (u, v) by a vector, spread over the corners. */
-  push(u: number, v: number, dx: number, dy: number, dz: number): void {
+  push(u: number, v: number, dx: number, dy: number, dz: number, still = false): void {
     const k = [(0.5 - u) * (0.5 + v), (0.5 + u) * (0.5 + v), (0.5 + u) * (0.5 - v), (0.5 - u) * (0.5 - v)];
     for (let i = 0; i < 4; i++) {
       this.at[i * 3] += dx * k[i];
       this.at[i * 3 + 1] += dy * k[i];
       this.at[i * 3 + 2] += dz * k[i];
+      if (!still) continue;
+      this.was[i * 3] += dx * k[i];
+      this.was[i * 3 + 1] += dy * k[i];
+      this.was[i * 3 + 2] += dz * k[i];
     }
   }
 
@@ -218,6 +222,12 @@ export class Cord {
     this.was.set(this.at);
   }
 
+  /** Put away until it is tied again: it neither shows nor pulls. */
+  stow(): void {
+    this.hidden = true;
+    this.tied = false;
+  }
+
   tie(): void {
     this.cut = null;
     this.tied = true;
@@ -244,10 +254,13 @@ export class Cord {
     if (length <= this.rest) return;
     const a = this.top.ease(this.tu, this.tv), b = this.low.ease(this.lu, this.lv);
     if (a + b === 0) return;
-    const k = (length - this.rest) / (length * (a + b));
+    // A cord far too long (just tied to something that had dropped) is reeled in, and that gives no speed.
+    const over = length - this.rest;
+    const reel = over > 0.12;
+    const k = (reel ? 0.012 : over) / (length * (a + b));
     const dx = (this.ends[3] - this.ends[0]) * k, dy = (this.ends[4] - this.ends[1]) * k, dz = (this.ends[5] - this.ends[2]) * k;
-    if (a) this.top.push(this.tu, this.tv, dx * this.top.inv, dy * this.top.inv, dz * this.top.inv);
-    if (b) this.low.push(this.lu, this.lv, -dx * this.low.inv, -dy * this.low.inv, -dz * this.low.inv);
+    if (a) this.top.push(this.tu, this.tv, dx * this.top.inv, dy * this.top.inv, dz * this.top.inv, reel);
+    if (b) this.low.push(this.lu, this.lv, -dx * this.low.inv, -dy * this.low.inv, -dz * this.low.inv, reel);
   }
 
   /** Moves the nodes once a frame. */

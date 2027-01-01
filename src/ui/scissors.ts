@@ -45,6 +45,7 @@ export class Scissors {
     screw.rotation.x = Math.PI / 2;
     this.group.add(screw);
     this.group.visible = false;
+    this.group.scale.setScalar(0.86);
   }
 
   come(target: THREE.Vector3, side: number, width: number): void {
@@ -81,15 +82,15 @@ export class Scissors {
     this.halves[0].rotation.z = -wide / 1.6;
     this.halves[1].rotation.z = wide / 1.6;
     // The pivot sits back from the thread, so that the thread is between the blades.
-    const reach = 0.72;
-    const x = this.target.x + this.side * reach, y = this.target.y - 0.12, z = this.target.z + 0.2;
+    const reach = 0.62;
+    const x = this.target.x + this.side * reach, y = this.target.y + 0.12, z = this.target.z + 0.2;
     this.group.position.set(
       this.from.x + (x - this.from.x) * this.here,
       this.from.y + (y - this.from.y) * this.here + Math.sin(this.time * 1.6) * 0.02,
       this.from.z + (z - this.from.z) * this.here,
     );
     const turn = (1 - this.here) * 1.2;
-    this.group.rotation.set(0, -this.side * 0.24, this.side > 0 ? Math.PI - 0.16 + turn : 0.16 - turn);
+    this.group.rotation.set(0, -this.side * 0.24, this.side > 0 ? Math.PI + 0.24 + turn : -0.24 - turn);
     return true;
   }
 }

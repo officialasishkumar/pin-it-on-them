@@ -9,10 +9,10 @@
   "them": "Kabir Sethi",
   "kind": "person",
   "points": {
-   "gave": "You delivered logo, menu, and signboard files",
+   "gave": "You delivered the logo, menu, and signboard files",
    "agreed": "They agreed to pay ₹35,000 on delivery",
-   "kept": "You completed the work and sent files",
-   "broke": "They refused to pay the full amount"
+   "kept": "You provided all final files via drive link",
+   "broke": "They refused to pay the full agreed amount"
   },
   "proofs": [
    {
@@ -22,7 +22,7 @@
     "source": "chat with Kabir.txt",
     "line": 7,
     "quote": "All final files are in the drive link.",
-    "say": "You delivered the final work.",
+    "say": "You delivered the work.",
     "own": true,
     "who": "Meher Gill",
     "date": "2026-10-27",
@@ -78,7 +78,7 @@
     "source": "chat with Kabir.txt",
     "line": 8,
     "quote": "Got the files, board is going to print today",
-    "say": "They received the completed work.",
+    "say": "They received the final files.",
     "own": false,
     "who": "Kabir Sethi",
     "date": "2026-10-28",
@@ -92,7 +92,7 @@
     "source": "chat with Kabir.txt",
     "line": 12,
     "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua.",
-    "say": "They claim they won't use your work.",
+    "say": "They claim they did not use it.",
     "own": false,
     "who": "Kabir Sethi",
     "date": "2026-12-14",
@@ -110,8 +110,8 @@
    "source": "chat with Kabir.txt",
    "line": 8,
    "quote": "Got the files, board is going to print today",
-   "say": "Just one line shows you completed the work and sent files.",
-   "ask": "Sir, just to confirm: you received all final files on 27 Oct, right?",
+   "say": "Just one line shows you provided all final files via drive link.",
+   "ask": "Sir, can you confirm you received all final files via the drive link?",
    "id": "a1"
   },
   {
@@ -122,15 +122,15 @@
    "line": 12,
    "quote": "Logo toh mere cousin ne redo kiya, tumhara use hi nahi hua. 10k se zyada nahi dunga",
    "deduct": null,
-   "say": "Your logo wasn't used.",
-   "ask": "Sir, could you clarify why the logo wasn't used and confirm the payment amount?"
+   "say": "You didn't use my logo, so I will pay less than 10k.",
+   "ask": "Sir, please share the revised logo and the exact amount you intend to pay."
   },
   {
    "point": "agreed",
    "proof": "p3",
    "deduct": null,
    "say": "One file is all that shows they agreed to pay ₹35,000 on delivery.",
-   "ask": "Sir, please confirm we agreed on full ₹35,000 payment upon delivery?",
+   "ask": "Sir, just to confirm: you agreed to pay ₹35,000 on delivery, right?",
    "id": "a3"
   }
  ],

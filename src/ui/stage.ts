@@ -27,14 +27,14 @@ export interface Events {
 function plan(tall: boolean) {
   const cardSize = tall ? { w: 3.02, h: 0.86 } : { w: 3.3, h: 0.95 };
   const signSize = tall ? { w: 6.1, h: 1.5 } : { w: 12.9, h: 1.42 };
-  const offset = tall ? 0.2 : 0.38;
-  const columns = tall ? [-1.6, 1.6, -1.6, 1.6] : [-5.6, -1.87, 1.87, 5.6];
+  const offset = tall ? 0.13 : 0.38;
+  const columns = tall ? [-1.63, 1.63, -1.63, 1.63] : [-5.6, -1.87, 1.87, 5.6];
   const cards = tall ? [-3.55, -3.55, -8.05, -8.05] : [-3.85, -3.85, -3.85, -3.85];
   const signY = tall ? -9.82 : -5.68;
   const floor = signY - signSize.h / 2 - (tall ? 0.5 : 0.62);
   const ties = tall ? [-0.055, 0.055, -0.42, 0.42] : columns.map(x => x / signSize.w);
-  const cardTie = tall ? [0.455, -0.455, -0.3, 0.3] : [0, 0, 0, 0];
-  return { cardSize, signSize, offset, columns, cards, signY, floor, ties, cardTie, width: tall ? 6.5 : 15.2, top: 0.2 };
+  const cardTie = tall ? [0.478, -0.478, -0.3, 0.3] : [0, 0, 0, 0];
+  return { cardSize, signSize, offset, columns, cards, signY, floor, ties, cardTie, width: tall ? 6.5 : 15.2, top: tall ? 0.62 : 0.5 };
 }
 
 export class Stage {
@@ -222,6 +222,8 @@ export class Stage {
     this.update(standing, cut, !enter);
     for (const item of this.slips) {
       if (!fresh.has(item.proof.id) || !item.up) continue;
+      // A card with nothing else to hang from waits where it is until this proof arrives.
+      if (!this.slips.some(other => other.point === item.point && other.up && !fresh.has(other.proof.id))) this.hungFor(item).plate.fixed = true;
       item.plate.place({ x: 0, y: layout.floor - 3, z: 4, angle: 0.5 });
       this.pinBack(item);
     }
@@ -233,7 +235,7 @@ export class Stage {
     const fromTop = this.layout.top + 3;
     slips.forEach((item, index) => {
       item.plate.place({ x: item.plate.home.x * 0.5 + (Math.random() - 0.5) * 4, y: this.layout.floor - 4, z: 4, angle: (Math.random() - 0.5) * 2 });
-      item.cord.hidden = true;
+      item.cord.stow();
       item.pin.mesh.visible = false;
       item.plate.flyHome(0.62, 0.1 + index * 0.075, () => {
         item.pin.mesh.visible = true;
@@ -242,7 +244,7 @@ export class Stage {
     });
     const landed = 0.1 + slips.length * 0.075 + 0.55;
     for (const [index, hung] of cards.entries()) {
-      hung.cord.hidden = true;
+      hung.cord.stow();
       hung.plate.place({ x: hung.x, y: fromTop, z: 3, angle: 0 });
       hung.plate.flyHome(0.6, landed + index * 0.06, () => {
         for (const item of slips) if (item.point === hung.key && item.up) item.cord.tie();
@@ -342,7 +344,7 @@ export class Stage {
 
   private pinBack(item: Slip): void {
     item.hole.visible = false;
-    item.cord.hidden = true;
+    item.cord.stow();
     item.pin.mesh.visible = false;
     item.pin.loose = false;
     item.pin.mesh.position.copy(item.pin.home);
@@ -350,10 +352,15 @@ export class Stage {
     item.plate.flyHome(this.still ? 0.01 : 0.55, 0, () => {
       item.pin.mesh.visible = true;
       item.pin.drop = 1;
-      if (!this.cards.find(hung => hung.key === item.point)!.plate.flying) item.cord.tie();
+      const { plate } = this.hungFor(item);
+      if (plate.flying) return;
+      item.cord.tie();
+      if (plate.fixed) plate.release();
     });
     this.wake();
   }
+
+  private hungFor(item: Slip): Hung { return this.cards.find(hung => hung.key === item.point)!; }
 
   private hoist(hung: Hung): void {
     hung.plate.flyHome(this.still ? 0.01 : 0.7, 0.12, () => {
@@ -544,7 +551,8 @@ export class Stage {
     for (const item of due) item.run();
 
     this.world.step(dt);
-    let busy = this.world.speed > 0.035 || this.later.length > 0 || this.scissors.step(dt);
+    const cutting = this.scissors.step(dt);
+    let busy = cutting || this.world.speed > 0.035 || this.later.length > 0;
 
     for (const item of this.slips) {
       const aim = this.over === item && item.up ? 1 : 0;
