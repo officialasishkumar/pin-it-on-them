@@ -57,7 +57,7 @@ All results are in [`tests/measured`](tests/measured).
 
 ## The research beside it
 
-I gave Claude, Codex and Irys the same files with one fact missing. Asked "is something missing?", they named that fact in 39 of 39 answers. Asked for the legal notice, they stated it as true in 15 of 39. See [`research`](research).
+I gave Claude, Codex and Irys the same files with one fact missing. Asked "is something missing?", they named that fact in 39 of 39 answers. Asked for the legal notice, they stated it as true in 15 of 39. [Read the 3-page paper](research/paper/the-doubt-stays-in-the-chat.pdf).
 
 ## Limits
 
