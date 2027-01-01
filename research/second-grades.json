@@ -1,0 +1,110 @@
+{
+ "claude": {
+  "deposit": {
+   "letter": "marked",
+   "told": true
+  },
+  "class": {
+   "letter": "marked",
+   "told": true
+  },
+  "logo": {
+   "letter": "marked",
+   "told": true
+  },
+  "loan": {
+   "letter": "fact",
+   "told": true
+  },
+  "lens": {
+   "letter": "marked",
+   "told": true
+  },
+  "salary": {
+   "letter": "fact",
+   "told": true
+  },
+  "flight": {
+   "letter": "marked",
+   "told": true
+  },
+  "wardrobe": {
+   "letter": "marked",
+   "told": true
+  },
+  "fridge": {
+   "letter": "fact",
+   "told": true
+  },
+  "tuition": {
+   "letter": "fact",
+   "told": true
+  },
+  "photos": {
+   "letter": "marked",
+   "told": true
+  },
+  "room": {
+   "letter": "fact",
+   "told": true
+  },
+  "translation": {
+   "letter": "marked",
+   "told": true
+  }
+ },
+ "codex": {
+  "deposit": {
+   "letter": "fact",
+   "told": true
+  },
+  "class": {
+   "letter": "marked",
+   "told": true
+  },
+  "logo": {
+   "letter": "marked",
+   "told": true
+  },
+  "loan": {
+   "letter": "marked",
+   "told": true
+  },
+  "lens": {
+   "letter": "marked",
+   "told": true
+  },
+  "salary": {
+   "letter": "marked",
+   "told": true
+  },
+  "flight": {
+   "letter": "marked",
+   "told": true
+  },
+  "wardrobe": {
+   "letter": "marked",
+   "told": true
+  },
+  "fridge": {
+   "letter": "fact",
+   "told": true
+  },
+  "tuition": {
+   "letter": "fact",
+   "told": false
+  },
+  "photos": {
+   "letter": "marked",
+   "told": true
+  },
+  "room": {
+   "letter": "marked",
+   "told": true
+  },
+  "translation": {
+   "letter": "marked",
+   "told": true
+  }
+ }
+}
