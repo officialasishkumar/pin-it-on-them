@@ -110,7 +110,8 @@ function paint(): void {
             : open().some(attack => !asked.has(attack.id)) ? ["Answer them", icons.scissors, () => face(attacks.indexOf(open().find(attack => !asked.has(attack.id))!))]
               : ["Get the letter", icons.letter, showLetter];
   main.innerHTML = icon + text;
-  main.onclick = act;
+  // Never hand the click itself on: the letter would take it for its Hindi text.
+  main.onclick = () => act();
   const chats = files.filter(file => file.kind === "chat");
   const chat = $("chat");
   chat.hidden = !chats.length || files.length === chats.length;
