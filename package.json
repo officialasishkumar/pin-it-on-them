@@ -13,14 +13,20 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",
     "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
     "fast-check": "^5.0.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@fontsource/hind": "^6.0.0",
+    "@fontsource/kalam": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
     "fflate": "^0.8.4",
     "js-sha256": "^1.1.0",
-    "pdfjs-dist": "^6.5.438"
+    "pdfjs-dist": "^6.5.438",
+    "three": "^0.188.0"
   }
 }

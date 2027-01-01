@@ -31,6 +31,8 @@ test.each([
   ["Ticket at 10:32 on 14/08/26", []],
   ["10k se zyada nahi dunga", [10000]],
   ["within 7 days", []],
+  ["withdrawing today, 6 November 2026", []],
+  ["Kal 2000 bheja", [2000]],
 ])("reads the money in %s", (text, sums) => expect(amountsIn(text)).toEqual(sums));
 
 test("a total is not counted twice", () => {
@@ -84,6 +86,15 @@ test("a wrong line number is corrected and a made-up sum is dropped", () => {
     { file: 2, line: 99, quote: "Ok keys mil gayi", point: "kept", side: "for", amount: 99999, role: "paid" },
   ] }, masked, "Riya Nair", "Mahesh Shetty");
   expect(made.proofs[0]).toMatchObject({ source: files[0].name, line: 12, amount: null, role: "none" });
+});
+
+test("a refusal helps, and only your own words take money off", () => {
+  const { masked } = depositCase();
+  const made = buildCase({ proofs: [
+    { file: 1, line: 18, quote: "Deposit adjust ho gaya", point: "broke", side: "against", amount: null, role: "none" },
+    { file: 1, line: 3, quote: "Rent 26000", point: "agreed", side: "against", amount: 26000, role: "deduct" },
+  ] }, masked, "Riya Nair", "Mahesh Shetty");
+  expect(made.proofs.map(proof => [proof.side, proof.role])).toEqual([["for", "none"], ["against", "none"]]);
 });
 
 const byQuote = (made: ReturnType<typeof depositCase>["made"], text: string) => made.proofs.find(proof => proof.quote.includes(text))!.id;

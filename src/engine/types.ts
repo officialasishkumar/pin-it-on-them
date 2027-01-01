@@ -55,7 +55,12 @@ export interface Attack {
   id: string;
   point: PointKey;
   say: string;
+  /** The proof of theirs on the board that it leans on, if any. */
   proof: string | null;
+  /** The line it leans on, checked word for word. None when it attacks a gap. */
+  source?: string;
+  line?: number;
+  quote?: string;
   deduct: number | null;
   /** What would answer it. */
   need: string;

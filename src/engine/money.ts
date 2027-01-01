@@ -11,7 +11,7 @@ export function amountsIn(text: string): number[] {
     if (!currency && /[\p{L}\d/:.\-]/u.test(before)) continue;
     let value = Number(digits.replace(/,/g, ""));
     if (unit) value *= WORDS.find(([pattern]) => pattern.test(unit))?.[1] ?? 1;
-    if (!currency && !unit && !/,\d{3}/.test(digits) && value < 100) continue;
+    if (!currency && !unit && !/,\d/.test(digits) && (value < 100 || (value >= 2015 && value <= 2035))) continue;
     if (Number.isFinite(value) && value > 0) found.push(Math.round(value));
   }
   return [...new Set(found)];

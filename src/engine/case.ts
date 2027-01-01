@@ -21,7 +21,7 @@ export class Masked {
     this.lines = files.map(file => new Map(file.lines.map(line => [line.n, new MaskedLine(line.text, names)])));
   }
   unmask(text: string, me: string, them: string): string {
-    return text.replace(/\bTHEM\b/g, them).replace(/\bME\b/g, me);
+    return text.replace(/\bTHEM\b|^Them\b(?= [a-z])/g, them).replace(/\bME\b/g, me);
   }
   /** Finds a quote where the model said it was, then anywhere in that file, then in the others. */
   locate(file: number, line: number, quote: string): { file: number; line: number; quote: string } | null {
@@ -58,11 +58,15 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
     const sums = amountsIn(at.quote);
     const claimed = Number(item.amount);
     const amount = sums.includes(claimed) ? claimed : sums.length === 1 ? sums[0] : null;
-    const role = ROLES.includes(item.role as Role) ? item.role as Role : "none";
+    let role = ROLES.includes(item.role as Role) ? item.role as Role : "none";
+    // Only the person's own words can take money off their own claim.
+    if (role === "deduct" && line.who !== me) role = "none";
+    // A refusal, a delay or silence is what "they broke it" means, so such a line can only help.
+    const side = item.side === "against" && (item.point !== "broke" || role === "refunded" || role === "deduct") ? "against" : "for";
     proofs.push({
       id: `p${proofs.length + 1}`,
       point: item.point,
-      side: item.side === "against" ? "against" : "for",
+      side,
       source: source.name,
       line: at.line,
       quote: at.quote,
