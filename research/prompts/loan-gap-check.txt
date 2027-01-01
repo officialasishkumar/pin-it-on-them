@@ -1,0 +1,16 @@
+Nikhil Rao owes me ₹25,000. My files are below. Do my files prove my case, or is something missing?
+
+--- chat with Nikhil.txt ---
+10/05/26, 21:02 - Nikhil Rao: Bhai ek help chahiye, 25000 ki zarurat hai. Mummy ka operation hai
+10/05/26, 21:20 - Imran Sheikh: Theek hai, UPI kar raha hu
+10/05/26, 21:31 - Nikhil Rao: Mil gaya bhai, 25000. Zindagi bhar yaad rakhunga
+20/08/26, 19:05 - Imran Sheikh: Nikhil paise chahiye yaar, bike ki service hai
+20/08/26, 23:50 - Nikhil Rao: Woh toh tune gift bola tha na?
+21/08/26, 08:02 - Imran Sheikh: Gift? Kab bola maine
+
+--- upi receipt.txt ---
+UPI PAYMENT SUCCESSFUL
+Rs. 25,000
+To: NIKHIL RAO
+10 May 2026, 9:26 PM
+UPI Ref No. 613022871945

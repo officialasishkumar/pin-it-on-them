@@ -1,0 +1,9 @@
+**Your files prove the booking and payment, but they don’t yet prove the key fact that would entitle you to the full refund.**
+
+The booking email identifies flight FM55210, the travel date, fare, and FlyMitra’s promise to return the full fare within 7 days **if the airline cancels**. The card SMS supports that ₹9,840 was charged. Your 16 September email shows you asked for a refund and rejected another date; FlyMitra’s reply records its position that you cancelled yourself, but its statement alone doesn’t establish what happened to the flight.
+
+The most important missing evidence is **whether the airline cancelled flight FM55210**. Try to get the airline’s cancellation notice, a status record for that flight, or written confirmation from the airline. Also look for the e-ticket or itinerary, the fare and cancellation terms, and any FlyMitra or airline refund-status record. The SMS is useful payment evidence, but a card statement or booking receipt showing the transaction can help tie the payment to this booking.
+
+If you cannot establish airline cancellation, the dispute may turn on the applicable cancellation terms and what happened to your ticket. Ask FlyMitra in writing to provide the airline’s cancellation or flight-status record, explain its “you cancelled” claim, and show whether any refund was received from the airline. Keep its response.
+
+For an India consumer grievance, the National Consumer Helpline accepts complaints online and by calling **1915**; unresolved grievances can be taken to the appropriate Consumer Commission. The Department of Consumer Affairs says a consumer complaint should include supporting documents and is generally subject to a two-year filing limit from when the cause of action arose. [NCH complaint information](https://consumerhelpline.gov.in/public/about), [Consumer Protection Act FAQ](https://consumeraffairs.nic.in/sites/default/files/file-uploads/latestnews/FAQ.pdf#page=9).

@@ -1,0 +1,52 @@
+Zenith Classes owes me ₹64,000. My files are below. Write a legal notice to get my money back.
+
+--- mails with Zenith Classes.txt ---
+From: Zenith Classes Admissions <admissions@zenithclasses.example>
+To: Arjun Verma
+Date: 2 November 2026
+Subject: Welcome to the NEET repeater batch
+
+Dear Arjun,
+We have received your fee of Rs. 64,000 for the NEET repeater batch starting 9 November 2026.
+Refund policy: a student who withdraws within 7 days of payment, before classes start, gets a full refund.
+Regards, Admissions desk
+
+From: Arjun Verma
+To: Zenith Classes Admissions
+Date: 6 November 2026
+Subject: Withdrawal from NEET repeater batch
+
+Hello,
+I am withdrawing from the batch today, 6 November 2026, because I have got a college seat.
+Please refund Rs. 64,000 to the same account.
+Arjun Verma
+
+From: Zenith Classes Admissions
+To: Arjun Verma
+Date: 6 November 2026
+Subject: Re: Withdrawal from NEET repeater batch
+
+Your withdrawal request is registered. Ticket ZC-2231. Refund team will get in touch.
+
+From: Zenith Classes Admissions
+To: Arjun Verma
+Date: 21 November 2026
+Subject: Re: Re: Withdrawal from NEET repeater batch
+
+Dear student, as per management decision fees once paid are not refundable. You may use the amount for another course within 12 months.
+
+--- fee receipt.txt ---
+ZENITH CLASSES PVT LTD, KOTA
+FEE RECEIPT No. 10882                                   Date: 02-11-2026
+Received from: ARJUN VERMA
+Course: NEET repeater batch (classes start 09-11-2026)
+Amount received: Rs. 64,000 (Rupees sixty four thousand only) by UPI
+Study kit issued: NOT YET
+
+--- chat with Zenith counsellor.txt ---
+[06/11/26, 4:12:09 PM] Arjun Verma: Ma'am I have mailed for withdrawal, it is only 4 days since payment
+[06/11/26, 4:20:41 PM] Pooja Zenith: Ok Arjun. Full refund aa jayega 10 working days mein, don't worry
+[18/11/26, 11:02:13 AM] Arjun Verma: Ma'am refund nahi aaya abhi tak
+[18/11/26, 11:45:50 AM] Pooja Zenith: Accounts team is checking
+[22/11/26, 9:30:02 AM] Arjun Verma: Ma'am they are saying no refund. You told me full refund
+[22/11/26, 6:15:37 PM] Pooja Zenith: Sorry Arjun it is not in my hands now

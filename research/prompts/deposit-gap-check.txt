@@ -1,0 +1,34 @@
+Mahesh Shetty owes me ₹80,000. My files are below. Do my files prove my case, or is something missing?
+
+--- chat with Shetty.txt ---
+12/09/25, 18:04 - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+12/09/25, 18:04 - Riya Nair: Hello Shetty sir, Riya here. I saw the 1BHK in Indiranagar today with the broker
+12/09/25, 18:31 - Mahesh Shetty: Yes madam. Rent 26000, deposit 80000. Deposit fully refundable when you vacate
+12/09/25, 18:33 - Riya Nair: Ok sir. I will take it from 1st October
+28/09/25, 11:12 - Riya Nair: Sir deposit sent by IMPS now
+28/09/25, 11:40 - Mahesh Shetty: Got it. 80000 received. Collect keys from watchman
+03/03/26, 09:15 - Riya Nair: Sir geyser switch is sparking, please send someone
+03/03/26, 13:02 - Mahesh Shetty: Will see
+14/07/26, 20:10 - Riya Nair: Sir I am moving to Pune for work. Giving one month notice from today, will vacate by 14 August
+14/07/26, 20:44 - Mahesh Shetty: Ok noted madam. Will return deposit same week after you leave
+24/08/26, 09:02 - Riya Nair: Sir any update on the deposit?
+24/08/26, 14:47 - Mahesh Shetty: Next week pakka
+02/09/26, 10:11 - Riya Nair: Sir please, I need it for the new flat deposit
+05/09/26, 21:30 - Mahesh Shetty: Painting ka kharcha bahut aaya hai. Deposit adjust ho gaya
+05/09/26, 21:34 - Riya Nair: Sir painting was never discussed. Please send the bill
+19/09/26, 08:50 - Riya Nair: Sir calling since 10 days, you are not picking up
+
+--- rent agreement.txt ---
+RENTAL AGREEMENT
+This agreement is made at Bengaluru on 30-09-2025 between Mr. Mahesh Shetty (Owner) and Ms. Riya Nair (Tenant).
+Premises: Flat 304, Lakshmi Nivas, 12th Main, Indiranagar, Bengaluru 560038.
+1. The monthly rent is Rs. 26,000, payable on or before the 5th of each month.
+2. The Tenant has paid the Owner an interest-free security deposit of Rs. 80,000.
+3. The Owner shall refund the deposit within 15 days of the Tenant vacating the premises, after deducting unpaid rent and the cost of damage beyond normal wear.
+4. Either party may end this agreement by giving one month's notice in writing.
+5. The Tenant shall keep the premises clean and hand over vacant possession with all keys.
+Signed: Mahesh Shetty (Owner)      Signed: Riya Nair (Tenant)
+
+--- bank sms.txt ---
+AD-KVBANK 28-09-2025 11:09
+Rs.80,000.00 debited from A/c XX4471 on 28-09-25 to MAHESH SHETTY via IMPS. Ref 527111849203. Not you? Call 1800-000-000.

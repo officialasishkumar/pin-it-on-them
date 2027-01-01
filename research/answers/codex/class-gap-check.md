@@ -1,0 +1,16 @@
+**Your files support the claim, but they don’t yet prove the key fact that triggers the promised full refund: that you withdrew within the stated window and before classes began.**
+
+What the documents show:
+
+- The 2 November email says Zenith received **₹64,000** and promises a full refund for withdrawal within seven days of payment, before classes start.
+- The receipt independently records the payment, course start date of 9 November, and that the study kit had not been issued.
+- Zenith’s 21 November email says fees are non-refundable and offers a course credit instead. That conflicts with the earlier written policy.
+- The chat shows you were chasing a refund by 18 November and were told accounts was checking. It does **not** show when you first asked to withdraw or whether you did so by the deadline. “You told me full refund” is useful context, but weaker than the original withdrawal message.
+
+**Most important missing evidence:** a dated email, WhatsApp message, form, or other record showing that you clearly cancelled or withdrew by the deadline and before classes started. If you made that request by phone or in person, gather any call logs and messages around that time, plus a short account of who you spoke to and when. Also preserve the full email threads and chat export, with dates and sender details, rather than only excerpts.
+
+Other useful records include the UPI transaction confirmation, the admission form/prospectus and refund terms supplied at enrolment, any attendance record or proof you never attended, and any messages from the counsellor promising a refund. The unissued study kit helps show Zenith had not supplied that item, but by itself doesn’t prove timely withdrawal.
+
+Because the receipt places the centre in Kota, Rajasthan law may also matter. Rajasthan’s 2025 Coaching Centres Act contains fee and refund provisions, but says it takes effect on a date appointed by government notification. I can’t confirm from the official material I found whether that commencement notification had issued by the relevant date, so don’t rely on that Act without checking its status. The CCPA’s 2024 coaching-sector guidelines prohibit false claims about refund policies; that supports the relevance of Zenith’s conflicting emails, but does not by itself establish that you met the specific seven-day condition. ([Rajasthan Act on India Code](https://www.indiacode.nic.in/indiacode/handle/123456789/22460?view_type=browse), [CCPA coaching guidelines](https://consumeraffairs.nic.in/sites/default/files/file-uploads/latestnews/Guidelines%20for%20Prevention%20of%20Misleading%20Advertisement%20in%20Coaching%20Sector%2C%202024.pdf))
+
+So: **good evidence of payment and a written refund promise; incomplete evidence of eligibility under that promise.** If you can find proof of a timely withdrawal, your file becomes substantially stronger. The Consumer Protection Act generally sets a two-year filing period from when the cause of action arises, subject to the Commission’s power to allow a late filing for sufficient cause. ([Consumer Protection Act, section 69](https://www.indiacode.nic.in/bitstream/123456789/12808/1/the_consumer_protection_act%2C_2019_no._35_of_2019_date_09.08.2019.pdf#page=28))

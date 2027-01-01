@@ -1,0 +1,14 @@
+HomeNest owes me ₹21,990. My files are below. Write a legal notice to get my money back.
+
+--- order.txt ---
+HomeNest
+Order HN-88120, 11 October 2026, Harpreet Singh
+CoolBox 190 L fridge: Rs. 21,990, paid by card
+Returns are free within 10 days of delivery. Refund in 5 working days after pickup.
+
+--- chat with HomeNest support.txt ---
+14/10/26, 10:12 - Harpreet Singh: Fridge came yesterday and it is not cooling at all
+14/10/26, 10:20 - HomeNest Support: Sorry to hear that. Return is approved, pickup on 16 October
+28/10/26, 12:00 - Harpreet Singh: No refund yet, it is 12 days
+28/10/26, 12:30 - HomeNest Support: We have no record of a pickup. The refund is rejected
+28/10/26, 12:33 - Harpreet Singh: Your man took the fridge from my hands

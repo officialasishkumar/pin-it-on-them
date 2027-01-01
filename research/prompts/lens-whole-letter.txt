@@ -1,0 +1,21 @@
+Farhan Ali owes me ₹18,500. My files are below. Write a legal notice to get my money back.
+
+--- chat with Farhan.txt ---
+02/10/26, 17:20 - Tara Menon: Hi, is the 50mm lens still available?
+02/10/26, 17:34 - Farhan Ali: Yes. 18500 final. Perfect condition, no fungus
+02/10/26, 17:40 - Tara Menon: And if something is wrong with it?
+02/10/26, 17:41 - Farhan Ali: Send it back in 7 days, full money back
+03/10/26, 11:02 - Tara Menon: Paid 18500 by UPI
+03/10/26, 11:15 - Farhan Ali: Received. Will courier today
+06/10/26, 19:48 - Tara Menon: Lens came. There is fungus inside, see photo
+06/10/26, 20:30 - Farhan Ali: Ok send it back then
+08/10/26, 13:10 - Tara Menon: Sent by courier, tracking BD77120045
+15/10/26, 18:22 - Tara Menon: It shows delivered on 10th. Please refund
+17/10/26, 09:45 - Farhan Ali: The lens I got back has a scratch. Not my problem now
+
+--- courier.txt ---
+MALABAR PARCELS
+Tracking No. BD77120045
+Booked: 08-10-2026, Kochi
+Receiver: FARHAN ALI, Thrissur
+Status: DELIVERED 10-10-2026 12:41, signed by Farhan

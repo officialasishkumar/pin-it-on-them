@@ -63,6 +63,9 @@ dialog[open] { animation: rise .3s cubic-bezier(.2, .9, .3, 1.15); }
 
 .envelope { position: relative; width: min(560px, calc(100vw - 24px)); background: var(--cream); border-radius: 22px; padding: 26px; display: grid; gap: 18px; box-shadow: 0 30px 80px rgba(20, 8, 0, .5); }
 .envelope h2 { font: 400 30px/1.1 'Yatra One', Hind, serif; padding-right: 44px; }
+.little { width: min(340px, calc(100vw - 24px)); } .little h2 { padding: 0; }
+.sum { display: flex; align-items: center; gap: 8px; border-bottom: 3px solid var(--blue); font: 400 44px/1 'Yatra One', Hind, serif; color: var(--blue); }
+.sum input { width: 100%; min-width: 0; border: 0; background: none; font: inherit; color: inherit; padding: 8px 0 2px; outline: none; }
 .drop { border: 3px dashed #c9a877; border-radius: 16px; min-height: 172px; display: grid; place-items: center; align-content: center; gap: 12px; text-align: center; cursor: pointer; background: #fffaf0; font-weight: 600; font-size: 19px; padding: 20px; transition: .15s; }
 .drop:hover, .drop.over { border-color: var(--red); background: #fff; }
 .drop input { position: absolute; opacity: 0; pointer-events: none; }

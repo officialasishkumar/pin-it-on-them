@@ -1,0 +1,18 @@
+Anil Bhatt owes me ₹16,000. My files are below. Do my files prove my case, or is something missing?
+
+--- chat with Anil Bhatt.txt ---
+01/09/26, 18:05 - Anil Bhatt: Madam can you teach maths to my son, class 10?
+01/09/26, 18:20 - Lakshmi Iyer: Yes. 8000 a month, 3 classes a week
+01/09/26, 18:22 - Anil Bhatt: Ok madam, start from tomorrow. I will pay at month end
+02/10/26, 19:00 - Lakshmi Iyer: September is done, 13 classes. 8000 please
+02/10/26, 20:10 - Anil Bhatt: Will pay both months together madam, please continue
+01/11/26, 18:40 - Lakshmi Iyer: October also done. Total 16000
+01/11/26, 21:15 - Anil Bhatt: Yes 16000. Some problem this week, next week sure
+25/11/26, 18:00 - Lakshmi Iyer: Sir it is 3 weeks now
+25/11/26, 22:30 - Anil Bhatt: He got only 41 marks. I will give 5000, not more
+
+--- class register.txt ---
+CLASS REGISTER, Lakshmi Iyer
+Student: Rohan Bhatt, class 10
+September 2026: 13 classes, signed by parent: A. Bhatt
+October 2026: 12 classes, signed by parent: A. Bhatt

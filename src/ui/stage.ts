@@ -22,6 +22,7 @@ export interface Events {
   back(id: string): void;
   fill(point: PointKey): void;
   hover(id: string | null): void;
+  sum(): void;
   sound(name: Sound, volume?: number): void;
 }
 
@@ -782,7 +783,9 @@ export class Stage {
       if (!held) return;
       held.plate.grab = null;
       this.held = null;
+      const tapped = event.type === "pointerup" && Math.hypot(event.clientX - held.x, event.clientY - held.y) < 7;
       if (held.slip && !held.moved && event.type === "pointerup") this.events.pull(held.slip.proof.id);
+      else if (tapped && held.plate === this.signPlate) this.events.sum();
       this.wake();
     };
     canvas.addEventListener("pointerup", release);

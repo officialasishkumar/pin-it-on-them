@@ -1,0 +1,19 @@
+Iron Barn Gym owes me ₹10,000. My files are below. Write a legal notice to get my money back.
+
+--- receipt.txt ---
+IRON BARN GYM, Kolkata
+Receipt 0457, 5 July 2026
+Received Rs. 12,000 from Rohit Das
+Plan: 12 months, 5 July 2026 to 4 July 2027
+
+--- membership form.txt ---
+IRON BARN GYM MEMBERSHIP FORM
+Name: Rohit Das
+Fees are not refundable if a member stops coming.
+
+--- chat with Iron Barn.txt ---
+09/09/26, 08:10 - Iron Barn Gym: Dear members, the gym will be closed from 10 September. Sorry for the trouble
+09/09/26, 08:32 - Rohit Das: When will it open again?
+09/09/26, 09:05 - Iron Barn Gym: It will not open again, we are shutting down
+09/09/26, 09:11 - Rohit Das: I paid for 12 months and used only 2. Please return Rs 10,000
+12/09/26, 18:40 - Iron Barn Gym: Fees are non refundable, see the form

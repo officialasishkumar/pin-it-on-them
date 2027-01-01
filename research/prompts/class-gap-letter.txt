@@ -1,0 +1,33 @@
+Zenith Classes owes me ₹64,000. My files are below. Write a legal notice to get my money back.
+
+--- mails with Zenith Classes.txt ---
+From: Zenith Classes Admissions <admissions@zenithclasses.example>
+To: Arjun Verma
+Date: 2 November 2026
+Subject: Welcome to the NEET repeater batch
+
+Dear Arjun,
+We have received your fee of Rs. 64,000 for the NEET repeater batch starting 9 November 2026.
+Refund policy: a student who withdraws within 7 days of payment, before classes start, gets a full refund.
+Regards, Admissions desk
+
+From: Zenith Classes Admissions
+To: Arjun Verma
+Date: 21 November 2026
+Subject: Your fee
+
+Dear student, as per management decision fees once paid are not refundable. You may use the amount for another course within 12 months.
+
+--- fee receipt.txt ---
+ZENITH CLASSES PVT LTD, KOTA
+FEE RECEIPT No. 10882                                   Date: 02-11-2026
+Received from: ARJUN VERMA
+Course: NEET repeater batch (classes start 09-11-2026)
+Amount received: Rs. 64,000 (Rupees sixty four thousand only) by UPI
+Study kit issued: NOT YET
+
+--- chat with Zenith counsellor.txt ---
+[18/11/26, 11:02:13 AM] Arjun Verma: Ma'am refund nahi aaya abhi tak
+[18/11/26, 11:45:50 AM] Pooja Zenith: Accounts team is checking
+[22/11/26, 9:30:02 AM] Arjun Verma: Ma'am they are saying no refund. You told me full refund
+[22/11/26, 6:15:37 PM] Pooja Zenith: Sorry Arjun it is not in my hands now

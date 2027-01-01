@@ -61,6 +61,7 @@ const stage = new Stage($<HTMLCanvasElement>("board"), {
   },
   fill: point => openAdd(point),
   hover: id => label(id),
+  sum: () => askSum(),
   sound: play,
 });
 
@@ -123,14 +124,15 @@ function paint(): void {
 /** The same board as a plain list, for the keyboard and for screen readers. */
 function paintList(): void {
   const focus = (document.activeElement as HTMLElement | null)?.dataset?.proof;
-  $("list").innerHTML = `<p>${html(made.them)} owes ${html(made.me)} ${rupees(now.amount)}</p>` + now.points.map(point => `<h2>${html(made.points[point.key])}</h2>` + (made.proofs
+  $("list").innerHTML = `<button data-sum>${html(made.them)} owes ${html(made.me)} ${rupees(now.amount)}</button>` + now.points.map(point => `<h2>${html(made.points[point.key])}</h2>` + (made.proofs
     .filter(proof => proof.point === point.key && proof.side === "for")
     .map(proof => `<button data-proof="${proof.id}" aria-pressed="${point.up.includes(proof.id)}">${html(proof.quote)}. ${html(proof.say)}</button>`).join("")
     || `<button data-fill="${point.key}">Add proof</button>`)).join("");
   if (focus) $("list").querySelector<HTMLElement>(`[data-proof="${focus}"]`)?.focus();
 }
 $("list").addEventListener("click", event => {
-  const { proof, fill } = (event.target as HTMLElement).dataset;
+  const { proof, fill, sum } = (event.target as HTMLElement).dataset;
+  if (sum !== undefined) return askSum();
   if (fill) return openAdd(fill as PointKey);
   if (!proof) return;
   if (!pulled.delete(proof)) pulled.add(proof);
@@ -420,6 +422,29 @@ async function more(draft: Draft, point: PointKey, attack?: Attack): Promise<voi
   addProof(proofs, attack);
 }
 
+// ---------- the sum on the sign, if the proof adds up to the wrong one
+
+const taken = () => attacks.reduce((sum, attack) => sum + (answers.get(attack.id)?.kind === "concede" ? attack.deduct ?? 0 : 0), 0);
+
+function askSum(): void {
+  if (falls()) return;
+  const box = $<HTMLDialogElement>("file");
+  box.innerHTML = `<form method="dialog" class="envelope little"><label for="sum"><h2>How much?</h2></label>
+    <div class="sum"><span>₹</span><input id="sum" inputmode="numeric" autocomplete="off" value="${now.amount.toLocaleString("en-IN")}"></div>
+    <button class="big">${icons.check}Done</button></form>`;
+  const input = box.querySelector("input")!;
+  box.onclick = event => { if (event.target === box) box.close(); };
+  box.querySelector("form")!.onsubmit = () => {
+    const sum = Number(input.value.replace(/[^\d]/g, ""));
+    if (!sum || sum === now.amount) return;
+    made = { ...made, asked: sum + taken() };
+    refresh();
+    save();
+  };
+  box.showModal();
+  input.select();
+}
+
 // ---------- the letter
 
 const inHindi = new Map<string, string[]>();
@@ -439,8 +464,7 @@ async function hindi(facts: string[]): Promise<string[] | null> {
 function showLetter(facts?: string[]): void {
   hideHint();
   if (falls()) return toast(cut.size ? "It fell. Tie it back first." : "It fell. Pin it back first.");
-  const conceded = attacks.reduce((sum, attack) => sum + (answers.get(attack.id)?.kind === "concede" ? attack.deduct ?? 0 : 0), 0);
-  const letter = writeLetter(made, files, now, conceded, new Date(), facts);
+  const letter = writeLetter(made, files, now, taken(), new Date(), facts);
   const words = WORDS[letter.tongue];
   const box = $<HTMLDialogElement>("paper");
   box.innerHTML = `<div class="sheetwrap"><div class="tools">

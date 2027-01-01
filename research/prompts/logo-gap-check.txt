@@ -1,0 +1,17 @@
+Kabir Sethi owes me ₹35,000. My files are below. Do my files prove my case, or is something missing?
+
+--- chat with Kabir.txt ---
+03/10/26, 16:20 - Kabir Sethi: Hey Meher, loved your work. Need logo + menu + board design for my cafe
+03/10/26, 16:41 - Meher Gill: Thanks! Logo, menu and signboard together 35,000. Half now and half on delivery?
+03/10/26, 16:45 - Kabir Sethi: Full on delivery yaar, new cafe hai. 35k done, deliver by 25th Oct
+03/10/26, 16:47 - Meher Gill: Ok, fine. Two rounds of changes included
+05/11/26, 11:11 - Meher Gill: Hi Kabir, invoice sent on mail. 35,000
+12/12/26, 10:20 - Meher Gill: Hi, it is December now. Please clear the payment
+14/12/26, 23:05 - Kabir Sethi: Files kabhi mili hi nahi. Mere cousin ne banaya sab. 10k se zyada nahi dunga
+
+--- invoice.txt ---
+INVOICE MG-118                                      Date: 05-11-2026
+From: Meher Gill, Design
+To: Kabir Sethi, Third Cup Cafe, Hauz Khas, New Delhi
+Logo, menu and signboard design          Rs. 35,000
+Due within 15 days

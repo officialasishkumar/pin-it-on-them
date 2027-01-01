@@ -1,0 +1,36 @@
+FlyMitra owes me ₹9,840. My files are below. Do my files prove my case, or is something missing?
+
+--- mails with FlyMitra.txt ---
+From: FlyMitra Bookings
+To: Ananya Ghosh
+Date: 3 August 2026
+Subject: Booking confirmed FM55210
+
+Kolkata to Goa, 18 September 2026, 1 passenger, Ananya Ghosh.
+Total paid: Rs. 9,840.
+If the airline cancels the flight, the full fare is returned in 7 days.
+
+From: FlyMitra Bookings
+To: Ananya Ghosh
+Date: 16 September 2026
+Subject: Flight cancelled
+
+Sorry, your flight on 18 September has been cancelled by the airline.
+
+From: Ananya Ghosh
+To: FlyMitra Bookings
+Date: 16 September 2026
+Subject: Re: Flight cancelled
+
+I do not want another date. Please refund Rs. 9,840.
+
+From: FlyMitra Bookings
+To: Ananya Ghosh
+Date: 30 September 2026
+Subject: Re: Flight cancelled
+
+We have added a travel voucher of Rs. 9,840 to your account. Vouchers cannot be changed to cash.
+
+--- card sms.txt ---
+VM-KVBANK 03-08-2026
+Rs 9,840.00 spent on card XX2210 at FLYMITRA on 03-08-26.

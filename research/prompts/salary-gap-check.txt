@@ -1,0 +1,37 @@
+Brightline Media owes me ₹42,000. My files are below. Do my files prove my case, or is something missing?
+
+--- offer letter.txt ---
+BRIGHTLINE MEDIA PVT LTD
+Offer letter, 12 June 2026
+Dear Deepa Kumari, we offer you the post of Video Editor from 1 July 2026.
+Your salary will be Rs. 42,000 per month, paid by the 7th of the next month.
+Either side may end this with 15 days of notice.
+
+--- mails with Brightline.txt ---
+From: Deepa Kumari
+To: Brightline Media HR
+Date: 14 October 2026
+Subject: Resignation
+
+I resign as Video Editor. My last working day will be 31 October 2026.
+
+From: Brightline Media HR
+To: Deepa Kumari
+Date: 15 October 2026
+Subject: Re: Resignation
+
+Your resignation is accepted. Please hand over all projects by 31 October.
+
+From: Deepa Kumari
+To: Brightline Media HR
+Date: 10 November 2026
+Subject: October salary
+
+My October salary of Rs. 42,000 has not come. Please pay it.
+
+From: Brightline Media HR
+To: Deepa Kumari
+Date: 18 November 2026
+Subject: Re: October salary
+
+Our records show that you did not come to work in October. No salary is due.

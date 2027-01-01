@@ -49,6 +49,8 @@ export interface CaseFile {
   kind: "person" | "company";
   points: Record<PointKey, string>;
   proofs: Proof[];
+  /** The sum the person typed over the one worked out from the proof. */
+  asked?: number;
   /** Quotes the reader offered that are not in the files, and so were thrown away. */
   rejected: { quote: string; why: string }[];
 }

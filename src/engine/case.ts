@@ -245,7 +245,7 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
   // With nothing marked as paid (work done on credit, say), the price they agreed is the sum.
   const agreed = caseFile.proofs.filter(proof => proof.side === "for" && (proof.point === "agreed" || proof.point === "gave") && proof.amount && isUp(proof));
   const owed = total(money("paid")) || Math.max(0, ...agreed.map(proof => proof.amount!));
-  const amount = Math.max(0, owed - total(money("refunded")) - conceded);
+  const amount = Math.max(0, (caseFile.asked ?? owed - total(money("refunded"))) - conceded);
   const fell = points.some(point => point.state === "gone");
   return {
     board,
