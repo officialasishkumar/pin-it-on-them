@@ -51,6 +51,16 @@ export class Masked {
   }
 }
 
+/** A quote cut out of the middle of a sentence gets the rest of its sentence back, if that is short enough to read. */
+export function sentence(text: string, quote: string): string {
+  const at = text.indexOf(quote);
+  if (at <= 0 || !/^\p{Ll}/u.test(quote)) return quote;
+  const before = [...text.slice(0, at).matchAll(/[.:!?।]\s+/g)].at(-1);
+  const end = at + quote.length, after = /[.!?।](?=\s|$)/.exec(text.slice(end - 1));
+  const whole = text.slice(before ? before.index + before[0].length : 0, after ? end + after.index : text.length).trim().replace(/^(?:sir|ma'am|madam|dear \w+)[, ]+/i, "");
+  return whole.split(/\s+/).length <= 20 ? whole : quote;
+}
+
 /** Keeps only what is really in the files: each quote is found word for word, each sum is read from its own quote. */
 export function buildCase(reading: Reading, masked: Masked, me: string, them: string): CaseFile {
   const proofs: Proof[] = [];
@@ -83,7 +93,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
       side,
       source: source.name,
       line: at.line,
-      quote: at.quote,
+      quote: sentence(line.text, at.quote),
       say: pointText(say(item.say, 140)) || at.quote,
       own: line.who === me || (!line.who && wroteIt(source, me)),
       ...(line.who ? { who: line.who } : {}),
@@ -274,7 +284,9 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
     const from = board.sourcesFor(key, groundings);
     // What the other side wrote, or a bank or bill shows, counts in full. What the person wrote counts for half.
     const weight = up.reduce((sum, proof) => sum + (proof.own ? 0.5 : 1), 0);
-    const state: PointState = !up.length ? "gone" : weight <= 1 ? "thread" : from.length === 1 ? "file" : "firm";
+    // One line is enough to show a refusal, if the one who refused wrote it.
+    const refused = key === "broke" && up.some(proof => !proof.own);
+    const state: PointState = !up.length ? "gone" : weight <= 1 && !refused ? "thread" : from.length === 1 ? "file" : "firm";
     return { key, state, up: up.map(proof => proof.id), files: from, disputed: disputed.get(key) ?? [] };
   });
   const money = (role: Role) => {

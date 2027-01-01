@@ -19,7 +19,7 @@ A landlord keeps your deposit. You have a chat, a bank SMS and an agreement. Is 
 5. **Ask them.** You get a short message to send. An honest reply becomes the missing proof.
 6. **Letter.** In English or Hindi, and only when the case holds. Each fact carries the line that proves it.
 
-"Everything" downloads the letter, a draft Section 63 certificate with SHA-256 hashes, the evidence, and the board itself as an Irys `events.jsonl`.
+"Download" gives you the letter, a draft Section 63 certificate with SHA-256 hashes, the evidence, and the board itself as an Irys `events.jsonl`.
 
 ## Who it is for
 
@@ -66,7 +66,7 @@ I gave Claude, Codex and Irys the same files with one fact missing. Asked "is so
 
 - It is not a lawyer, and it does not say you will win. It says which of your claims has no proof.
 - Names, phone numbers, mails and account numbers are hidden on your device before lines go to the model. A photo is sent as it is, so it can be read. Nothing is stored on a server; "Mine" stays in your browser.
-- The three examples are made up. Their readings were recorded from the live model, so they open without a wait.
+- The three examples are made up. Their readings were recorded from the live model, so they open without a wait. The replies in them are ours too.
 - The free model quota can run out. Then plain rules do the reading, and the board says so.
 - The certificate is a draft of Part A. Part B needs an expert.
 
@@ -75,7 +75,7 @@ I gave Claude, Codex and Irys the same files with one fact missing. Asked "is so
 ```bash
 pnpm install
 pnpm dev      # the board, on localhost
-pnpm test     # 39 tests
+pnpm test     # 41 tests
 IRYS_SERVER=path/to/blackboard-mcp/dist/index.js pnpm test   # also opens the download in Irys's server
 ```
 

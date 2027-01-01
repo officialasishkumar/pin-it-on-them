@@ -122,7 +122,7 @@ export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked:
       id: "", point: known?.point ?? "broke", proof: known?.id ?? null,
       source: source!.name, line: at.line, quote: at.quote, deduct: null,
       // Now and then the model copies the line instead of putting it in plain words. The line is shown anyway.
-      say: masked.locate(at.file, at.line, String(extra.english)) ? "They give a reason." : clean(extra.english, 130), ask: clean(extra.ask, 260),
+      say: masked.locate(at.file, at.line, String(extra.english)) ? "There was a reason." : clean(extra.english, 130), ask: clean(extra.ask, 260),
     });
   }
   // An attack that leans on a line comes before one that only says "more". Three is enough to answer in one go.

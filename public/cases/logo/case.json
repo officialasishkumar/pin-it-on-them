@@ -109,7 +109,59 @@
    "id": "a3"
   }
  ],
- "replies": {},
+ "replies": {
+  "a1": {
+   "file": "reply from Kabir.txt",
+   "proof": {
+    "id": "p90",
+    "point": "gave",
+    "side": "for",
+    "source": "reply from Kabir.txt",
+    "line": 3,
+    "quote": "Haan 27 ko sab files mil gayi thi",
+    "say": "They got every file",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-12-16",
+    "amount": null,
+    "role": "none"
+   }
+  },
+  "a2": {
+   "file": "second reply from Kabir.txt",
+   "proof": {
+    "id": "p91",
+    "point": "agreed",
+    "side": "for",
+    "source": "second reply from Kabir.txt",
+    "line": 3,
+    "quote": "Haan 35k hi bola tha",
+    "say": "They agreed to ₹35,000",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-12-17",
+    "amount": 35000,
+    "role": "none"
+   }
+  },
+  "a3": {
+   "file": "third reply from Kabir.txt",
+   "proof": {
+    "id": "p92",
+    "point": "kept",
+    "side": "for",
+    "source": "third reply from Kabir.txt",
+    "line": 3,
+    "quote": "Board toh lag gaya hai cafe pe",
+    "say": "The board is up at their cafe",
+    "own": false,
+    "who": "Kabir Sethi",
+    "date": "2026-12-18",
+    "amount": null,
+    "role": "none"
+   }
+  }
+ },
  "hindi": {
   "I delivered the logo, menu and signboard files.": "मैंने लोगो, मेनू और साइनबोर्ड फ़ाइलें डिलीवर कीं।",
   "You agreed to pay ₹35,000 on delivery.": "आपने डिलीवरी पर ₹35,000 देने का वादा किया था।",

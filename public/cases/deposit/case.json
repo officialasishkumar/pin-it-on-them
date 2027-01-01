@@ -195,6 +195,23 @@
     "amount": null,
     "role": "none"
    }
+  },
+  "a3": {
+   "file": "second reply from Shetty.txt",
+   "proof": {
+    "id": "p91",
+    "point": "broke",
+    "side": "for",
+    "source": "second reply from Shetty.txt",
+    "line": 3,
+    "quote": "Bill nahi hai, painter ko cash diya tha",
+    "say": "They have no painting bill",
+    "own": false,
+    "who": "Mahesh Shetty",
+    "date": "2026-10-02",
+    "amount": null,
+    "role": "none"
+   }
   }
  },
  "hindi": {

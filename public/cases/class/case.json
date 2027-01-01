@@ -63,7 +63,7 @@
     "side": "for",
     "source": "mails with Zenith Classes.txt",
     "line": 8,
-    "quote": "withdraws within 7 days of payment",
+    "quote": "a student who withdraws within 7 days of payment, before classes start, gets a full refund.",
     "say": "They agreed to a full refund policy",
     "own": false,
     "who": "Zenith Classes Admissions",
@@ -91,7 +91,7 @@
     "side": "for",
     "source": "chat with Zenith counsellor.txt",
     "line": 1,
-    "quote": "it is only 4 days since payment",
+    "quote": "I have mailed for withdrawal, it is only 4 days since payment",
     "say": "You met the 7-day condition",
     "own": true,
     "who": "Arjun Verma",
@@ -105,7 +105,7 @@
     "side": "for",
     "source": "mails with Zenith Classes.txt",
     "line": 33,
-    "quote": "as per management decision fees once paid are not refundable",
+    "quote": "as per management decision fees once paid are not refundable.",
     "say": "They refused to refund the money",
     "own": false,
     "who": "Zenith Classes Admissions",
@@ -153,11 +153,29 @@
    "line": 33,
    "quote": "Dear student, as per management decision fees once paid are not refundable. You may use the amount for another course within 12 months.",
    "deduct": null,
-   "say": "They give a reason.",
+   "say": "There was a reason.",
    "ask": "Sir, please send the policy document stating fees are non‑refundable."
   }
  ],
- "replies": {},
+ "replies": {
+  "a1": {
+   "file": "reply from Zenith.txt",
+   "proof": {
+    "id": "p90",
+    "point": "broke",
+    "side": "for",
+    "source": "reply from Zenith.txt",
+    "line": 13,
+    "quote": "There is no separate policy document. It is a management decision.",
+    "say": "They have no such policy",
+    "own": false,
+    "who": "Zenith Classes Admissions",
+    "date": "2026-11-25",
+    "amount": null,
+    "role": "none"
+   }
+  }
+ },
  "hindi": {
   "I paid the NEET batch fee.": "मैंने NEET बैच की फीस दी।",
   "You promised a full refund within 10 days.": "आपने 10 दिनों के भीतर पूरा रिफ़ंड देने का वादा किया था।",

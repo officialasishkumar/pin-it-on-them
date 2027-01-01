@@ -115,7 +115,7 @@ function paint(): void {
   const chats = files.filter(file => file.kind === "chat");
   const chat = $("chat");
   chat.hidden = !chats.length || files.length === chats.length;
-  chat.innerHTML = `${icons.chat}No chats`;
+  chat.innerHTML = `${icons.chat}Without chats`;
   chat.setAttribute("aria-pressed", String(thrown.size > 0));
   $("letter").innerHTML = `${icons.letter}<span>Letter</span>`;
   $("letter").hidden = main.textContent === "Get the letter";
@@ -169,6 +169,7 @@ function hint(): void {
   const box = weak.up[0] && stage.where({ slip: weak.up[0] });
   if (!box) return;
   place("Pull a pin", box);
+  $("hint").onclick = () => { pulled.add(weak.up[0]); hideHint(); refresh(); };
 }
 function place(text: string, box: DOMRect): void {
   const el = $("hint");
@@ -178,7 +179,7 @@ function place(text: string, box: DOMRect): void {
   el.style.left = `${Math.min(innerWidth - half, Math.max(half, box.x + box.width / 2))}px`;
   el.style.top = `${box.bottom + 12}px`;
 }
-function hideHint(): void { hinted = true; localStorage.setItem("pulled", "1"); $("hint").hidden = true; }
+function hideHint(): void { hinted = true; $("hint").onclick = null; localStorage.setItem("pulled", "1"); $("hint").hidden = true; }
 function label(id: string | null): void {
   if (!hinted) return;
   const proof = made.proofs.find(item => item.id === id);
@@ -218,18 +219,22 @@ function face(index: number): void {
   stage.threaten(attack.point);
   const own = attack.source && files.find(file => file.name === attack.source)?.lines.find(line => line.n === attack.line)?.who === made.me;
   const card = $("attack");
-  card.innerHTML = `<div class="count">${attacks.map((item, i) => `<i class="${answers.has(item.id) ? "ok" : i === index ? "on" : ""}"></i>`).join("")}</div>
+  // A spot found by code is ours to point at. The rest is in the other side's mouth.
+  const theirs = attack.deduct || !/^(Only you|Just one|One file|Nothing|That does not) /.test(attack.say);
+  card.innerHTML = `<button class="x" data-do="close" aria-label="Close">${icons.close}</button>
+    <div class="who">${theirs ? `${html(made.them)} will say` : "Weak spot"}<span class="count">${attacks.map((item, i) => `<i class="${answers.has(item.id) ? "ok" : i === index ? "on" : ""}"></i>`).join("")}</span></div>
     <h2>${html(attack.say)}</h2>
     ${attack.quote ? `<q class="${own ? "own" : ""}">${html(attack.quote)}</q>` : ""}
     <div class="row">${attack.deduct
       ? `<button class="go" data-do="concede">Take ${rupees(attack.deduct)} off</button>`
       : `${attack.ask ? '<button class="go" data-do="ask">Ask them</button>' : ""}<button data-do="add">${icons.plus}Proof</button>`}
-      <button class="cut" data-do="cut" aria-label="No answer">${icons.scissors}</button></div>`;
+      <button class="cut" data-do="cut">No answer</button></div>`;
   card.hidden = false;
   document.body.classList.add("facing");
   seat();
   card.onclick = event => {
     const act = (event.target as HTMLElement).closest<HTMLElement>("[data-do]")?.dataset.do;
+    if (act === "close") { closeAttack(); paint(); }
     if (act === "concede") settle(attack, { kind: "concede" });
     if (act === "ask") draft(attack);
     if (act === "add") openAdd(attack.point, attack);
@@ -269,7 +274,8 @@ function addProof(proofs: Proof[], attack?: Attack): void {
   if (attack && first) answers.set(attack.id, { kind: "proof", proof: first.id });
   put(withProof(made, proofs), false, proofs);
   save();
-  if (attack) { closeAttack(); setTimeout(next, 1300); }
+  // Time to see the new proof land before the next push.
+  if (attack) { closeAttack(); setTimeout(next, 2600); }
 }
 
 function settle(attack: Attack, answer: Answer): void {
@@ -301,6 +307,10 @@ function closeAttack(): void {
   document.body.classList.remove("facing");
   stage?.threaten(null);
 }
+
+addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("attack").hidden && !document.querySelector("dialog[open]")) { closeAttack(); paint(); }
+});
 
 // ---------- your own files
 
@@ -473,7 +483,7 @@ function showLetter(facts?: string[]): void {
       ${made.kind === "company" ? `<a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">${icons.phone}1915</a>` : ""}
       <button data-do="send" aria-label="Send">${icons.send}</button>
       <button data-do="print" aria-label="Print">${icons.print}</button>
-      <button class="go" data-do="pack">${icons.down}<span class="label">Everything</span></button>
+      <button class="go" data-do="pack">${icons.down}<span class="label">Download</span></button>
       <button class="x" data-do="close" aria-label="Close">${icons.close}</button></div>
     <div class="scroll"><article class="letter" lang="${letter.tongue}" contenteditable="plaintext-only" spellcheck="false" aria-label="Letter">
       <p>${letter.date}</p><p>${words.to}<br>${html(letter.to)}</p>

@@ -183,6 +183,10 @@ export class Stage {
       const cord = new Cord(plate, layout.cardTie[column], -0.44, this.signPlate, layout.ties[column], 0.42);
       this.addCord(cord, 0.03);
       this.eyelet(mesh, layout.cardTie[column] * plate.w, -0.44 * plate.h);
+      const thin = new THREE.Mesh(new THREE.CircleGeometry(0.075, 24), new THREE.MeshBasicMaterial({ color: "#f0a020" }));
+      thin.name = "thin";
+      thin.position.set(plate.w / 2 - 0.17, plate.h / 2 - 0.17, 0.035);
+      mesh.add(thin);
       this.cards.push({ key, plate, mesh, cord, up: true, x, y });
       world.plates.push(plate);
 
@@ -303,6 +307,8 @@ export class Stage {
       const view = standing.points[index];
       const want = view.state !== "gone";
       for (const item of this.slips) if (item.point === hung.key) this.thickness(item.cord, view.state === "thread" ? 0.013 : 0.025);
+      // The same amber as "By a thread": this is the card it means.
+      hung.mesh.getObjectByName("thin")!.visible = view.state === "thread" || view.disputed.length > 0;
       this.thickness(hung.cord, view.state === "thread" || view.disputed.length ? 0.016 : 0.03);
       if (want !== hung.up) {
         hung.up = want;

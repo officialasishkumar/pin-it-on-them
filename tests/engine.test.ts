@@ -3,12 +3,13 @@ import * as fc from "fast-check";
 import { readText } from "../src/engine/files.ts";
 import { amountsIn } from "../src/engine/money.ts";
 import { MaskedLine, namesToHide } from "../src/engine/mask.ts";
-import { askedFor, buildCase, Masked, stand, total } from "../src/engine/case.ts";
+import { askedFor, buildCase, Masked, sentence, stand, total } from "../src/engine/case.ts";
 import { checkHindi, writeLetter, turnRound } from "../src/engine/letter.ts";
 import { attackCase, weakSpots, withProof } from "../src/engine/ask.ts";
 import { Board } from "../src/engine/board.ts";
 import { readByRules } from "../src/engine/rules.ts";
 import { POINTS } from "../src/engine/types.ts";
+import { readFileSync } from "node:fs";
 import { depositCase, load, READING } from "./help.ts";
 
 test("reads Android and iPhone chats, keeps line numbers and speakers", () => {
@@ -273,4 +274,35 @@ test("the sum is never more than the person asked for in writing", () => {
 test("without a model, a refusal to refund is never read as a promise", () => {
   const files = [readText("chat.txt", "12/09/26, 09:00 - Rohit Das: hello\n12/09/26, 10:00 - Iron Barn: Fees are non refundable, see the form"), readText("form.txt", "Fees are not refundable if a member stops coming.\nIf the gym closes, the fee will be returned.")];
   expect(readByRules(files, "Rohit Das").proofs!.map(proof => [proof.point, proof.quote!.slice(0, 8)])).toEqual([["broke", "Fees are"], ["agreed", "If the g"]]);
+});
+
+test("a quote cut from the middle of a sentence gets its sentence back", () => {
+  const line = "Refund policy: a student who withdraws within 7 days, before classes start, gets a full refund. Call us.";
+  expect(sentence(line, "withdraws within 7 days")).toBe("a student who withdraws within 7 days, before classes start, gets a full refund.");
+  expect(sentence(line, "Call us")).toBe("Call us");
+  expect(sentence("Sir flat is empty", "flat is empty")).toBe("flat is empty");
+  const long = `so ${"word ".repeat(30)}refund it`;
+  expect(sentence(long, "refund it")).toBe("refund it");
+  fc.assert(fc.property(fc.string(), fc.nat(40), fc.nat(40), (text, from, size) => {
+    const quote = text.slice(from, from + size).trim();
+    expect(text).toContain(sentence(text, quote));
+  }));
+});
+
+test("each example can be won: answer everything and it holds", () => {
+  for (const id of ["deposit", "class", "logo"]) {
+    const { case: made, attacks, replies } = JSON.parse(readFileSync(`public/cases/${id}/case.json`, "utf8"));
+    const answers = new Map<string, any>(), added: any[] = [], files = load(id);
+    for (const attack of attacks) {
+      if (attack.deduct) { answers.set(attack.id, { kind: "concede" }); continue; }
+      const { file, proof } = replies[attack.id];
+      const text = readFileSync(`public/cases/${id}/${file}`, "utf8");
+      files.push(readText(file, text));
+      expect(files.at(-1)!.lines.find(line => line.n === proof.line)).toMatchObject({ text: proof.quote, who: proof.who });
+      added.push(proof);
+      answers.set(attack.id, { kind: "proof", proof: proof.id });
+    }
+    expect(stand(made, load(id), { attacks }).verdict, id).not.toBe("holds");
+    expect(stand(withProof(made, added), files, { attacks, answers }).verdict, id).toBe("holds");
+  }
 });
