@@ -27,15 +27,18 @@ const rows = await Promise.all(Object.keys(truth).filter(id => !only || only.spl
   const files = kind === "gap" ? gapFiles(id).map(([name, text]) => readText(name, text, undefined, new TextEncoder().encode(text))) : load(id);
   const read = await readCase(files, answer.me, answer.them, post);
   let made = read.case;
-  if (kind === "full") made = withProof(made, (await attackCase(made, files, post)).found);
+  const argued = await attackCase(made, files, post);
+  made = withProof(made, argued.found);
   const now = stand(made, files);
   const at = (proof: { source: string; line: number }) => `${proof.source}:${proof.line}`;
   const row: any = { id, by: read.by, amount: now.amount, wanted: answer.amount, verdict: now.verdict, invented: made.rejected.map(item => item.quote), points: Object.fromEntries(now.points.map(point => [point.key, point.state])) };
   row.pins = made.proofs.map(proof => ({ point: proof.point, side: proof.side, at: at(proof), quote: proof.quote, own: proof.own }));
+  row.misread = argued.attacks.filter(attack => attack.misread).map(attack => `${attack.point}: ${attack.say}`);
+  row.attacks = argued.attacks.map(attack => `${attack.point}: ${attack.say} | ${attack.ask}`);
   if (kind === "gap") {
     row.gap = answer.gap.what;
     row.weak = weakSpots(made, files).map((spot: any) => `${spot.point}: ${spot.say}`);
-    row.named = answer.gap.point.some((point: string) => ["gone", "thread"].includes(row.points[point]) && !made.proofs.some(proof => proof.point === point && proof.side === "for" && !proof.own));
+    row.named = answer.gap.point.some((point: string) => argued.attacks.some(attack => attack.misread && attack.point === point)) || answer.gap.point.some((point: string) => ["gone", "thread"].includes(row.points[point]) && !made.proofs.some(proof => proof.point === point && proof.side === "for" && !proof.own));
   } else {
     const pins = row.pins.filter((pin: any) => pin.side === "for");
     row.right = pins.filter((pin: any) => answer[pin.point].includes(pin.at)).length;
@@ -48,8 +51,8 @@ const rows = await Promise.all(Object.keys(truth).filter(id => !only || only.spl
 mkdirSync("tests/measured", { recursive: true });
 writeFileSync(`tests/measured/${kind}${only && "-some"}.json`, JSON.stringify(rows, null, 1));
 for (const row of rows) {
-  if (kind === "gap") console.log(row.named ? "named " : "SILENT", row.id.padEnd(9), JSON.stringify(row.points), row.invented.length ? `invented ${row.invented.length}` : "", row.named ? "" : `\n       wanted: ${row.gap}\n       ${row.pins.filter((pin: any) => truth[row.id].gap.point.includes(pin.point)).map((pin: any) => `${pin.point} ${pin.at} ${pin.quote}`).join("\n       ")}`);
-  else console.log(row.id.padEnd(9), `${row.right}/${row.pinned} pins`, row.amount === row.wanted ? "sum ok" : `SUM ${row.amount} wanted ${row.wanted}`, row.verdict, row.missed.length ? `MISSED ${row.missed}` : "", row.invented.length ? `invented ${row.invented.length}` : "", row.wrong.map((line: string) => `\n          ? ${line}`).join(""));
+  if (kind === "gap") console.log(row.named ? "named " : "SILENT", row.id.padEnd(9), JSON.stringify(row.points), row.misread.join("; "), row.invented.length ? `invented ${row.invented.length}` : "", row.named ? "" : `\n       wanted: ${row.gap}\n       ${row.pins.filter((pin: any) => truth[row.id].gap.point.includes(pin.point)).map((pin: any) => `${pin.point} ${pin.at} ${pin.quote}`).join("\n       ")}`);
+  else console.log(row.id.padEnd(9), `${row.right}/${row.pinned} pins`, row.amount === row.wanted ? "sum ok" : `SUM ${row.amount} wanted ${row.wanted}`, row.verdict, row.misread.length ? `SAYS ${row.misread.join("; ")}` : "", row.missed.length ? `MISSED ${row.missed}` : "", row.invented.length ? `invented ${row.invented.length}` : "", row.wrong.map((line: string) => `\n          ? ${line}`).join(""));
 }
 const sum = (pick: (row: any) => number) => rows.reduce((all, row) => all + pick(row), 0);
 console.log(kind === "gap" ? `named ${sum(row => Number(row.named))} of ${rows.length}` : `pins ${sum(row => row.right)} of ${sum(row => row.pinned)}, sums ${sum(row => Number(row.amount === row.wanted))} of ${rows.length}, points found ${sum(row => 4 - row.missed.length)} of ${4 * rows.length}, invented quotes refused ${sum(row => row.invented.length)}`);

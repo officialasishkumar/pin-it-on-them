@@ -57,6 +57,8 @@ export interface CaseFile {
 
 export interface Attack {
   id: string;
+  /** The pinned line does not say what its point claims. */
+  misread?: boolean;
   point: PointKey;
   say: string;
   /** The proof of theirs on the board that it leans on, if any. */

@@ -62,7 +62,8 @@ export function weakSpots(made: CaseFile, files: SourceFile[]): Spot[] {
       ...(proof && point.state === "thread" ? { source: proof.source, line: proof.line, quote: proof.quote } : {}),
       say: point.state === "gone" ? `Nothing shows ${said}.` : own ? `Only you say ${said}.` : point.state === "thread" ? `Just one line shows ${said}.` : `One file is all that shows ${said}.`,
       ask: `Just to confirm in writing: ${said}, right?`,
-      why: point.state === "gone" ? `Nothing proves: "${text}"` : own ? `Only ME's own words prove: "${text}". The line is: "${proof!.quote}"` : `More proof is needed of: "${text}"`,
+      why: point.state === "gone" ? `Nothing proves: "${text}"` : own ? `Only ME's own words prove: "${text}". The line is: "${proof!.quote}"`
+        : `All that proves "${text}" is: ${point.up.map(id => `"${made.proofs.find(item => item.id === id)!.quote}"`).join(" and ")}`,
     });
   }
   return spots;
@@ -105,7 +106,10 @@ export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked:
   const found = left.map(spot => {
     const words = messages.find(item => Number(item?.spot) === spots.indexOf(spot) + 1);
     const { why: _, ...attack } = spot;
-    return { ...attack, id: "", ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask };
+    // The reader sometimes pins the nearest line to an empty point. The second model says whether the line shows it.
+    const misread = words?.shown === false && !spot.deduct && spot.proof !== null && !made.proofs.find(item => item.id === spot.proof)?.own;
+    const said = made.points[spot.point].replace(/^(You|They)\b/, word => word.toLowerCase());
+    return { ...attack, id: "", ...(misread ? { misread, say: `That does not show ${said}.` } : {}), ask: spot.deduct ? "" : clean(words?.ask, 260) || spot.ask };
   });
   const extra = answer?.extra;
   const at = extra && typeof extra.quote === "string" && clean(extra.english, 130)
@@ -122,7 +126,8 @@ export function mergeAttacks(spots: Spot[], answer: any, made: CaseFile, masked:
     });
   }
   // An attack that leans on a line comes before one that only says "more". Three is enough to answer in one go.
-  const attacks = found.sort((a, b) => Number(!a.source) - Number(!b.source)).slice(0, 3).map((attack, index) => ({ ...attack, id: `a${index + 1}` }));
+  const rank = (attack: { misread?: boolean; source?: string }) => attack.misread ? 0 : attack.source ? 1 : 2;
+  const attacks = found.sort((a, b) => rank(a) - rank(b)).slice(0, 3).map((attack, index) => ({ ...attack, id: `a${index + 1}` }));
   return { attacks, found: missed };
 }
 
