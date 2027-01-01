@@ -8,6 +8,7 @@ import { POINTS, type Attack, type CaseFile, type PointKey, type Proof, type Rol
 export interface Reading {
   title?: string;
   kind?: string;
+  for?: string;
   points?: Partial<Record<PointKey, string>>;
   proofs?: { file?: number; line?: number; quote?: string; say?: string; point?: string; side?: string; amount?: number | null; role?: string }[];
 }
@@ -91,6 +92,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
       role: amount === null ? "none" : role,
     });
   }
+  if (reading.for === "work") spread(proofs);
   const defaults: Record<PointKey, string> = {
     gave: "You paid", agreed: "They agreed", kept: "You kept your side", broke: "They did not keep theirs",
   };
@@ -101,6 +103,17 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
     points: Object.fromEntries(POINTS.map(key => [key, pointText(say(reading.points?.[key], 90)) || defaults[key]])) as Record<PointKey, string>,
     proofs, rejected,
   };
+}
+
+/**
+ * For unpaid work, "the work was done" and "they got it" are often shown by the same few lines, and the reader may file
+ * them all under one of the two. If so, one line moves: theirs to "they got it", the person's own to "it was done".
+ */
+function spread(proofs: Proof[]): void {
+  const under = (point: PointKey) => proofs.filter(proof => proof.side === "for" && proof.point === point);
+  const [done, got] = [under("gave"), under("kept")];
+  if (!got.length && done.length > 1) (done.find(proof => !proof.own) ?? done[1]).point = "kept";
+  else if (!done.length && got.length > 1) (got.find(proof => proof.own) ?? got[1]).point = "gave";
 }
 
 /** A bill the person made out themselves is their own word, however official it looks. */

@@ -27,7 +27,7 @@ const rows = await Promise.all(Object.keys(truth).filter(id => !only || only.spl
   const files = kind === "gap" ? gapFiles(id).map(([name, text]) => readText(name, text, undefined, new TextEncoder().encode(text))) : load(id);
   const read = await readCase(files, answer.me, answer.them, post);
   let made = read.case;
-  const argued = await attackCase(made, files, post);
+  const argued = process.env.READ_ONLY ? { attacks: [], found: [] } : await attackCase(made, files, post);
   made = withProof(made, argued.found);
   const now = stand(made, files);
   const at = (proof: { source: string; line: number }) => `${proof.source}:${proof.line}`;

@@ -15,10 +15,11 @@ Every case has four points:
 - broke: THEM did not do it (refused, delayed, stopped replying, denied, delivered late or wrong)
 
 Return JSON only:
-{"title": "3 to 5 words", "kind": "person" or "company",
+{"title": "3 to 5 words", "kind": "person" or "company", "for": "money back" or "work",
  "points": {"gave": "...", "agreed": "...", "kept": "...", "broke": "..."},
  "proofs": [{"file": 1, "line": 12, "quote": "...", "say": "...", "point": "gave", "side": "for", "amount": 80000, "role": "paid"}]}
 
+for: "work" when ME did a job, taught, drove, made something or was employed, and was not paid for it. Else "money back".
 points: one short sentence each, at most 9 words, about this case, starting "You" or "They". agreed and broke are the two ends of one promise: agreed is the promise to return the money, to pay or to deliver that ME now relies on, and broke is that same promise broken. When ME wants money back, agreed is "They agreed to return the ..." or names the thing that never came. Never bend it to fit a line you found. If no line proves a point, still write what would have to be true, and give that point no proofs. An empty point is the most useful thing ME can learn, so never fill it with the nearest line.
 Test every item: would a stranger who reads only the quote believe its point? "Advance 20000 needed" does not show that an advance comes back. "I will move out on Friday" does not show that ME moved out. "Got the money, thank you" does not show a promise to return it. Leave such lines out of that point.
 proofs: at most 14 items, best first, at most 3 for a point. Use more than one line for a point when they exist, from different files when possible.

@@ -44,74 +44,17 @@
   ],
   "misread": [],
   "attacks": [
-   "gave: Just one line shows you paid ₹12,000 for a yearly membership. | Sir, please confirm I paid ₹12,000 on 5 July, right?",
-   "agreed: Just one line shows they promised a 12 month membership plan. | Sir, just to confirm the plan was 12 months from 5 July 2026, correct?",
-   "broke: Fees are not refundable if you stop coming. | Sir, please send the refund policy document you refer to."
+   "gave: Just one line shows you paid ₹12,000 for a yearly membership. | Sir, please confirm you received my ₹12,000 payment on 5 July.",
+   "agreed: Just one line shows they agreed to provide gym access for 12 months. | Sir, can you confirm the membership was for 12 months starting 5 July?",
+   "broke: Your membership fees are non‑refundable. | Sir, please send the refund policy document and any related details."
   ],
   "gap": "that the gym must return the fee for the months left",
   "weak": [
    "kept: Nothing shows you used the gym for two months.",
    "gave: Just one line shows you paid ₹12,000 for a yearly membership.",
-   "agreed: Just one line shows they promised a 12 month membership plan."
+   "agreed: Just one line shows they agreed to provide gym access for 12 months."
   ],
   "named": false
- },
- {
-  "id": "room",
-  "by": "model",
-  "amount": 8000,
-  "wanted": 8000,
-  "verdict": "thread",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "thread",
-   "kept": "thread",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Green PG.txt:3",
-    "quote": "8000 bhej diye",
-    "own": true
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Green PG.txt:2",
-    "quote": "advance 8000. Chhodne par advance wapas",
-    "own": false
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Green PG.txt:5",
-    "quote": "Main 31 October ko room khali karungi",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Green PG.txt:8",
-    "quote": "Cleaning mein lag gaya, kuch nahi bacha",
-    "own": false
-   }
-  ],
-  "misread": [],
-  "attacks": [
-   "gave: Only you say you paid ₹8,000 advance. | Sir, just to confirm: you received my ₹8000 advance, right?",
-   "agreed: Just one line shows they promised to return advance on leaving. | Sir, please confirm you will return the advance when I leave, right?",
-   "kept: Only you say you informed them you would vacate. | Sir, just to confirm: I told you I will vacate on 31 Oct, correct?"
-  ],
-  "gap": "that Sneha left the room and gave back the key",
-  "weak": [
-   "gave: Only you say you paid ₹8,000 advance.",
-   "agreed: Just one line shows they promised to return advance on leaving.",
-   "kept: Only you say you informed them you would vacate."
-  ],
-  "named": true
  },
  {
   "id": "repair",
@@ -158,15 +101,15 @@
   ],
   "misread": [],
   "attacks": [
-   "gave: Just one line shows you paid for a screen replacement. | Sir, कृपया पुष्टि करें: स्क्रीन रिप्लेसमेंट के लिए 3200 रुपये आपने ले लिए, सही?",
-   "agreed: Just one line shows they promised to fix or address the issue. | Sir, कृपया पुष्टि करें: आप दो दिन में समस्या देख कर बताएँगे, सही?",
-   "kept: Only you say you left the phone for inspection. | Sir, कृपया पुष्टि करें: फोन आपके पास निरीक्षण के लिए है, सही?"
+   "gave: Just one line shows you paid for a screen replacement. | Sir, please confirm I paid Rs.3200 for the screen replacement, right?",
+   "agreed: Just one line shows they agreed to fix or address the issue. | Sir, just to confirm, you will check the phone and reply in two days, correct?",
+   "kept: Only you say you handed over the phone for inspection. | Sir, please confirm I left the phone with you for inspection, right?"
   ],
   "gap": "that the shop promised money back if the screen fails",
   "weak": [
    "gave: Just one line shows you paid for a screen replacement.",
-   "agreed: Just one line shows they promised to fix or address the issue.",
-   "kept: Only you say you left the phone for inspection."
+   "agreed: Just one line shows they agreed to fix or address the issue.",
+   "kept: Only you say you handed over the phone for inspection."
   ],
   "named": false
  },
@@ -175,12 +118,12 @@
   "by": "model",
   "amount": 5000,
   "wanted": 5000,
-  "verdict": "thread",
+  "verdict": "falls",
   "invented": [],
   "points": {
-   "gave": "thread",
+   "gave": "file",
    "agreed": "thread",
-   "kept": "thread",
+   "kept": "gone",
    "broke": "thread"
   },
   "pins": [
@@ -192,7 +135,7 @@
     "own": true
    },
    {
-    "point": "kept",
+    "point": "gave",
     "side": "for",
     "at": "chat with Prakash.txt:4",
     "quote": "Aa gaya",
@@ -201,9 +144,9 @@
    {
     "point": "agreed",
     "side": "for",
-    "at": "chat with Prakash.txt:2",
-    "quote": "Token 5000 de do toh rok dunga",
-    "own": false
+    "at": "chat with Prakash.txt:5",
+    "quote": "Deal cancel, token wapas karo",
+    "own": true
    },
    {
     "point": "broke",
@@ -213,20 +156,75 @@
     "own": false
    }
   ],
-  "misread": [
-   "kept: That does not show you cancelled the deal due to loan issues."
-  ],
+  "misread": [],
   "attacks": [
-   "kept: That does not show you cancelled the deal due to loan issues. | Sir, कृपया पुष्टि करें कि मैंने लोन की समस्या के कारण डील कैंसल की थी, सही?",
-   "gave: Only you say you paid a ₹5,000 token amount. | Sir, कृपया पुष्टि करें कि आपने 5000 रुपये टोकन प्राप्त किया, सही?",
-   "agreed: Just one line shows they promised to hold the bike for token. | Sir, कृपया पुष्टि करें कि आपने टोकन के बदले बाइक रोकने का वादा किया था, सही?"
+   "agreed: Only you say they agreed to return the token. | Sir, please confirm you agreed to return the token?",
+   "broke: You kept the bike for three days, so token isn’t returned. | Sir, please send the bike holding details and rule for token retention.",
+   "kept: Nothing shows you cancelled the deal due to loan. | Sir, could you confirm I cancelled because of the loan?"
   ],
   "gap": "that Prakash agreed to return the token if the papers had a problem",
   "weak": [
-   "gave: Only you say you paid a ₹5,000 token amount.",
-   "agreed: Just one line shows they promised to hold the bike for token.",
-   "kept: Just one line shows you cancelled the deal due to loan issues."
+   "kept: Nothing shows you cancelled the deal due to loan.",
+   "agreed: Only you say they agreed to return the token.",
+   "gave: One file is all that shows you gave a ₹5,000 token amount."
   ],
-  "named": false
+  "named": true
+ },
+ {
+  "id": "parcel",
+  "by": "model",
+  "amount": 7500,
+  "wanted": 7500,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "booking.txt:3",
+    "quote": "Contents: 3 sarees. Declared value Rs. 7,500",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Swift Parcels.txt:4",
+    "quote": "Then please pay the declared value, 7500",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Swift Parcels.txt:3",
+    "quote": "your parcel is lost in transit",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Swift Parcels.txt:6",
+    "quote": "We can give a coupon of 500",
+    "own": false
+   }
+  ],
+  "misread": [],
+  "attacks": [
+   "gave: Just one line shows you handed over three sarees for transport. | Sir, please confirm I handed over three sarees for transport, right?",
+   "agreed: Only you say they agreed to pay the declared value. | Sir, just to confirm: you agreed to pay the declared value of Rs. 7,500, correct?",
+   "broke: I can only offer a 500 coupon as compensation | Sir, please send the policy or details for the coupon compensation."
+  ],
+  "gap": "that the company pays the declared value for a lost parcel",
+  "weak": [
+   "kept: Nothing shows you waited for the delivery to arrive.",
+   "gave: Just one line shows you handed over three sarees for transport.",
+   "agreed: Only you say they agreed to pay the declared value."
+  ],
+  "named": true
  }
 ]

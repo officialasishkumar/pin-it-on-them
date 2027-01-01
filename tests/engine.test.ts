@@ -238,3 +238,13 @@ test("Hindi is refused if a figure changed or a line is missing", () => {
   expect(checkHindi(english, ["मैंने ₹80,000 दिए।"])).toBeNull();
   expect(checkHindi(english, ["I paid ₹80,000.", "You agreed."])).toBeNull();
 });
+
+test("unpaid work: lines filed under one of two twin points are shared out", () => {
+  const { files, masked } = depositCase();
+  const line = (n: number, quote: string) => ({ file: 1, line: n, quote, say: "x", point: "gave", side: "for", amount: null, role: "none" });
+  const proofs = [line(11, "Sir flat is empty and cleaned"), line(6, "80000 received")];
+  const made = (kind: string) => buildCase({ for: kind, proofs }, masked, "Riya Nair", "Mahesh Shetty").proofs.map(proof => proof.point);
+  expect(files.length).toBe(3);
+  expect(made("work")).toEqual(["gave", "kept"]);
+  expect(made("money back")).toEqual(["gave", "gave"]);
+});
