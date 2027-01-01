@@ -253,7 +253,10 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
   };
   // With nothing marked as paid (work done on credit, say), the price they agreed is the sum.
   const agreed = caseFile.proofs.filter(proof => proof.side === "for" && (proof.point === "agreed" || proof.point === "gave") && proof.amount && isUp(proof));
-  const owed = money("paid") || Math.max(0, ...agreed.map(proof => proof.amount!));
+  // If only the person says what the price was, a larger sum that the other side wrote ("Yes 16000") is better proof.
+  const paid = caseFile.proofs.filter(proof => proof.role === "paid" && proof.amount && isUp(proof));
+  const admitted = paid.every(proof => proof.own) ? agreed.filter(proof => !proof.own && amountsIn(proof.quote).length === 1).map(proof => proof.amount!) : [];
+  const owed = Math.max(money("paid"), ...admitted) || Math.max(0, ...agreed.map(proof => proof.amount!));
   const amount = Math.max(0, (caseFile.asked ?? owed - money("refunded")) - conceded);
   const fell = points.some(point => point.state === "gone");
   return {

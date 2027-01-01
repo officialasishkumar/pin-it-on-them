@@ -1,0 +1,254 @@
+[
+ {
+  "id": "class",
+  "by": "model",
+  "amount": 64000,
+  "wanted": 64000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "firm",
+   "agreed": "firm",
+   "kept": "thread",
+   "broke": "firm"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:7",
+    "quote": "received your fee of Rs. 64,000",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "fee receipt.txt:5",
+    "quote": "Amount received: Rs. 64,000",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:2",
+    "quote": "Full refund aa jayega 10 working days mein",
+    "own": false
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:8",
+    "quote": "withdraws within 7 days of payment",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:17",
+    "quote": "I am withdrawing from the batch today",
+    "own": true
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:1",
+    "quote": "it is only 4 days since payment",
+    "own": true
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "mails with Zenith Classes.txt:33",
+    "quote": "fees once paid are not refundable",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Zenith counsellor.txt:6",
+    "quote": "Sorry Arjun it is not in my hands now",
+    "own": false
+   }
+  ],
+  "misread": [],
+  "attacks": [
+   "kept: Only you say you withdrew before classes started. | Sir, please confirm I withdrew before classes started, right?",
+   "broke: You cannot get a refund because fees are non‑refundable. | Sir, please share the policy or document stating fees are non‑refundable."
+  ],
+  "right": 8,
+  "pinned": 8,
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "logo",
+  "by": "model",
+  "amount": 35000,
+  "wanted": 35000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "thread",
+   "broke": "file"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Kabir.txt:7",
+    "quote": "All final files are in the drive link",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Kabir.txt:3",
+    "quote": "35k done, deliver by 25th Oct",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "chat with Kabir.txt:8",
+    "quote": "Got the files",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Kabir.txt:10",
+    "quote": "next month kar dunga pakka",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Kabir.txt:12",
+    "quote": "10k se zyada nahi dunga",
+    "own": false
+   }
+  ],
+  "misread": [],
+  "attacks": [
+   "gave: Only you say you delivered the logo, menu, and signboard files. | Sir, just to confirm: you received all final logo, menu and signboard files, right?",
+   "agreed: Just one line shows they agreed to pay ₹35,000 on delivery. | Sir, please confirm you agreed to pay ₹35,000 on delivery, correct?",
+   "kept: Just one line shows they accepted the final design files. | Sir, can you confirm you accepted the final design files?"
+  ],
+  "right": 5,
+  "pinned": 5,
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "tuition",
+  "by": "model",
+  "amount": 8000,
+  "wanted": 16000,
+  "verdict": "thread",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "file",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:3",
+    "quote": "I will pay at month end",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "class register.txt:3",
+    "quote": "September 2026: 13 classes, signed by parent: A. Bhatt",
+    "own": false
+   },
+   {
+    "point": "kept",
+    "side": "for",
+    "at": "class register.txt:4",
+    "quote": "October 2026: 12 classes, signed by parent: A. Bhatt",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:9",
+    "quote": "I will give 5000, not more",
+    "own": false
+   },
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Anil Bhatt.txt:4",
+    "quote": "September is done, 13 classes. 8000 please",
+    "own": true
+   }
+  ],
+  "misread": [],
+  "attacks": [
+   "gave: Only you say you taught the classes as requested. | Sir, please confirm I taught 13 classes in September, right?",
+   "agreed: Just one line shows they promised to pay at month end. | Sir, you said you'd pay at month end, correct?",
+   "broke: Your son scored low, so I will pay only 5000. | Sir, please send the assessment details supporting the reduced payment."
+  ],
+  "right": 5,
+  "pinned": 5,
+  "wrong": [],
+  "missed": []
+ },
+ {
+  "id": "bike",
+  "by": "model",
+  "amount": 5000,
+  "wanted": 5000,
+  "verdict": "falls",
+  "invented": [],
+  "points": {
+   "gave": "thread",
+   "agreed": "thread",
+   "kept": "gone",
+   "broke": "thread"
+  },
+  "pins": [
+   {
+    "point": "gave",
+    "side": "for",
+    "at": "chat with Prakash.txt:5",
+    "quote": "5000 bhej diya",
+    "own": true
+   },
+   {
+    "point": "agreed",
+    "side": "for",
+    "at": "chat with Prakash.txt:4",
+    "quote": "Toh token wapas, tension mat lo",
+    "own": false
+   },
+   {
+    "point": "broke",
+    "side": "for",
+    "at": "chat with Prakash.txt:10",
+    "quote": "Token wapas nahi hota bhai",
+    "own": false
+   }
+  ],
+  "misread": [],
+  "attacks": [
+   "gave: Only you say you paid a ₹5,000 token amount. | Sir, कृपया पुष्टि करें कि आपने 5000 टोकन प्राप्त किया, सही?",
+   "agreed: Just one line shows they promised to return the token if problems arise. | Sir, कृपया पुष्टि करें कि आप समस्या पर टोकन वापस करेंगे, सही?",
+   "broke: You kept the bike for three days, so token not returned. | Sir, कृपया उस 3 दिन की रोक के बिल या नियम भेजें।"
+  ],
+  "right": 3,
+  "pinned": 3,
+  "wrong": [],
+  "missed": [
+   "kept"
+  ]
+ }
+]

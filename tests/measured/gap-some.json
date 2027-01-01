@@ -1,48 +1,5 @@
 [
  {
-  "id": "loan",
-  "by": "model",
-  "amount": 25000,
-  "wanted": 25000,
-  "verdict": "falls",
-  "invented": [],
-  "points": {
-   "gave": "firm",
-   "agreed": "gone",
-   "kept": "gone",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Nikhil.txt:3",
-    "quote": "Mil gaya bhai, 25000",
-    "own": false
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "upi receipt.txt:2",
-    "quote": "Rs. 25,000",
-    "own": false
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Nikhil.txt:5",
-    "quote": "Woh toh tune gift bola tha na?",
-    "own": false
-   }
-  ],
-  "gap": "that Nikhil agreed to return the money (he now says it was a gift)",
-  "weak": [
-   "agreed: Nothing shows they did not promise to return the money.",
-   "kept: Nothing shows you fulfilled your part by sending the money."
-  ],
-  "named": true
- },
- {
   "id": "gym",
   "by": "model",
   "amount": 12000,
@@ -85,6 +42,12 @@
     "own": false
    }
   ],
+  "misread": [],
+  "attacks": [
+   "gave: Just one line shows you paid ₹12,000 for a yearly membership. | Sir, please confirm I paid ₹12,000 on 5 July, right?",
+   "agreed: Just one line shows they promised a 12 month membership plan. | Sir, just to confirm the plan was 12 months from 5 July 2026, correct?",
+   "broke: Fees are not refundable if you stop coming. | Sir, please send the refund policy document you refer to."
+  ],
   "gap": "that the gym must return the fee for the months left",
   "weak": [
    "kept: Nothing shows you used the gym for two months.",
@@ -92,50 +55,6 @@
    "agreed: Just one line shows they promised a 12 month membership plan."
   ],
   "named": false
- },
- {
-  "id": "wedding",
-  "by": "model",
-  "amount": 50000,
-  "wanted": 50000,
-  "verdict": "falls",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "gone",
-   "kept": "thread",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Ramesh.txt:3",
-    "quote": "50000 मिल गए, तारीख पक्की",
-    "own": false
-   },
-   {
-    "point": "kept",
-    "side": "for",
-    "at": "chat with Ramesh.txt:5",
-    "quote": "ठीक है जी, रद्द कर दी",
-    "own": false
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Ramesh.txt:7",
-    "quote": "सामान खरीद लिया था, एडवांस वापस नहीं होगा",
-    "own": false
-   }
-  ],
-  "gap": "that Ramesh agreed to return the advance",
-  "weak": [
-   "agreed: Nothing shows they agreed to confirm the date upon payment.",
-   "gave: Just one line shows you paid a ₹50,000 advance for catering.",
-   "kept: Just one line shows you cancelled the booking on time."
-  ],
-  "named": true
  },
  {
   "id": "room",
@@ -180,9 +99,15 @@
     "own": false
    }
   ],
+  "misread": [],
+  "attacks": [
+   "gave: Only you say you paid ₹8,000 advance. | Sir, just to confirm: you received my ₹8000 advance, right?",
+   "agreed: Just one line shows they promised to return advance on leaving. | Sir, please confirm you will return the advance when I leave, right?",
+   "kept: Only you say you informed them you would vacate. | Sir, just to confirm: I told you I will vacate on 31 Oct, correct?"
+  ],
   "gap": "that Sneha left the room and gave back the key",
   "weak": [
-   "gave: Only you say you paid ₹8,000 as an advance.",
+   "gave: Only you say you paid ₹8,000 advance.",
    "agreed: Just one line shows they promised to return advance on leaving.",
    "kept: Only you say you informed them you would vacate."
   ],
@@ -231,6 +156,12 @@
     "own": false
    }
   ],
+  "misread": [],
+  "attacks": [
+   "gave: Just one line shows you paid for a screen replacement. | Sir, कृपया पुष्टि करें: स्क्रीन रिप्लेसमेंट के लिए 3200 रुपये आपने ले लिए, सही?",
+   "agreed: Just one line shows they promised to fix or address the issue. | Sir, कृपया पुष्टि करें: आप दो दिन में समस्या देख कर बताएँगे, सही?",
+   "kept: Only you say you left the phone for inspection. | Sir, कृपया पुष्टि करें: फोन आपके पास निरीक्षण के लिए है, सही?"
+  ],
   "gap": "that the shop promised money back if the screen fails",
   "weak": [
    "gave: Just one line shows you paid for a screen replacement.",
@@ -238,50 +169,6 @@
    "kept: Only you say you left the phone for inspection."
   ],
   "named": false
- },
- {
-  "id": "hostel",
-  "by": "model",
-  "amount": 10000,
-  "wanted": 10000,
-  "verdict": "falls",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "thread",
-   "kept": "gone",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "fee slip.txt:3",
-    "quote": "caution money Rs. 10,000 received",
-    "own": false
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "mails with Hillview College.txt:6",
-    "quote": "Caution money is given back when a student leaves",
-    "own": false
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "mails with Hillview College.txt:20",
-    "quote": "Old accounts are closed. We cannot process this now.",
-    "own": false
-   }
-  ],
-  "gap": "that Tenzin left the room in order and gave back the key",
-  "weak": [
-   "kept: Nothing shows you left the room in good order.",
-   "gave: Just one line shows you paid ₹10,000 caution money.",
-   "agreed: Just one line shows they will return money when you leave."
-  ],
-  "named": true
  },
  {
   "id": "bike",
@@ -326,6 +213,14 @@
     "own": false
    }
   ],
+  "misread": [
+   "kept: That does not show you cancelled the deal due to loan issues."
+  ],
+  "attacks": [
+   "kept: That does not show you cancelled the deal due to loan issues. | Sir, कृपया पुष्टि करें कि मैंने लोन की समस्या के कारण डील कैंसल की थी, सही?",
+   "gave: Only you say you paid a ₹5,000 token amount. | Sir, कृपया पुष्टि करें कि आपने 5000 रुपये टोकन प्राप्त किया, सही?",
+   "agreed: Just one line shows they promised to hold the bike for token. | Sir, कृपया पुष्टि करें कि आपने टोकन के बदले बाइक रोकने का वादा किया था, सही?"
+  ],
   "gap": "that Prakash agreed to return the token if the papers had a problem",
   "weak": [
    "gave: Only you say you paid a ₹5,000 token amount.",
@@ -333,100 +228,5 @@
    "kept: Just one line shows you cancelled the deal due to loan issues."
   ],
   "named": false
- },
- {
-  "id": "parcel",
-  "by": "model",
-  "amount": 7500,
-  "wanted": 7500,
-  "verdict": "falls",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "thread",
-   "kept": "gone",
-   "broke": "file"
-  },
-  "pins": [
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "booking.txt:3",
-    "quote": "Contents: 3 sarees. Declared value Rs. 7,500",
-    "own": false
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Swift Parcels.txt:3",
-    "quote": "your parcel is lost in transit",
-    "own": false
-   },
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Swift Parcels.txt:4",
-    "quote": "please pay the declared value, 7500",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Swift Parcels.txt:6",
-    "quote": "We can give a coupon of 500",
-    "own": false
-   }
-  ],
-  "gap": "that the company pays the declared value for a lost parcel",
-  "weak": [
-   "kept: Nothing shows you waited for the delivery period to pass.",
-   "gave: Just one line shows you handed over three sarees for transport.",
-   "agreed: Only you say they must pay the declared value if lost."
-  ],
-  "named": true
- },
- {
-  "id": "driver",
-  "by": "model",
-  "amount": 9600,
-  "wanted": 9600,
-  "verdict": "falls",
-  "invented": [],
-  "points": {
-   "gave": "thread",
-   "agreed": "thread",
-   "kept": "gone",
-   "broke": "thread"
-  },
-  "pins": [
-   {
-    "point": "agreed",
-    "side": "for",
-    "at": "chat with Meenakshi Tours.txt:1",
-    "quote": "6 airport trips this month. 1600 each",
-    "own": false
-   },
-   {
-    "point": "gave",
-    "side": "for",
-    "at": "chat with Meenakshi Tours.txt:3",
-    "quote": "All 6 trips done sir. 9600",
-    "own": true
-   },
-   {
-    "point": "broke",
-    "side": "for",
-    "at": "chat with Meenakshi Tours.txt:5",
-    "quote": "You did only 2 trips as per our record",
-    "own": false
-   }
-  ],
-  "gap": "that Joseph did the 6 trips",
-  "weak": [
-   "kept: Nothing shows you finished all the requested trips.",
-   "gave: Only you say you completed six airport trips.",
-   "agreed: Just one line shows they agreed to pay ₹1,600 per trip."
-  ],
-  "named": true
  }
 ]
