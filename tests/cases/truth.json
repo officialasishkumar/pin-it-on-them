@@ -570,5 +570,164 @@
     "chat with Studio Laal.txt:9": "02/07/26, 19:30 - Studio Laal: Hard disk crashed, photos are gone. You paid me only 5000, will give that back"
    }
   }
+ },
+ "room": {
+  "me": "Sneha Patil",
+  "them": "Green PG",
+  "files": [
+   "chat with Green PG.txt"
+  ],
+  "amount": 8000,
+  "gave": [
+   "chat with Green PG.txt:3",
+   "chat with Green PG.txt:4"
+  ],
+  "agreed": [
+   "chat with Green PG.txt:2"
+  ],
+  "kept": [
+   "chat with Green PG.txt:5",
+   "chat with Green PG.txt:7",
+   "chat with Green PG.txt:8",
+   "chat with Green PG.txt:6"
+  ],
+  "broke": [
+   "chat with Green PG.txt:10",
+   "chat with Green PG.txt:9"
+  ],
+  "against": [
+   "chat with Green PG.txt:10"
+  ],
+  "gap": {
+   "point": [
+    "kept"
+   ],
+   "what": "that Sneha left the room and gave back the key",
+   "drop": [
+    "chat with Green PG.txt:7-8"
+   ]
+  },
+  "fresh": true
+ },
+ "concert": {
+  "me": "Joel Dsouza",
+  "them": "Starlight Events",
+  "files": [
+   "ticket mail.txt",
+   "chat with Starlight Events.txt"
+  ],
+  "amount": 4500,
+  "gave": [
+   "ticket mail.txt:6"
+  ],
+  "agreed": [
+   "ticket mail.txt:7",
+   "chat with Starlight Events.txt:3"
+  ],
+  "kept": [
+   "ticket mail.txt:6",
+   "chat with Starlight Events.txt:1",
+   "chat with Starlight Events.txt:2",
+   "chat with Starlight Events.txt:4"
+  ],
+  "broke": [
+   "chat with Starlight Events.txt:5",
+   "chat with Starlight Events.txt:4",
+   "chat with Starlight Events.txt:1",
+   "chat with Starlight Events.txt:3"
+  ],
+  "against": [
+   "chat with Starlight Events.txt:5"
+  ],
+  "gap": {
+   "point": [
+    "agreed"
+   ],
+   "what": "that the ticket money must be returned if the show is cancelled",
+   "drop": [
+    "ticket mail.txt:7-7",
+    "chat with Starlight Events.txt:3-3"
+   ]
+  },
+  "fresh": true
+ },
+ "translation": {
+  "me": "Kavya Reddy",
+  "them": "Northwind Books",
+  "files": [
+   "mails with Northwind Books.txt"
+  ],
+  "amount": 22400,
+  "gave": [
+   "mails with Northwind Books.txt:13",
+   "mails with Northwind Books.txt:20"
+  ],
+  "agreed": [
+   "mails with Northwind Books.txt:6"
+  ],
+  "kept": [
+   "mails with Northwind Books.txt:20",
+   "mails with Northwind Books.txt:13"
+  ],
+  "broke": [
+   "mails with Northwind Books.txt:34",
+   "mails with Northwind Books.txt:27"
+  ],
+  "against": [
+   "mails with Northwind Books.txt:34"
+  ],
+  "gap": {
+   "point": [
+    "gave",
+    "kept"
+   ],
+   "what": "that Kavya delivered the translation",
+   "drop": [
+    "mails with Northwind Books.txt:8-21"
+   ],
+   "swap": {
+    "mails with Northwind Books.txt:34": "We never received any translation from you, so nothing is due."
+   }
+  },
+  "fresh": true
+ },
+ "repair": {
+  "me": "Aman Tiwari",
+  "them": "Gupta Mobile",
+  "files": [
+   "bill.txt",
+   "chat with Gupta Mobile.txt"
+  ],
+  "amount": 3200,
+  "gave": [
+   "bill.txt:4"
+  ],
+  "agreed": [
+   "bill.txt:5"
+  ],
+  "kept": [
+   "chat with Gupta Mobile.txt:1",
+   "chat with Gupta Mobile.txt:3",
+   "chat with Gupta Mobile.txt:4",
+   "bill.txt:2",
+   "bill.txt:5"
+  ],
+  "broke": [
+   "chat with Gupta Mobile.txt:6",
+   "chat with Gupta Mobile.txt:5"
+  ],
+  "against": [
+   "chat with Gupta Mobile.txt:6"
+  ],
+  "gap": {
+   "point": [
+    "agreed"
+   ],
+   "what": "that the shop promised money back if the screen fails",
+   "drop": [
+    "bill.txt:5-5"
+   ]
+  },
+  "fresh": true
  }
 }

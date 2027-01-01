@@ -1,0 +1,12 @@
+**Your records support a plausible loan claim, but they don’t guarantee you’ll win.** The chat says Nikhil asked for ₹25,000, promised repayment by 30 June, and confirmed receiving ₹25,000. The UPI receipt independently supports that money was transferred to someone named Nikhil Rao. Together, they are useful evidence of both the transfer and the loan agreement.
+
+The main gap is **authenticity and context**. The files are text transcriptions, not the original chat or transaction records. Nikhil could dispute who sent or received the messages, whether the chat is complete, or whether the UPI account belongs to him. His later “gift” message creates a dispute about what the transfer was for, though it doesn’t erase the earlier repayment promise and receipt confirmation. A court decides how much weight to give the evidence.
+
+To strengthen the record:
+
+- Keep the original phone and full WhatsApp conversation. Export the chat, retain the media and backups, and avoid editing or deleting anything. Screenshots or a plain-text export may need proper authentication if used in court. Indian law recognizes electronic records, but admissibility can depend on how they’re produced; see [sections 61–63 of the Bharatiya Sakshya Adhiniyam](https://www.indiacode.nic.in/indiacode/bitstream/123456789/20063/1/aa202347.pdf#page=30).
+- Download the UPI transaction details or bank statement showing the debit, recipient UPI ID, and reference number. Preserve anything linking that UPI ID to Nikhil.
+- Save the original messages around the “salary late” reply and the later “gift” claim, including the chat header and phone number. Keep the phone available in case the records’ source is questioned.
+- Send a calm written demand through a channel you can preserve, asking him to confirm the loan and propose repayment dates. Don’t threaten or embellish; keep his reply.
+
+**Timing matters.** India’s Limitation Act commonly sets a three-year period for money-lent claims, and the start date depends on the legal basis and loan terms; it may not simply run from the promised repayment date. The transfer was on 10 May 2026 and repayment was promised for 30 June 2026, so ask an Indian civil lawyer promptly to calculate the deadline and advise on a formal demand or recovery filing. See the [Limitation Act schedule](https://thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act%2C%202019.pdf#page=12).

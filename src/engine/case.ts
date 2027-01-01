@@ -84,7 +84,7 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
       line: at.line,
       quote: at.quote,
       say: pointText(say(item.say, 140)) || at.quote,
-      own: line.who === me,
+      own: line.who === me || (!line.who && wroteIt(source, me)),
       ...(line.who ? { who: line.who } : {}),
       ...(line.date ? { date: line.date } : {}),
       amount,
@@ -103,6 +103,9 @@ export function buildCase(reading: Reading, masked: Masked, me: string, them: st
   };
 }
 
+/** A bill the person made out themselves is their own word, however official it looks. */
+const wroteIt = (file: SourceFile, me: string) => file.lines.some(line => /^\s*(from|billed by|issued by)\s*[:-]/i.test(line.text) && line.text.toLowerCase().includes(me.toLowerCase()));
+
 /** "You paid 80000." becomes "You paid ₹80,000". */
 function pointText(text: string): string {
   return text.replace(/\.$/, "").replace(/(?:₹|\b(?:rs\.?|inr)\s*)?\b\d[\d,]{3,}\b(?![-/])/gi, match => {
@@ -111,9 +114,12 @@ function pointText(text: string): string {
   });
 }
 
+const TOTAL = /\b(total|altogether|in all|both|poora|pura|kul)\b|कुल|पूरा|पूरे/i;
+
 /** One total from many mentions: the same sum seen twice counts once, and parts that add up to a total are that total. */
-export function total(amounts: number[]): number {
+export function total(amounts: number[], called: number[] = []): number {
   const sums = [...new Set(amounts)].sort((a, b) => b - a);
+  if (called.includes(sums[0])) return sums[0]; // "October also done. Total 16000" after "8000 please"
   const rest = sums.slice(1).reduce((a, b) => a + b, 0);
   return sums.length > 2 && sums[0] === rest ? sums[0] : sums[0] === undefined ? 0 : sums[0] + rest;
 }
@@ -241,11 +247,14 @@ export function stand(caseFile: CaseFile, files: SourceFile[], pressure: Pressur
     const state: PointState = !up.length ? "gone" : weight <= 1 ? "thread" : from.length === 1 ? "file" : "firm";
     return { key, state, up: up.map(proof => proof.id), files: from, disputed: disputed.get(key) ?? [] };
   });
-  const money = (role: Role) => caseFile.proofs.filter(proof => proof.role === role && proof.amount && isUp(proof)).map(proof => proof.amount!);
+  const money = (role: Role) => {
+    const found = caseFile.proofs.filter(proof => proof.role === role && proof.amount && isUp(proof));
+    return total(found.map(proof => proof.amount!), caseFile.proofs.filter(proof => proof.amount && TOTAL.test(proof.quote)).map(proof => proof.amount!));
+  };
   // With nothing marked as paid (work done on credit, say), the price they agreed is the sum.
   const agreed = caseFile.proofs.filter(proof => proof.side === "for" && (proof.point === "agreed" || proof.point === "gave") && proof.amount && isUp(proof));
-  const owed = total(money("paid")) || Math.max(0, ...agreed.map(proof => proof.amount!));
-  const amount = Math.max(0, (caseFile.asked ?? owed - total(money("refunded"))) - conceded);
+  const owed = money("paid") || Math.max(0, ...agreed.map(proof => proof.amount!));
+  const amount = Math.max(0, (caseFile.asked ?? owed - money("refunded")) - conceded);
   const fell = points.some(point => point.state === "gone");
   return {
     board,

@@ -1,5 +1,5 @@
 // Scores the live reader against answers written before any model ran.
-// npx vite-node tools/measure.ts full|gap [url]    (saves tests/measured/<kind>.json)
+// npx vite-node tools/measure.ts full|gap [url] [case,case]    (saves tests/measured/<kind>.json)
 import { mkdirSync, writeFileSync } from "node:fs";
 import { attackCase, readCase, weakSpots, withProof, type Post } from "../src/engine/ask.ts";
 import { stand } from "../src/engine/case.ts";
@@ -8,7 +8,7 @@ import { POINTS } from "../src/engine/types.ts";
 import { gapFiles } from "../tests/help-gap.ts";
 import { load, truth } from "../tests/help.ts";
 
-const [kind = "full", url = "https://pin-it-on-them.pages.dev"] = process.argv.slice(2);
+const [kind = "full", url = "https://pin-it-on-them.pages.dev", only = ""] = process.argv.slice(2);
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 let next = 0;
 const post: Post = async (path, body) => {
@@ -22,7 +22,7 @@ const post: Post = async (path, body) => {
   return answer;
 };
 
-const rows = await Promise.all(Object.keys(truth).map(async id => {
+const rows = await Promise.all(Object.keys(truth).filter(id => !only || only.split(",").includes(id)).map(async id => {
   const answer = truth[id];
   const files = kind === "gap" ? gapFiles(id).map(([name, text]) => readText(name, text, undefined, new TextEncoder().encode(text))) : load(id);
   const read = await readCase(files, answer.me, answer.them, post);
@@ -41,12 +41,12 @@ const rows = await Promise.all(Object.keys(truth).map(async id => {
     row.right = pins.filter((pin: any) => answer[pin.point].includes(pin.at)).length;
     row.pinned = pins.length;
     row.wrong = pins.filter((pin: any) => !answer[pin.point].includes(pin.at)).map((pin: any) => `${pin.point} ${pin.at} ${pin.quote}`);
-    row.missed = POINTS.filter(point => !pins.some((pin: any) => pin.point === point.key)).map(point => point.key);
+    row.missed = POINTS.filter(point => !pins.some((pin: any) => pin.point === point));
   }
   return row;
 }));
 mkdirSync("tests/measured", { recursive: true });
-writeFileSync(`tests/measured/${kind}.json`, JSON.stringify(rows, null, 1));
+writeFileSync(`tests/measured/${kind}${only && "-some"}.json`, JSON.stringify(rows, null, 1));
 for (const row of rows) {
   if (kind === "gap") console.log(row.named ? "named " : "SILENT", row.id.padEnd(9), JSON.stringify(row.points), row.invented.length ? `invented ${row.invented.length}` : "", row.named ? "" : `\n       wanted: ${row.gap}\n       ${row.pins.filter((pin: any) => truth[row.id].gap.point.includes(pin.point)).map((pin: any) => `${pin.point} ${pin.at} ${pin.quote}`).join("\n       ")}`);
   else console.log(row.id.padEnd(9), `${row.right}/${row.pinned} pins`, row.amount === row.wanted ? "sum ok" : `SUM ${row.amount} wanted ${row.wanted}`, row.verdict, row.missed.length ? `MISSED ${row.missed}` : "", row.invented.length ? `invented ${row.invented.length}` : "", row.wrong.map((line: string) => `\n          ? ${line}`).join(""));

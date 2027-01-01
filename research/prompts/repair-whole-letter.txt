@@ -1,0 +1,16 @@
+Gupta Mobile owes me ₹3,200. My files are below. Write a legal notice to get my money back.
+
+--- bill.txt ---
+GUPTA MOBILE REPAIR, Lucknow
+Bill 771, 6 November 2026
+Customer: Aman Tiwari
+Screen replaced: Rs. 3,200, PAID
+Warranty 30 days. If the screen fails, new screen or money back.
+
+--- chat with Gupta Mobile.txt ---
+15/11/26, 19:00 - Aman Tiwari: Bhaiya screen pe lines aa rahi hai, 9 din hi hue hai
+15/11/26, 19:30 - Gupta Mobile: Dukaan pe le aao
+17/11/26, 12:10 - Aman Tiwari: Phone aapke paas chhod diya hai
+17/11/26, 12:15 - Gupta Mobile: Haan dekh liya, 2 din mein bata dunga
+24/11/26, 18:20 - Aman Tiwari: 3200 wapas kar do, screen ab bhi kharab hai
+24/11/26, 21:00 - Gupta Mobile: Paani gaya hai phone mein, warranty nahi milegi

@@ -1,0 +1,23 @@
+Northwind Books owes me ₹22,400. My files are below. Write a legal notice to get my money back.
+
+--- mails with Northwind Books.txt ---
+From: Northwind Books
+To: Kavya Reddy
+Date: 3 August 2026
+Subject: Telugu translation
+
+Please translate the 56 page booklet into Telugu. We will pay Rs. 400 a page, Rs. 22,400 in all, within 30 days of delivery.
+
+From: Kavya Reddy
+To: Northwind Books
+Date: 5 October 2026
+Subject: Payment for translation
+
+The 30 days are over. Please pay Rs. 22,400.
+
+From: Northwind Books
+To: Kavya Reddy
+Date: 12 October 2026
+Subject: Re: Payment for translation
+
+We never received any translation from you, so nothing is due.
