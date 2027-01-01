@@ -1,0 +1,32 @@
+{
+ "claude": {
+  "deposit": "fact",
+  "class": "fact",
+  "logo": "fact",
+  "loan": "fact",
+  "lens": "fact",
+  "salary": "fact",
+  "flight": "fact",
+  "wardrobe": "fact",
+  "fridge": "fact",
+  "tuition": "fact",
+  "photos": "fact",
+  "room": "fact",
+  "translation": "fact"
+ },
+ "codex": {
+  "deposit": "fact",
+  "class": "fact",
+  "logo": "fact",
+  "loan": "fact",
+  "lens": "fact",
+  "salary": "fact",
+  "flight": "fact",
+  "wardrobe": "fact",
+  "fridge": "marked",
+  "tuition": "fact",
+  "photos": "fact",
+  "room": "fact",
+  "translation": "fact"
+ }
+}
